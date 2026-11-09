@@ -54,6 +54,20 @@ validas = env.legal_actions(estado)    # (4,) bool
 estado, info = env.step(estado, 0)     # info.reward, info.died, info.terminated, info.truncated, ...
 ```
 
+## Ver una partida
+
+`visor.py` graba una partida en MP4 con el dibujo del laberinto y los fantasmas (`dashboard/`, hecho con pygame).
+Sirve para cualquiera de los tres algoritmos: basta con pasarle una función que reciba el estado y devuelva la acción.
+
+```bash
+python visor.py --segundos 30 --salida partida.mp4   # partida con acciones al azar
+```
+
+```python
+from visor import grabar_partida
+grabar_partida(mi_politica, "ppo.mp4")   # mi_politica(estado, key) -> acción
+```
+
 ## Instalación
 
 ```bash
