@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# resultados y checkpoints de entrenamiento (pesan mucho, se comparten aparte)
+resultados/
+runs/
+*.msgpack
+*.zip
