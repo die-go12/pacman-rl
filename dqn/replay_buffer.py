@@ -7,10 +7,12 @@ import jax.numpy as jnp
 class ReplayBuffer:
     """Almacena las experiencias que el agente utilizará para aprender."""
 
-    def __init__(self, capacity):
+    def __init__(self, capacity, seed=0):
         # Memoria con capacidad máxima definida.
         # Al llenarse, descarta automáticamente la experiencia más antigua.
         self.memory = deque(maxlen=capacity)
+        # Generador aleatorio independiente con semilla fija.
+        self.rng = random.Random(seed)
 
     def add(self, obs, action, reward, next_obs, terminal, next_legal_mask):
         """Agrega una experiencia a la memoria del agente."""
@@ -36,7 +38,7 @@ class ReplayBuffer:
             raise ValueError("No hay suficientes experiencias almacenadas.")
 
         # Elegimos índices aleatorios sin repetir.
-        indices = random.sample(range(len(self.memory)), batch_size)
+        indices = self.rng.sample(range(len(self.memory)), batch_size)
 
         # Recuperamos las experiencias correspondientes.
         return [self.memory[i] for i in indices]

@@ -1,6 +1,10 @@
 import jax
 import optax
+import pickle
 
+from pathlib import Path
+from flax import serialization
+from statistics import median, stdev
 from pacman_az import env
 from dqn.dqn_network import QNetwork
 from dqn.dqn_policy import select_action
@@ -9,9 +13,9 @@ from dqn.dqn_training import train_step, sync_target_network
 
 
 # Configuración inicial para comprobar el entrenamiento.
-TOTAL_STEPS = 500
-BUFFER_CAPACITY = 500
-BATCH_SIZE = 16
+TOTAL_STEPS = 10000
+BUFFER_CAPACITY = 1000
+BATCH_SIZE = 32
 GAMMA = 0.99
 LEARNING_RATE = 1e-4
 UPDATE_EVERY = 4
@@ -19,8 +23,15 @@ TARGET_SYNC_EVERY = 20
 
 # Configuración de exploración epsilon-greedy.
 EPSILON_START = 1.0
-EPSILON_END = 0.1
-EPSILON_DECAY_STEPS = 1000
+EPSILON_END = 0.001
+EPSILON_DECAY_STEPS = 7000
+
+# Guardar un checkpoint cada n movimientos.
+CHECKPOINT_EVERY = 5000
+
+# Carpeta compartida para modelos y checkpoints.
+model_dir = Path(__file__).resolve().parent / "models"
+model_dir.mkdir(parents=True, exist_ok=True)
 
 
 # Inicializar el entorno y las claves aleatorias.
@@ -62,7 +73,49 @@ episode_reward = 0.0
 episode_steps = 0
 completed_episodes = 0
 
-for step_count in range(1, TOTAL_STEPS + 1):
+# Recuperar un entrenamiento anterior, si existe.
+start_step = 1
+checkpoint_path = model_dir / "checkpoint.pkl"
+
+if checkpoint_path.exists():
+
+    # Cargar únicamente checkpoints generados por este proyecto.
+    with open(checkpoint_path, "rb") as archivo:
+        checkpoint = pickle.load(archivo)
+
+    saved_step = int(checkpoint["step"])
+
+    if saved_step >= TOTAL_STEPS:
+        raise ValueError(
+            f"El checkpoint ya llegó al paso {saved_step}. "
+            "Para iniciar otro entrenamiento, renombra o mueve el checkpoint."
+        )
+
+    # Restaurar las redes y el optimizador.
+    online = checkpoint["online"]
+    target = checkpoint["target"]
+    optimizer_state = checkpoint["optimizer_state"]
+
+    # Restaurar el entorno y la memoria de experiencias.
+    buffer = checkpoint["buffer"]
+    state = checkpoint["state"]
+    key = checkpoint["key"]
+
+    # Recuperar los contadores y métricas.
+    updates = checkpoint["updates"]
+    total_reward = checkpoint["total_reward"]
+    episode_reward = checkpoint["episode_reward"]
+    episode_steps = checkpoint["episode_steps"]
+    completed_episodes = checkpoint["completed_episodes"]
+    last_loss = checkpoint["last_loss"]
+
+    # Continuar desde el siguiente movimiento.
+    start_step = saved_step + 1
+
+    print(f"Entrenamiento recuperado desde el paso {saved_step}.")
+
+
+for step_count in range(start_step, TOTAL_STEPS + 1):
 
     # Reducir epsilon linealmente para favorecer la explotación.
     epsilon = max(
@@ -123,13 +176,6 @@ for step_count in range(1, TOTAL_STEPS + 1):
         # Registrar los resultados de la partida finalizada.
         completed_episodes += 1
 
-        print(
-            f"Episodio {completed_episodes}: "
-            f"recompensa={episode_reward:.0f}, "
-            f"pasos={episode_steps}, "
-            f"truncado={bool(info.truncated)}"
-        )
-
         # Reiniciar el entorno y los contadores del episodio.
         key, reset_key = jax.random.split(key)
         state = env.reset(reset_key)
@@ -138,22 +184,54 @@ for step_count in range(1, TOTAL_STEPS + 1):
         episode_steps = 0
 
 
-# Mostrar resultados de la prueba.
-print("Movimientos:", TOTAL_STEPS)
-print("Experiencias:", len(buffer.memory))
-print("Actualizaciones DQN:", updates)
-print("Recompensa acumulada:", total_reward)
-print("Ultima perdida:", last_loss)
-print("Epsilon final:", round(epsilon, 3))
+    # Guardar periódicamente el estado del entrenamiento.
+    if step_count % CHECKPOINT_EVERY == 0:
 
-# Mostrar cuántas partidas finalizaron durante el entrenamiento.
-print("Episodios completados:", completed_episodes)
+        checkpoint = {
+            "step": step_count,
+            "online": online,
+            "target": target,
+            "optimizer_state": optimizer_state,
+            "buffer": buffer,
+            "state": state,
+            "key": key,
+            "updates": updates,
+            "total_reward": total_reward,
+            "episode_reward": episode_reward,
+            "episode_steps": episode_steps,
+            "completed_episodes": completed_episodes,
+            "last_loss": last_loss,
+        }
 
-# Registrar por separado el episodio que quedó incompleto.
+        # Escribir primero en un archivo temporal para
+        # evitar reemplazar un checkpoint válido por uno incompleto.
+        temporal = model_dir / "checkpoint.tmp"
+        destino = model_dir / "checkpoint.pkl"
+
+        with open(temporal, "wb") as archivo:
+            pickle.dump(checkpoint, archivo, protocol=pickle.HIGHEST_PROTOCOL)
+
+        temporal.replace(destino)
+
+        print(f"Checkpoint guardado: paso {step_count}/{TOTAL_STEPS}")
+
+
+# Resumen del entrenamiento.
+print("\n========== ENTRENAMIENTO DQN ==========")
+print(f"Movimientos: {TOTAL_STEPS}")
+print(f"Episodios completados: {completed_episodes}")
+print(f"Actualizaciones: {updates}")
+print(f"Recompensa acumulada: {total_reward:.0f}")
+
+if last_loss is not None:
+    print(f"Última pérdida Huber: {last_loss:.3f}")
+
+print(f"Epsilon final: {epsilon:.3f}")
+
+# Informar si quedó una partida sin finalizar.
 if episode_steps > 0:
-    print("Episodio incompleto:")
-    print("  Pasos:", episode_steps)
-    print("  Recompensa:", episode_reward)
+    print(f"Episodio incompleto: {episode_steps} pasos, "
+          f"{episode_reward:.0f} puntos")
 
 
 def evaluate_agent(epsilon, seed):
@@ -183,8 +261,8 @@ def evaluate_agent(epsilon, seed):
     return int(eval_state.score), int(eval_state.step)
 
 
-# Evaluar ambas políticas con las mismas semillas iniciales.
-seeds = [100, 101, 102, 103, 104]
+# Evaluar ambas políticas con 20 semillas compartidas.
+seeds = list(range(100, 120))
 
 dqn_scores = []
 random_scores = []
@@ -198,13 +276,29 @@ for seed in seeds:
     dqn_scores.append(dqn_score)
     random_scores.append(random_score)
 
-    print(
-        f"Semilla {seed}: "
-        f"DQN={dqn_score}, "
-        f"Aleatorio={random_score}"
-    )
 
-# Comparar el rendimiento promedio de ambas políticas.
-print("\nResultados promedio:")
-print("DQN:", sum(dqn_scores) / len(dqn_scores))
-print("Aleatorio:", sum(random_scores) / len(random_scores))
+# Resumen estadístico de ambas políticas.
+print("\n========== EVALUACIÓN ==========")
+print(f"Partidas por política: {len(seeds)}")
+
+print(f"{'Métrica':<20}{'DQN':>10}{'Aleatorio':>12}")
+
+print(f"{'Promedio':<20}"
+      f"{sum(dqn_scores)/len(dqn_scores):>10.2f}"
+      f"{sum(random_scores)/len(random_scores):>12.2f}")
+
+print(f"{'Mediana':<20}"
+      f"{median(dqn_scores):>10.2f}"
+      f"{median(random_scores):>12.2f}")
+
+print(f"{'Desv. estándar':<20}"
+      f"{stdev(dqn_scores):>10.2f}"
+      f"{stdev(random_scores):>12.2f}")
+
+# Guardar los parámetros de la red entrenada.
+model_path = model_dir / "dqn_model.msgpack"
+
+with open(model_path, "wb") as archivo:
+    archivo.write(serialization.to_bytes(online))
+
+print(f"\nModelo guardado en: {model_path}")
