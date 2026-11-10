@@ -1,6 +1,7 @@
 import jax
 import optax
 import pickle
+from time import perf_counter
 
 from pathlib import Path
 from flax import serialization
@@ -14,23 +15,23 @@ from dqn.dqn_training import train_step, sync_target_network
 
 # Configuración inicial para comprobar el entrenamiento.
 TOTAL_STEPS = 10000
-BUFFER_CAPACITY = 1000
+BUFFER_CAPACITY = 5000
 BATCH_SIZE = 32
 GAMMA = 0.99
 LEARNING_RATE = 1e-4
 UPDATE_EVERY = 4
-TARGET_SYNC_EVERY = 20
+TARGET_SYNC_EVERY = 250
 
 # Configuración de exploración epsilon-greedy.
 EPSILON_START = 1.0
-EPSILON_END = 0.001
-EPSILON_DECAY_STEPS = 7000
+EPSILON_END = 0.05
+EPSILON_DECAY_STEPS = 100_000
 
 # Guardar un checkpoint cada n movimientos.
-CHECKPOINT_EVERY = 5000
+CHECKPOINT_EVERY = 10000
 
 # Carpeta compartida para modelos y checkpoints.
-model_dir = Path(__file__).resolve().parent / "models"
+model_dir = Path(__file__).resolve().parent / "models" / "prueba_gpu_10000_buffer5000"
 model_dir.mkdir(parents=True, exist_ok=True)
 
 
@@ -53,6 +54,9 @@ buffer = ReplayBuffer(BUFFER_CAPACITY)
 # Compilar las operaciones principales para acelerar ejecuciones posteriores.
 environment_step = jax.jit(env.step)
 predict = jax.jit(network.apply)
+select_action = jax.jit(select_action)
+observe = jax.jit(env.observe)
+legal_actions = jax.jit(env.legal_actions)
 
 def update(params, target_params, opt_state, batch):
     """Ejecuta una actualización DQN utilizando un mini-batch."""
@@ -114,6 +118,8 @@ if checkpoint_path.exists():
 
     print(f"Entrenamiento recuperado desde el paso {saved_step}.")
 
+# Iniciar medición del tiempo de entrenamiento.
+inicio = perf_counter()
 
 for step_count in range(start_step, TOTAL_STEPS + 1):
 
@@ -126,8 +132,8 @@ for step_count in range(start_step, TOTAL_STEPS + 1):
     )
 
     # Obtener la observación y las acciones legales.
-    obs = env.observe(state)
-    legal = env.legal_actions(state)
+    obs = observe(state)
+    legal = legal_actions(state)
 
     # Calcular los valores Q y seleccionar una acción.
     q_values = predict(online, obs[None, ...])[0]
@@ -141,9 +147,9 @@ for step_count in range(start_step, TOTAL_STEPS + 1):
         obs,
         int(action),
         float(info.reward),
-        env.observe(next_state),
+        observe(next_state),
         bool(info.terminated & ~info.truncated),
-        env.legal_actions(next_state)
+        legal_actions(next_state)
     )
 
     total_reward += float(info.reward)
@@ -161,7 +167,7 @@ for step_count in range(start_step, TOTAL_STEPS + 1):
             online, target, optimizer_state, batch
         )
 
-        last_loss = float(loss)
+        last_loss = loss
         updates += 1
 
         # Sincronizar Target cada cierto número de actualizaciones.
@@ -200,7 +206,7 @@ for step_count in range(start_step, TOTAL_STEPS + 1):
             "episode_reward": episode_reward,
             "episode_steps": episode_steps,
             "completed_episodes": completed_episodes,
-            "last_loss": last_loss,
+            "last_loss": None if last_loss is None else float(last_loss),
         }
 
         # Escribir primero en un archivo temporal para
@@ -215,6 +221,13 @@ for step_count in range(start_step, TOTAL_STEPS + 1):
 
         print(f"Checkpoint guardado: paso {step_count}/{TOTAL_STEPS}")
 
+# Esperar a que terminen los cálculos pendientes en GPU.
+jax.tree_util.tree_leaves(online)[0].block_until_ready()
+
+duracion = perf_counter() - inicio
+
+print(f"\nTiempo de entrenamiento: {duracion:.2f} segundos")
+print(f"Velocidad: {TOTAL_STEPS / duracion:.2f} pasos/segundo")
 
 # Resumen del entrenamiento.
 print("\n========== ENTRENAMIENTO DQN ==========")
@@ -224,7 +237,7 @@ print(f"Actualizaciones: {updates}")
 print(f"Recompensa acumulada: {total_reward:.0f}")
 
 if last_loss is not None:
-    print(f"Última pérdida Huber: {last_loss:.3f}")
+    print(f"Última pérdida Huber: {float(last_loss):.3f}")
 
 print(f"Epsilon final: {epsilon:.3f}")
 
@@ -245,7 +258,7 @@ def evaluate_agent(epsilon, seed):
     while not bool(eval_state.terminated):
 
         # Consultar los valores Q de la red entrenada.
-        obs = env.observe(eval_state)
+        obs = observe(eval_state)
         q_values = predict(online, obs[None, ...])[0]
 
         # Seleccionar una acción según el epsilon de evaluación.
@@ -262,7 +275,7 @@ def evaluate_agent(epsilon, seed):
 
 
 # Evaluar ambas políticas con 20 semillas compartidas.
-seeds = list(range(100, 120))
+seeds = list(range(100, 103))
 
 dqn_scores = []
 random_scores = []
