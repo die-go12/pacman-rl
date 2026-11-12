@@ -1,4 +1,7 @@
 
+"""Visualiza una partida utilizando un checkpoint DQN."""
+
+import argparse
 from pathlib import Path
 
 import jax
@@ -10,58 +13,77 @@ from dqn.dqn_network import QNetwork
 from visor import grabar_partida
 
 
-# Ubicación del modelo guardado.
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "dqn_model.msgpack"
+SPATIAL_CHANNELS = env.OBS_SPATIAL_CHANNELS
+
+
+def cargar_parametros(checkpoint):
+    """Carga los parámetros online de un checkpoint."""
+
+    datos = serialization.msgpack_restore(
+        Path(checkpoint).expanduser().read_bytes()
+    )
+
+    if "params" not in datos:
+        raise ValueError("El checkpoint no contiene parámetros.")
+
+    return jax.device_put(datos["params"])
+
+
+def crear_politica(params):
+    """Construye una política greedy que respeta acciones legales."""
+
+    red = QNetwork()
+
+    def politica(estado, key):
+        obs = env.observe(estado)
+
+        espacial = obs[None, ..., :SPATIAL_CHANNELS]
+        globales = obs[0, 0, SPATIAL_CHANNELS:][None, :]
+
+        q = red.apply(
+            {"params": params},
+            espacial,
+            globales,
+        )[0]
+
+        legales = env.legal_actions(estado)
+
+        q = jnp.where(legales, q, -jnp.inf)
+
+        return jnp.argmax(q).astype(jnp.int32)
+
+    return politica
 
 
 def main():
-    """Carga el modelo entrenado y graba una partida."""
+    parser = argparse.ArgumentParser()
 
-    # Crear la estructura de parámetros esperada por la red.
-    network = QNetwork()
-    estado = env.reset(jax.random.PRNGKey(0))
-    obs = env.observe(estado)[None, ...]
-    parametros_iniciales = network.init(jax.random.PRNGKey(2), obs)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--salida", type=Path, default=Path("dqn.mp4"))
+    parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument("--segundos", type=int, default=30)
 
-    # Recuperar los parámetros aprendidos.
-    with open(MODEL_PATH, "rb") as archivo:
-        parametros = serialization.from_bytes(
-            parametros_iniciales, archivo.read()
-        )
+    args = parser.parse_args()
 
-    print("Modelo DQN cargado correctamente.")
+    args.salida = args.salida.expanduser()
+    args.salida.parent.mkdir(parents=True, exist_ok=True)
 
+    print("Cargando checkpoint...", flush=True)
 
+    params = cargar_parametros(args.checkpoint)
+    politica = crear_politica(params)
 
-    def politica_dqn(estado, key):
-        """Selecciona la mejor acción legal sin exploración."""
+    print("Generando partida greedy...", flush=True)
 
-        obs = env.observe(estado)[None, ...]
-        q_values = network.apply(parametros, obs)[0]
-
-        # Excluir acciones ilegales antes de elegir el mayor Q.
-        q_validos = jnp.where(
-            env.legal_actions(estado), q_values, -jnp.inf
-        )
-
-        return jnp.argmax(q_validos).astype(jnp.int32)
-
-    # Crear la carpeta de videos si no existe.
-    video_dir = Path(__file__).resolve().parent / "videos"
-    video_dir.mkdir(parents=True, exist_ok=True)
-
-    # Grabar una partida con el modelo recuperado.
-    video_path = video_dir / "dqn_modelo_3.mp4"
-
-    puntaje = grabar_partida(
-        politica_dqn,
-        video_path,
-        seed=100,
-        segundos=30
+    score = grabar_partida(
+        politica,
+        str(args.salida),
+        seed=args.seed,
+        segundos=args.segundos,
     )
 
-    print(f"Video generado: {video_path}")
-    print(f"Puntaje reportado por el visor: {puntaje}")
+    print("Vídeo guardado:", args.salida)
+    print("Puntuación del último frame:", score)
 
 
 if __name__ == "__main__":

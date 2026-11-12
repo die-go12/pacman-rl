@@ -1,25 +1,23 @@
+
 import jax
 import jax.numpy as jnp
 
 
-def select_action(key, q_values, legal_mask, epsilon):
+def seleccionar_accion(key, valores_q, acciones_legales, epsilon):
+    """Selecciona una acción legal mediante epsilon-greedy."""
 
-    key, k_explore, k_action = jax.random.split(key, 3)
+    key, key_explorar, key_aleatoria = jax.random.split(key, 3)
 
-    # Mejor acción legal según la red
-    q_validos = jnp.where(legal_mask, q_values, -jnp.inf)
-    greedy_action = jnp.argmax(q_validos)
+    # Explotación: elegir la acción legal con mayor Q.
+    q_validos = jnp.where(acciones_legales, valores_q, -jnp.inf)
+    mejor_accion = jnp.argmax(q_validos)
 
-    # Acción aleatoria entre las legales
-    probabilities = legal_mask.astype(jnp.float32)
-    probabilities = probabilities / jnp.sum(probabilities)
-    random_action = jax.random.choice(
-        k_action, 4, p=probabilities
-    )
+    # Exploración: todas las acciones legales tienen igual probabilidad.
+    logits = jnp.where(acciones_legales, 0.0, -jnp.inf)
+    accion_aleatoria = jax.random.categorical(key_aleatoria, logits)
 
-    # Decidir entre explorar y explotar
-    explore = jax.random.bernoulli(k_explore, epsilon)
+    # Decidir entre explorar y explotar sin condiciones de Python.
+    explorar = jax.random.bernoulli(key_explorar, epsilon)
+    accion = jnp.where(explorar, accion_aleatoria, mejor_accion)
 
-    action = jnp.where(explore, random_action, greedy_action)
-
-    return key, action
+    return key, accion

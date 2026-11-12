@@ -1,317 +1,321 @@
-import jax
-import optax
-import pickle
-from time import perf_counter
 
+"""Entrenamiento DQN sobre el entorno propio Pac-Man en JAX."""
+
+import json
+import math
+import os
+import time
+from datetime import datetime
 from pathlib import Path
+
+import jax
+import numpy as np
 from flax import serialization
-from statistics import median, stdev
-from pacman_az import env
-from dqn.dqn_network import QNetwork
-from dqn.dqn_policy import select_action
+
+from dqn.collector import (
+    iniciar_recolector,
+    recolectar,
+    almacenar_bloque,
+)
 from dqn.replay_buffer import ReplayBuffer
-from dqn.dqn_training import train_step, sync_target_network
+from dqn.dqn_training import (
+    create_train_state,
+    train_step,
+    sync_target_network,
+)
 
 
-# Configuración inicial para comprobar el entrenamiento.
-TOTAL_STEPS = 10000
-BUFFER_CAPACITY = 5000
+# Configuración
+TOTAL_STEPS = 1_000_000
+SEED = 2
+NUM_ENVS = 4
+PASOS_BLOQUE = 16
+BUFFER_CAPACITY = 20_000
 BATCH_SIZE = 32
+
 GAMMA = 0.99
 LEARNING_RATE = 1e-4
-UPDATE_EVERY = 4
-TARGET_SYNC_EVERY = 250
+WARMUP_STEPS = 10_000
+UPDATES_PER_BLOCK = 8
+TARGET_SYNC_EVERY = 1_000
 
-# Configuración de exploración epsilon-greedy.
 EPSILON_START = 1.0
-EPSILON_END = 0.05
-EPSILON_DECAY_STEPS = 100_000
+EPSILON_END = 0.1
+EPSILON_DECAY_STEPS = 800_000
 
-# Guardar un checkpoint cada n movimientos.
-CHECKPOINT_EVERY = 10000
+# Estabilidad del entrenamiento.
+REWARD_SCALE = 0.001
+HUBER_DELTA = 1.0
+REWARD_SHAPING = False  # False para entrenar el DQN base.
+POTENTIAL_SCALE = 10.0
+GHOST_REWARD_WEIGHT = 1
+GRAD_CLIP_NORM = 10.0
 
-# Carpeta compartida para modelos y checkpoints.
-model_dir = Path(__file__).resolve().parent / "models" / "prueba_gpu_10000_buffer5000"
-model_dir.mkdir(parents=True, exist_ok=True)
+LOG_EVERY = 10_240
+CHECKPOINT_EVERY = 200_000
 
 
-# Inicializar el entorno y las claves aleatorias.
-key = jax.random.PRNGKey(0)
-state = env.reset(jax.random.PRNGKey(1))
-
-# Crear la red Q e inicializar sus parámetros.
-network = QNetwork()
-obs = env.observe(state)[None, ...]
-
-online = network.init(jax.random.PRNGKey(2), obs)
-target = sync_target_network(online)
-
-# Configurar el optimizador Adam y la memoria.
-optimizer = optax.adam(LEARNING_RATE)
-optimizer_state = optimizer.init(online)
-buffer = ReplayBuffer(BUFFER_CAPACITY)
-
-# Compilar las operaciones principales para acelerar ejecuciones posteriores.
-environment_step = jax.jit(env.step)
-predict = jax.jit(network.apply)
-select_action = jax.jit(select_action)
-observe = jax.jit(env.observe)
-legal_actions = jax.jit(env.legal_actions)
-
-def update(params, target_params, opt_state, batch):
-    """Ejecuta una actualización DQN utilizando un mini-batch."""
-    return train_step(
-        params, target_params, opt_state,
-        optimizer, network, batch, GAMMA
+def epsilon_actual(pasos, warmup):
+    """Decaimiento lineal de epsilon."""
+    progreso = min(
+        max(pasos - warmup, 0) / EPSILON_DECAY_STEPS,
+        1.0,
+    )
+    return EPSILON_START + progreso * (
+        EPSILON_END - EPSILON_START
     )
 
-update = jax.jit(update)
 
-# Contadores para registrar el avance de la prueba.
-updates = 0
-total_reward = 0.0
-last_loss = None
+def guardar_checkpoint(carpeta, state, pasos):
+    """Guarda parámetros, optimizador y contador de actualizaciones."""
+    contenido = {
+        "params": state.params,
+        "target_params": state.target_params,
+        "opt_state": state.opt_state,
+        "step": state.step,
+    }
 
-# Métricas de rendimiento por episodio.
-episode_reward = 0.0
-episode_steps = 0
-completed_episodes = 0
+    contenido_cpu = jax.device_get(contenido)
+    datos = serialization.to_bytes(contenido_cpu)
 
-# Recuperar un entrenamiento anterior, si existe.
-start_step = 1
-checkpoint_path = model_dir / "checkpoint.pkl"
+    destino = carpeta / f"checkpoint_{pasos:09d}.msgpack"
+    temporal = destino.with_suffix(".tmp")
 
-if checkpoint_path.exists():
+    temporal.write_bytes(datos)
+    os.replace(temporal, destino)
 
-    # Cargar únicamente checkpoints generados por este proyecto.
-    with open(checkpoint_path, "rb") as archivo:
-        checkpoint = pickle.load(archivo)
+    # Conservar solamente los tres checkpoints más recientes.
+    checkpoints = sorted(carpeta.glob("checkpoint_*.msgpack"))
+    for antiguo in checkpoints[:-5]:
+        antiguo.unlink()
 
-    saved_step = int(checkpoint["step"])
+    print(f"Checkpoint guardado: {destino.name}", flush=True)
 
-    if saved_step >= TOTAL_STEPS:
-        raise ValueError(
-            f"El checkpoint ya llegó al paso {saved_step}. "
-            "Para iniciar otro entrenamiento, renombra o mueve el checkpoint."
-        )
 
-    # Restaurar las redes y el optimizador.
-    online = checkpoint["online"]
-    target = checkpoint["target"]
-    optimizer_state = checkpoint["optimizer_state"]
+def registrar(carpeta, fila):
+    """Agrega métricas a un archivo JSONL."""
+    with (carpeta / "metrics.jsonl").open(
+        "a", encoding="utf-8"
+    ) as archivo:
+        archivo.write(json.dumps(fila) + "\n")
 
-    # Restaurar el entorno y la memoria de experiencias.
-    buffer = checkpoint["buffer"]
-    state = checkpoint["state"]
-    key = checkpoint["key"]
 
-    # Recuperar los contadores y métricas.
-    updates = checkpoint["updates"]
-    total_reward = checkpoint["total_reward"]
-    episode_reward = checkpoint["episode_reward"]
-    episode_steps = checkpoint["episode_steps"]
-    completed_episodes = checkpoint["completed_episodes"]
-    last_loss = checkpoint["last_loss"]
+def entrenar(total_steps, warmup, seed):
+    bloque = NUM_ENVS * PASOS_BLOQUE
 
-    # Continuar desde el siguiente movimiento.
-    start_step = saved_step + 1
+    if total_steps <= 0 or warmup < BATCH_SIZE:
+        raise ValueError("Pasos o warmup inválidos.")
 
-    print(f"Entrenamiento recuperado desde el paso {saved_step}.")
+    # Los resultados quedan fuera del repositorio Git.
+    carpeta = (
+        Path.home()
+        / "pacman_dqn_runs"
+        / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    )
+    carpeta.mkdir(parents=True)
 
-# Iniciar medición del tiempo de entrenamiento.
-inicio = perf_counter()
+    config = {
+        "experiment": "M0_SEED_2",
+        "seed": seed,
+        "total_steps_requested": total_steps,
+        "num_envs": NUM_ENVS,
+        "pasos_bloque": PASOS_BLOQUE,
+        "buffer_capacity": BUFFER_CAPACITY,
+        "batch_size": BATCH_SIZE,
+        "gamma": GAMMA,
+        "learning_rate": LEARNING_RATE,
+        "warmup_steps": warmup,
+        "updates_per_block": UPDATES_PER_BLOCK,
+        "target_sync_every": TARGET_SYNC_EVERY,
+        "epsilon_start": EPSILON_START,
+        "epsilon_end": EPSILON_END,
+        "epsilon_decay_steps": EPSILON_DECAY_STEPS,
+        "reward_scale": REWARD_SCALE,
+        "reward_shaping": REWARD_SHAPING,
+        "potential_scale": POTENTIAL_SCALE,
+        "ghost_reward_weight": GHOST_REWARD_WEIGHT,
+        "huber_delta": HUBER_DELTA,
+        "grad_clip_norm": GRAD_CLIP_NORM,
+    }
 
-for step_count in range(start_step, TOTAL_STEPS + 1):
-
-    # Reducir epsilon linealmente para favorecer la explotación.
-    epsilon = max(
-        EPSILON_END,
-        EPSILON_START
-        - (EPSILON_START - EPSILON_END)
-        * (step_count - 1) / EPSILON_DECAY_STEPS
+    (carpeta / "config.json").write_text(
+        json.dumps(config, indent=2),
+        encoding="utf-8",
     )
 
-    # Obtener la observación y las acciones legales.
-    obs = observe(state)
-    legal = legal_actions(state)
+    key = jax.random.key(seed)
+    key, key_red, key_entornos = jax.random.split(key, 3)
 
-    # Calcular los valores Q y seleccionar una acción.
-    q_values = predict(online, obs[None, ...])[0]
-    key, action = select_action(key, q_values, legal, epsilon)
-
-    # Ejecutar el movimiento en Pac-Man.
-    next_state, info = environment_step(state, action)
-
-    # Almacenar la experiencia real en el Replay Buffer.
-    buffer.add(
-        obs,
-        int(action),
-        float(info.reward),
-        observe(next_state),
-        bool(info.terminated & ~info.truncated),
-        legal_actions(next_state)
+    state = create_train_state(
+        key_red, LEARNING_RATE, GRAD_CLIP_NORM
     )
+    estados, claves = iniciar_recolector(
+        key_entornos, NUM_ENVS
+    )
+    buffer = ReplayBuffer(BUFFER_CAPACITY, seed=seed + 1)
 
-    total_reward += float(info.reward)
+    pasos = 0
+    updates = 0
+    recompensa_total = 0.0
+    recompensa_objetos_total = 0.0
+    recompensa_fantasmas_total = 0.0
+    recompensa_entrenamiento_total = 0.0
+    muertes = 0
+    niveles = 0
+    truncamientos = 0
+    puntuaciones_episodios = []
+    ultimas_metricas = None
 
-    # Acumular el rendimiento de la partida actual.
-    episode_reward += float(info.reward)
-    episode_steps += 1
+    siguiente_log = LOG_EVERY
+    siguiente_checkpoint = CHECKPOINT_EVERY
+    inicio = time.perf_counter()
 
-    # Entrenar cuando exista un batch suficiente.
-    if step_count % UPDATE_EVERY == 0 and len(buffer.memory) >= BATCH_SIZE:
+    print(f"GPU: {jax.devices()}", flush=True)
+    print(f"Resultados: {carpeta}", flush=True)
+    print("Comenzando entrenamiento...", flush=True)
 
-        batch = buffer.sample_batch(BATCH_SIZE)
+    try:
+        while pasos < total_steps:
+            epsilon = epsilon_actual(pasos, warmup)
 
-        online, optimizer_state, loss = update(
-            online, target, optimizer_state, batch
-        )
+            # Interacción compilada en GPU.
+            estados, claves, transiciones = recolectar(
+                state.params,
+                estados,
+                claves,
+                epsilon=epsilon,
+                gamma=GAMMA,
+                reward_shaping=REWARD_SHAPING,
+                potential_scale=POTENTIAL_SCALE,
+                ghost_reward_weight=GHOST_REWARD_WEIGHT,
+                pasos=PASOS_BLOQUE,
+            )
 
-        last_loss = loss
-        updates += 1
+            # Transferir el bloque completo al Replay Buffer.
+            resumen = almacenar_bloque(
+                buffer, transiciones
+            )
 
-        # Sincronizar Target cada cierto número de actualizaciones.
-        if updates % TARGET_SYNC_EVERY == 0:
-            target = sync_target_network(online)
+            pasos += bloque
+            recompensa_total += resumen["recompensa_total"]
+            recompensa_objetos_total += resumen["recompensa_objetos"]
+            recompensa_fantasmas_total += resumen["recompensa_fantasmas"]
+            recompensa_entrenamiento_total += (
+                resumen["recompensa_entrenamiento_total"]
+            )
+            muertes += resumen["muertes"]
+            niveles += resumen["niveles_completados"]
+            truncamientos += resumen["truncamientos"]
 
-    # Avanzar al siguiente estado o reiniciar si terminó la partida.
-    state = next_state
+            # Registrar puntuaciones solo de episodios acabados.
+            if resumen["episodios_terminados"] > 0:
+                terminados = np.asarray(
+                    jax.device_get(transiciones["terminated"])
+                )
+                scores = np.asarray(
+                    jax.device_get(transiciones["episode_score"])
+                )
+                puntuaciones_episodios.extend(
+                    scores[terminados].tolist()
+                )
 
-    if bool(info.terminated):
+            # Aprendizaje después del warmup.
+            if pasos >= warmup and len(buffer) >= BATCH_SIZE:
+                for _ in range(UPDATES_PER_BLOCK):
+                    batch = buffer.sample(BATCH_SIZE)
+                    state, ultimas_metricas = train_step(
+                        state,
+                        batch,
+                        GAMMA,
+                        REWARD_SCALE,
+                        HUBER_DELTA,
+                    )
+                    updates += 1
 
-        # Registrar los resultados de la partida finalizada.
-        completed_episodes += 1
+                    if updates % TARGET_SYNC_EVERY == 0:
+                        state = sync_target_network(state)
 
-        # Reiniciar el entorno y los contadores del episodio.
-        key, reset_key = jax.random.split(key)
-        state = env.reset(reset_key)
+            # Registrar progreso.
+            if pasos >= siguiente_log or pasos >= total_steps:
+                transcurrido = time.perf_counter() - inicio
 
-        episode_reward = 0.0
-        episode_steps = 0
+                loss = (
+                    float(ultimas_metricas["loss"])
+                    if ultimas_metricas is not None
+                    else None
+                )
+                td = (
+                    float(ultimas_metricas["td_abs_mean"])
+                    if ultimas_metricas is not None
+                    else None
+                )
 
+                if loss is not None and not math.isfinite(loss):
+                    raise FloatingPointError(
+                        "Loss no finita durante entrenamiento."
+                    )
 
-    # Guardar periódicamente el estado del entrenamiento.
-    if step_count % CHECKPOINT_EVERY == 0:
+                score_mean = (
+                    float(np.mean(puntuaciones_episodios))
+                    if puntuaciones_episodios
+                    else None
+                )
 
-        checkpoint = {
-            "step": step_count,
-            "online": online,
-            "target": target,
-            "optimizer_state": optimizer_state,
-            "buffer": buffer,
-            "state": state,
-            "key": key,
-            "updates": updates,
-            "total_reward": total_reward,
-            "episode_reward": episode_reward,
-            "episode_steps": episode_steps,
-            "completed_episodes": completed_episodes,
-            "last_loss": None if last_loss is None else float(last_loss),
-        }
+                fila = {
+                    "env_steps": pasos,
+                    "updates": updates,
+                    "epsilon": epsilon,
+                    "loss": loss,
+                    "td_abs_mean": td,
+                    "buffer_size": len(buffer),
+                    "reward_total_original": recompensa_total,
+                    "reward_objects_total": recompensa_objetos_total,
+                    "reward_ghosts_original_total": recompensa_fantasmas_total,
+                    "reward_training_total": recompensa_entrenamiento_total,
+                    "deaths": muertes,
+                    "levels_cleared": niveles,
+                    "truncations": truncamientos,
+                    "episodes_finished": len(puntuaciones_episodios),
+                    "train_episode_score_mean": score_mean,
+                    "wall_time": transcurrido,
+                    "steps_per_second": pasos / max(
+                        transcurrido, 1e-9
+                    ),
+                }
 
-        # Escribir primero en un archivo temporal para
-        # evitar reemplazar un checkpoint válido por uno incompleto.
-        temporal = model_dir / "checkpoint.tmp"
-        destino = model_dir / "checkpoint.pkl"
+                registrar(carpeta, fila)
 
-        with open(temporal, "wb") as archivo:
-            pickle.dump(checkpoint, archivo, protocol=pickle.HIGHEST_PROTOCOL)
+                print(
+                    f"Pasos: {pasos} | "
+                    f"Updates: {updates} | "
+                    f"Epsilon: {epsilon:.3f} | "
+                    f"Loss: {loss} | "
+                    f"Niveles: {niveles} | "
+                    f"Score medio: {score_mean} | "
+                    f"Recompensa fantasmas original: "
+                    f"{recompensa_fantasmas_total:.1f}",
+                    flush=True,
+                )
 
-        temporal.replace(destino)
+                siguiente_log = pasos + LOG_EVERY
 
-        print(f"Checkpoint guardado: paso {step_count}/{TOTAL_STEPS}")
+            # Checkpoint periódico.
+            if pasos >= siguiente_checkpoint:
+                guardar_checkpoint(carpeta, state, pasos)
+                siguiente_checkpoint = pasos + CHECKPOINT_EVERY
 
-# Esperar a que terminen los cálculos pendientes en GPU.
-jax.tree_util.tree_leaves(online)[0].block_until_ready()
+    except KeyboardInterrupt:
+        print("Entrenamiento interrumpido.", flush=True)
 
-duracion = perf_counter() - inicio
+    # Guardar siempre al terminar normalmente o con Ctrl+C.
+    guardar_checkpoint(carpeta, state, pasos)
 
-print(f"\nTiempo de entrenamiento: {duracion:.2f} segundos")
-print(f"Velocidad: {TOTAL_STEPS / duracion:.2f} pasos/segundo")
-
-# Resumen del entrenamiento.
-print("\n========== ENTRENAMIENTO DQN ==========")
-print(f"Movimientos: {TOTAL_STEPS}")
-print(f"Episodios completados: {completed_episodes}")
-print(f"Actualizaciones: {updates}")
-print(f"Recompensa acumulada: {total_reward:.0f}")
-
-if last_loss is not None:
-    print(f"Última pérdida Huber: {float(last_loss):.3f}")
-
-print(f"Epsilon final: {epsilon:.3f}")
-
-# Informar si quedó una partida sin finalizar.
-if episode_steps > 0:
-    print(f"Episodio incompleto: {episode_steps} pasos, "
-          f"{episode_reward:.0f} puntos")
-
-
-def evaluate_agent(epsilon, seed):
-    """Evalúa una partida sin entrenar ni modificar los parámetros."""
-
-    # Crear una partida independiente del entrenamiento.
-    eval_state = env.reset(jax.random.PRNGKey(seed))
-    eval_key = jax.random.PRNGKey(seed + 1000)
-
-    # Ejecutar hasta que termine la partida.
-    while not bool(eval_state.terminated):
-
-        # Consultar los valores Q de la red entrenada.
-        obs = observe(eval_state)
-        q_values = predict(online, obs[None, ...])[0]
-
-        # Seleccionar una acción según el epsilon de evaluación.
-        eval_key, action = select_action(
-            eval_key,
-            q_values,
-            env.legal_actions(eval_state),
-            epsilon
-        )
-
-        eval_state, _ = environment_step(eval_state, action)
-
-    return int(eval_state.score), int(eval_state.step)
-
-
-# Evaluar ambas políticas con 20 semillas compartidas.
-seeds = list(range(100, 103))
-
-dqn_scores = []
-random_scores = []
-
-for seed in seeds:
-
-    # Evaluar sin entrenar ni modificar los parámetros.
-    dqn_score, _ = evaluate_agent(0.0, seed)
-    random_score, _ = evaluate_agent(1.0, seed)
-
-    dqn_scores.append(dqn_score)
-    random_scores.append(random_score)
+    print(f"Pasos totales: {pasos}")
+    print(f"Actualizaciones: {updates}")
+    print(f"Niveles completados: {niveles}")
+    print(f"Resultados: {carpeta}")
+    print("ENTRENAMIENTO FINALIZADO")
 
 
-# Resumen estadístico de ambas políticas.
-print("\n========== EVALUACIÓN ==========")
-print(f"Partidas por política: {len(seeds)}")
-
-print(f"{'Métrica':<20}{'DQN':>10}{'Aleatorio':>12}")
-
-print(f"{'Promedio':<20}"
-      f"{sum(dqn_scores)/len(dqn_scores):>10.2f}"
-      f"{sum(random_scores)/len(random_scores):>12.2f}")
-
-print(f"{'Mediana':<20}"
-      f"{median(dqn_scores):>10.2f}"
-      f"{median(random_scores):>12.2f}")
-
-print(f"{'Desv. estándar':<20}"
-      f"{stdev(dqn_scores):>10.2f}"
-      f"{stdev(random_scores):>12.2f}")
-
-# Guardar los parámetros de la red entrenada.
-model_path = model_dir / "dqn_model.msgpack"
-
-with open(model_path, "wb") as archivo:
-    archivo.write(serialization.to_bytes(online))
-
-print(f"\nModelo guardado en: {model_path}")
+if __name__ == "__main__":
+    entrenar(TOTAL_STEPS, WARMUP_STEPS, SEED)
