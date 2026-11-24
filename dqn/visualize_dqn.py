@@ -4,29 +4,15 @@
 import argparse
 from pathlib import Path
 
-import jax
 import jax.numpy as jnp
-from flax import serialization
 
 from pacman_az import env
 from dqn.dqn_network import QNetwork
+from dqn.evaluate_dqn import cargar_modelo as cargar_parametros
 from visor import grabar_partida
 
 
 SPATIAL_CHANNELS = env.OBS_SPATIAL_CHANNELS
-
-
-def cargar_parametros(checkpoint):
-    """Carga los parámetros online de un checkpoint."""
-
-    datos = serialization.msgpack_restore(
-        Path(checkpoint).expanduser().read_bytes()
-    )
-
-    if "params" not in datos:
-        raise ValueError("El checkpoint no contiene parámetros.")
-
-    return jax.device_put(datos["params"])
 
 
 def crear_politica(params):

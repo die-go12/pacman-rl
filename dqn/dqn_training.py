@@ -140,31 +140,20 @@ def train_step(state, batch, gamma, reward_scale, huber_delta):
             )
         )
 
-        metrics = {
-            "q_mean": jnp.mean(q_selected),
-            "target_mean": jnp.mean(targets),
-            "td_abs_mean": jnp.mean(jnp.abs(td_errors)),
-            "reward_mean": jnp.mean(rewards),
-            "scaled_reward_mean": jnp.mean(scaled_rewards),
-        }
-
-        return loss, metrics
+        return loss, jnp.mean(jnp.abs(td_errors))
 
     # Calcular pérdida y gradientes en una misma evaluación.
-    (loss, metrics), grads = jax.value_and_grad(
+    (loss, td_abs_mean), grads = jax.value_and_grad(
         loss_fn,
         has_aux=True,
     )(state.params)
-
-    grad_norm = optax.global_norm(grads)
 
     # Actualizar exclusivamente la red online.
     state = state.apply_gradients(grads=grads)
 
     metrics = {
-        **metrics,
         "loss": loss,
-        "grad_norm": grad_norm,
+        "td_abs_mean": td_abs_mean,
     }
 
     return state, metrics

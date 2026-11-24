@@ -23,13 +23,26 @@ SPATIAL_CHANNELS = env.OBS_SPATIAL_CHANNELS
 def cargar_modelo(ruta):
     """Recupera los parámetros online del checkpoint."""
 
-    with open(ruta, "rb") as archivo:
-        datos = serialization.msgpack_restore(archivo.read())
+    datos = serialization.msgpack_restore(Path(ruta).expanduser().read_bytes())
 
     if "params" not in datos:
         raise ValueError("Checkpoint sin parámetros de la red.")
 
     return jax.device_put(datos["params"])
+
+
+def acumular_fases(estados, info, pasos_fase, pellets_fase):
+    """Cruza la vida actual con la presencia de píldoras en el mapa."""
+    entornos = jnp.arange(estados.lives.shape[0])
+    vidas = jnp.clip(env.START_LIVES - estados.lives, 0, env.START_LIVES - 1)
+    # La transición pertenece a la vida y al mapa anteriores al movimiento.
+    sin_pildoras = (~jnp.any(estados.pellets == 2, axis=(1, 2))).astype(jnp.int32)
+    activa = ~estados.terminated
+    indice = (entornos, vidas, sin_pildoras)
+    return (
+        pasos_fase.at[indice].add(activa.astype(jnp.int32)),
+        pellets_fase.at[indice].add(jnp.where(activa, info.pellets_eaten, 0)),
+    )
 
 
 @partial(jax.jit, static_argnames=("pasos",))
@@ -39,7 +52,7 @@ def evaluar_bloque(params, estados, contadores, pasos=PASOS_BLOQUE):
     red = QNetwork()
 
     def avanzar(carry, _):
-        estados, pellets, fantasmas, muertes, niveles = carry
+        estados, pellets, fantasmas, muertes, niveles, pasos_fase, pellets_fase = carry
 
         # Observación e inferencia.
         obs = jax.vmap(env.observe)(estados)
@@ -67,10 +80,13 @@ def evaluar_bloque(params, estados, contadores, pasos=PASOS_BLOQUE):
         fantasmas = fantasmas + info.ghosts_eaten
         muertes = muertes + info.died.astype(jnp.int32)
         niveles = niveles + info.level_cleared.astype(jnp.int32)
+        pasos_fase, pellets_fase = acumular_fases(
+            estados, info, pasos_fase, pellets_fase
+        )
 
         # env.step mantiene congeladas las partidas terminadas.
         return (
-            siguientes, pellets, fantasmas, muertes, niveles
+            siguientes, pellets, fantasmas, muertes, niveles, pasos_fase, pellets_fase
         ), None
 
     contadores = jax.lax.scan(
@@ -109,6 +125,9 @@ def evaluar(checkpoint, num_episodios, seed):
         contadores = tuple(
             jnp.zeros(NUM_ENVS, dtype=jnp.int32)
             for _ in range(4)
+        ) + tuple(
+            jnp.zeros((NUM_ENVS, env.START_LIVES, 2), dtype=jnp.int32)
+            for _ in range(2)
         )
 
         # Continuar hasta terminar todas las partidas.
@@ -126,7 +145,7 @@ def evaluar(checkpoint, num_episodios, seed):
             jax.device_get(estados.truncated)
         )
 
-        pellets, fantasmas, muertes, niveles = [
+        pellets, fantasmas, muertes, niveles, pasos_fase, pellets_fase = [
             np.asarray(jax.device_get(x))
             for x in contadores
         ]
@@ -144,6 +163,29 @@ def evaluar(checkpoint, num_episodios, seed):
                 "muertes": int(muertes[i]),
                 "niveles_completados": int(niveles[i]),
                 "truncado": bool(truncated[i]),
+                "por_vida": [
+                    {
+                        "vida": vida + 1,
+                        "pasos": int(pasos_fase[i, vida].sum()),
+                        "pellets": int(pellets_fase[i, vida].sum()),
+                        **{
+                            fase: {
+                                "pasos": int(pasos_fase[i, vida, j]),
+                                "pellets": int(pellets_fase[i, vida, j]),
+                            }
+                            for j, fase in enumerate(("con_pildoras", "sin_pildoras"))
+                        },
+                    }
+                    for vida in range(env.START_LIVES)
+                    if pasos_fase[i, vida].any()
+                ],
+                "por_fase_pildoras": {
+                    fase: {
+                        "pasos": int(pasos_fase[i, :, j].sum()),
+                        "pellets": int(pellets_fase[i, :, j].sum()),
+                    }
+                    for j, fase in enumerate(("con_pildoras", "sin_pildoras"))
+                },
             }
 
             resultados.append(resultado)

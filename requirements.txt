@@ -1,5 +1,6 @@
 jax>=0.4.30
 flax>=0.8
+optax
 numpy
 
 # solo para grabar videos (visor.py)

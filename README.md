@@ -75,3 +75,42 @@ pip install -r requirements.txt
 ```
 
 Para usar la GPU, JAX necesita la versión con CUDA (`pip install "jax[cuda12]"`), disponible en Linux, WSL2 o Google Colab.
+
+## Entrenar y evaluar DQN
+
+Este comando entrena DQN en CUDA con la recompensa original del entorno.
+Ejecútalo desde la raíz del repositorio.
+
+```bash
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
+  python -m dqn.train_dqn --total-steps 20000000 --seed 1 --gamma 0.995 \
+  --reward-mode original --replay-device gpu
+```
+
+La comparación principal entre agentes usa la recompensa original
+(`info.reward`). Para los experimentos que cambian la recompensa de aprendizaje
+de DQN, usa `--reward-mode pellets`. El puntaje del entorno se conserva en ambos
+modos. Usa `--replay-device cpu` si prefieres guardar el buffer en RAM.
+
+Con la configuración predeterminada, cada bloque recolecta 16 movimientos en
+cada uno de los 4 entornos. El presupuesto cuenta las 64 transiciones del bloque.
+Un presupuesto que no sea múltiplo de 64 termina en el siguiente bloque completo.
+Las corridas guardan la configuración, las métricas y hasta cinco checkpoints en
+`runs/dqn/<fecha-hora>/`.
+
+Para evaluar 100 partidas sin exploración, reemplaza la carpeta del ejemplo por
+la ruta que el entrenador muestra en `Resultados`.
+
+```bash
+corrida=runs/dqn/AAAAmmdd-HHMMSS-ffffff
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
+  python -m dqn.evaluate_dqn \
+  --checkpoint "$corrida/checkpoint_020000000.msgpack" --episodes 100 --seed 123
+```
+
+La evaluación guarda un JSON junto al checkpoint con el puntaje, los pasos y los
+niveles completados de cada partida. Llegar al nivel 9 equivale a completar al
+menos ocho niveles. Para guardar el estado completo al final de una corrida,
+incluido el replay, añade `--save-resume`. Puedes continuar con
+`--resume-from <ruta-a-resume.npz>` y un `--total-steps` acumulado mayor,
+manteniendo la configuración de entrenamiento.
