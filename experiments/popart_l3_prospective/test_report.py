@@ -185,7 +185,12 @@ class ReportTests(unittest.TestCase):
         fixture(self.root);original={p.name:report.digest(p) for p in self.root.iterdir()}
         archive=self.root/"bundle.zip"
         command=[sys.executable,"-m","experiments.popart_l3_prospective.report","--output",str(self.root),"--archive",str(archive)]
-        child=subprocess.run(command,capture_output=True,text=True,env=dict(os.environ,MPLBACKEND="Agg",PYTHONDONTWRITEBYTECODE="1"))
+        # Inspect the actual reporting process, not the unittest runner: simulator tests legitimately load JAX.
+        probe = ("import runpy, sys\ntry:\n"
+                 "    runpy.run_module('experiments.popart_l3_prospective.report', run_name='__main__')\n"
+                 "finally:\n    assert 'jax' not in sys.modules, 'report loaded JAX'")
+        child=subprocess.run([sys.executable,"-c",probe,*command[3:]],capture_output=True,text=True,
+                             env=dict(os.environ,MPLBACKEND="Agg",PYTHONDONTWRITEBYTECODE="1"))
         self.assertEqual(child.returncode,0,child.stdout+child.stderr)
         for name,expected in original.items():self.assertEqual(report.digest(self.root/name),expected)
         text=(self.root/"presentation/report.md").read_text(encoding="utf-8")
@@ -200,7 +205,6 @@ class ReportTests(unittest.TestCase):
             self.assertFalse(any(name.endswith(".msgpack") for name in zipped.namelist()))
         before=report.digest(archive);repeated=subprocess.run(command,capture_output=True,text=True)
         self.assertNotEqual(repeated.returncode,0);self.assertEqual(report.digest(archive),before)
-        self.assertNotIn("jax",sys.modules)
 
 
 if __name__=="__main__":unittest.main(verbosity=2)
