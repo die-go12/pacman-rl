@@ -78,13 +78,12 @@ Para usar la GPU, JAX necesita la versión con CUDA (`pip install "jax[cuda12]"`
 
 ## Entrenar y evaluar DQN
 
-Este comando entrena DQN en CUDA con la recompensa original del entorno.
-Ejecútalo desde la raíz del repositorio.
+Desde la raíz del repositorio, este comando reproduce una corrida del baseline
+de DQN en CUDA con la recompensa original y 10 millones de transiciones.
 
 ```bash
 JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
-  python -m dqn.train_dqn --total-steps 20000000 --seed 1 --gamma 0.995 \
-  --reward-mode original --replay-device gpu
+  python -m dqn.train_dqn --seed 1
 ```
 
 La comparación principal entre agentes usa la recompensa original
@@ -92,8 +91,8 @@ La comparación principal entre agentes usa la recompensa original
 de DQN, usa `--reward-mode pellets`. El puntaje del entorno se conserva en ambos
 modos. Usa `--replay-device cpu` si prefieres guardar el buffer en RAM.
 
-Con la configuración predeterminada, cada bloque recolecta 16 movimientos en
-cada uno de los 4 entornos. El presupuesto cuenta las 64 transiciones del bloque.
+Con la configuración predeterminada, cada bloque recolecta 4 movimientos en
+cada uno de los 16 entornos. El presupuesto cuenta las 64 transiciones del bloque.
 Un presupuesto que no sea múltiplo de 64 termina en el siguiente bloque completo.
 Las corridas guardan la configuración, las métricas y hasta cinco checkpoints en
 `runs/dqn/<fecha-hora>/`.
@@ -105,7 +104,7 @@ la ruta que el entrenador muestra en `Resultados`.
 corrida=runs/dqn/AAAAmmdd-HHMMSS-ffffff
 JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
   python -m dqn.evaluate_dqn \
-  --checkpoint "$corrida/checkpoint_020000000.msgpack" --episodes 100 --seed 123
+  --checkpoint "$corrida/checkpoint_010000000.msgpack" --episodes 100 --seed 123
 ```
 
 La evaluación guarda un JSON junto al checkpoint con el puntaje, los pasos y los
@@ -114,3 +113,6 @@ menos ocho niveles. Para guardar el estado completo al final de una corrida,
 incluido el replay, añade `--save-resume`. Puedes continuar con
 `--resume-from <ruta-a-resume.npz>` y un `--total-steps` acumulado mayor,
 manteniendo la configuración de entrenamiento.
+
+El [registro de experimentos de DQN](experimentos/dqn/README.md) reúne la
+configuración del baseline, sus variantes y los resultados de evaluación.

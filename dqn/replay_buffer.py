@@ -128,13 +128,20 @@ class ReplayBufferGPU:
         self.size = min(self.capacity, self.size + n)
 
     def sample(self, batch_size):
+        return self._sample(batch_size, (batch_size,))
+
+    def sample_batches(self, batch_size, num_batches):
+        """Muestrea varios minibatches independientes con una sola transferencia."""
+        return self._sample(batch_size, (num_batches, batch_size))
+
+    def _sample(self, batch_size, shape):
         if batch_size <= 0:
             raise ValueError("batch_size debe ser positivo.")
         if self.size < batch_size:
             raise ValueError("No hay suficientes experiencias.")
 
         # Reutilizar la secuencia del buffer CPU. Solo se transfieren los índices.
-        indices = self.rng.integers(0, self.size, size=batch_size).astype(np.int32)
+        indices = self.rng.integers(0, self.size, size=shape).astype(np.int32)
         return _muestrear_en_dispositivo(
             self.almacen, jax.device_put(indices, self.device)
         )

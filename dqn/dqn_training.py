@@ -20,9 +20,7 @@ class DQNTrainState(train_state.TrainState):
     target_params: Any
 
 
-def create_train_state(
-    rng, learning_rate=1e-4, grad_clip_norm=10.0
-):
+def create_train_state(rng, learning_rate=1e-4):
     """Inicializa la red, el optimizador y la red objetivo."""
 
     network = QNetwork()
@@ -44,11 +42,7 @@ def create_train_state(
         dummy_global,
     )["params"]
 
-    # Adam con clipping global de gradientes.
-    optimizer = optax.chain(
-        optax.clip_by_global_norm(grad_clip_norm),
-        optax.adam(learning_rate),
-    )
+    optimizer = optax.adam(learning_rate)
 
     return DQNTrainState.create(
         apply_fn=network.apply,
@@ -59,7 +53,7 @@ def create_train_state(
 
 
 @jax.jit
-def train_step(state, batch, gamma, reward_scale, huber_delta):
+def train_step(state, batch, gamma, reward_scale, huber_delta=None):
     """Realiza una actualización de gradiente del DQN."""
 
     # Recuperar el minibatch y convertir las entradas
@@ -132,18 +126,15 @@ def train_step(state, batch, gamma, reward_scale, huber_delta):
 
         td_errors = targets - q_selected
 
-        loss = jnp.mean(
-            optax.huber_loss(
-                q_selected,
-                targets,
-                delta=huber_delta,
-            )
-        )
-
-        return loss, jnp.mean(jnp.abs(td_errors))
+        if huber_delta is None:
+            loss = jnp.mean(jnp.square(td_errors))
+        else:
+            # Iguala la pendiente de MSE en el tramo cuadrático.
+            loss = 2.0 * jnp.mean(optax.huber_loss(q_selected, targets, delta=huber_delta))
+        return loss, jnp.abs(td_errors)
 
     # Calcular pérdida y gradientes en una misma evaluación.
-    (loss, td_abs_mean), grads = jax.value_and_grad(
+    (loss, td_abs), grads = jax.value_and_grad(
         loss_fn,
         has_aux=True,
     )(state.params)
@@ -153,7 +144,8 @@ def train_step(state, batch, gamma, reward_scale, huber_delta):
 
     metrics = {
         "loss": loss,
-        "td_abs_mean": td_abs_mean,
+        "td_abs_mean": jnp.mean(td_abs),
+        "td_abs": td_abs,
     }
 
     return state, metrics
@@ -166,3 +158,24 @@ def sync_target_network(state):
     return state.replace(
         target_params=state.params,
     )
+
+
+@jax.jit
+def train_block(state, batches, updates, target_sync_every, gamma, reward_scale, huber_delta=None):
+    """Entrena sobre minibatches consecutivos y sincroniza en el paso correspondiente."""
+    update_numbers = updates + jnp.arange(1, batches.actions.shape[0] + 1)
+
+    def update(state, inputs):
+        batch, number = inputs
+        state, metrics = train_step(state, batch, gamma, reward_scale, huber_delta)
+        state = jax.lax.cond(
+            number % target_sync_every == 0, sync_target_network, lambda state: state, state
+        )
+        return state, metrics
+
+    state, metrics = jax.lax.scan(update, state, (batches, update_numbers))
+    return state, {
+        "loss": metrics["loss"][-1],
+        "td_abs_mean": metrics["td_abs_mean"][-1],
+        "td_abs": metrics["td_abs"].reshape(-1),
+    }

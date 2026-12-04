@@ -1,76 +1,41 @@
 # Experimentos de DQN en Pac-Man
 
-Resultados de entrenamiento desde cero con DQN en el entorno JAX compartido. El objetivo es completar el nivel 8 y llegar al 9. **Ninguna partida de estas evaluaciones alcanzó el nivel 9.**
+Comparamos un baseline de DQN clásico, cinco variantes a 10 millones de transiciones y una extensión del baseline a 20 millones. En las 2.100 partidas de evaluación, ninguna configuración completó el primer nivel. El puntaje sí cambió entre configuraciones y aumentó al duplicar el presupuesto.
 
-## Protocolo
+## Baseline y protocolo
 
-- Cada checkpoint se evaluó en 100 partidas sin exploración, con semilla base 123, inicio habitual y los límites del entorno. Las tablas indican la semilla de entrenamiento.
-- Las llegadas son acumulativas. Llegar al nivel N requiere completar al menos N−1 niveles.
-- El modo original entrena con info.reward. El modo experimental pellets asigna +30 por pellet o píldora de poder, +25 por fantasma y −100 por vida perdida. El puntaje de evaluación es el del juego en ambos modos.
-- El presupuesto cuenta cada transición de todos los entornos paralelos. Los tiempos de entrenamiento se redondean al segundo. El signo ≈ señala tiempos interpolados entre dos filas del registro.
-- Cada evaluación enlazada incluye los 100 resultados por partida. Su carpeta guarda también el config.json original. Las configuraciones históricas anteriores al replay en GPU omiten el campo replay_device y usaron el buffer en CPU.
+- Entrenamos desde cero con las semillas 1, 0 y 3 por configuración. Usamos el entorno JAX compartido y su recompensa original con escala 1,0.
+- El baseline usa retorno de un paso, replay uniforme en GPU de 20.000 transiciones, minibatch de 32, Adam con tasa `1e-4`, pérdida MSE, sin recorte global de gradiente y descuento `0.99`.
+- Recolectamos con 16 entornos paralelos y 4 pasos por entorno. Tras 80.000 transiciones de calentamiento hacemos 16 actualizaciones por bloque de 64 transiciones y sincronizamos la red objetivo cada 250 actualizaciones. Épsilon baja de 1,0 a 0,01 durante el primer millón de transiciones, contado desde el inicio.
+- Evaluamos el checkpoint final de cada entrenamiento en 100 partidas sin exploración, con semilla base de evaluación 123. Medimos el promedio de niveles completados por partida y la distribución del avance. Completar el nivel 1 y llegar al nivel 9 son hitos de esa distribución. Registramos también el puntaje, los puntos del tablero comidos, los fantasmas comidos y el tiempo de cómputo.
+- Adoptamos como referencia el DQN de Atari en JAX de CleanRL. Adaptamos la recolección paralela y la capacidad del replay al simulador y a la GPU local. Conservamos la recompensa del entorno en sus unidades originales. [DQN de Atari en CleanRL](https://github.com/vwxyzjn/cleanrl/blob/master/cleanrl/dqn_atari_jax.py)
 
-## Recompensa de entrenamiento a 20 millones
+## Resultados
 
-Ambas corridas usaron la semilla 3, el replay en CPU con 20.000 entradas, batch 32 y decaimiento de épsilon de 300.000 transiciones.
+Cada fila resume tres entrenamientos y 300 partidas de evaluación. Los tiempos son promedios por entrenamiento. Los puntos del tablero comidos incluyen las píldoras de poder.
 
-| Recompensa | Completaron nivel 1 | Llegaron al 3 | Llegaron al 4 | Llegaron al 5 | Puntaje medio | Tiempo de entrenamiento | Evaluación |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Original | 0/100 | 0/100 | 0/100 | 0/100 | 6.209,4 | 2 h 27 min 24 s | [JSON](corridas/20261120-151751-578361/eval_checkpoint_020000000_seed123.json) |
-| pellets | 87/100 | 30/100 | 3/100 | 0/100 | 6.242,2 | 2 h 46 min 41 s | [JSON](corridas/20261121-133017-001031/eval_checkpoint_020000000_seed123.json) |
+| Configuración | Transiciones | Niveles por partida | Completaron el nivel 1 | Puntaje medio | Puntos del tablero comidos | Puntos tras agotar las píldoras | Fantasmas comidos | Tiempo de entrenamiento |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 10.000.000 | 0 | 0/300 | 4.070,8 | 206,8 | 50,4 | 5,28 | 41 min 34 s |
+| Decaimiento de épsilon de 250.000 | 10.000.000 | 0 | 0/300 | 4.997,0 | 186,4 | 33,2 | 7,63 | 40 min 56 s |
+| Decaimiento de épsilon de 4 millones | 10.000.000 | 0 | 0/300 | 4.320,2 | 208,2 | 43,6 | 5,59 | 42 min 9 s |
+| Descuento `0.995` | 10.000.000 | 0 | 0/300 | 4.560,5 | 196,9 | 47,1 | 6,10 | 43 min 29 s |
+| Huber con umbral `50` | 10.000.000 | 0 | 0/300 | 4.270,4 | 208,5 | 43,4 | 5,62 | 40 min 26 s |
+| Tasa de aprendizaje `6.25e-5` | 10.000.000 | 0 | 0/300 | 4.087,1 | 201,4 | 38,6 | 5,52 | 46 min 48 s |
+| Baseline extendido | 20.000.000 | 0 | 0/300 | 5.510,7 | 201,1 | 47,4 | 7,55 | 1 h 25 min 51 s |
 
-Los puntajes medios fueron parecidos, pero el avance por niveles fue distinto. La primera corrida es una referencia histórica de DQN con la recompensa original. La comparación principal con PPO y Gumbel AlphaZero requiere esa recompensa y un protocolo común para los tres agentes.
+El [registro por corrida y partida](resultados.json) contiene las configuraciones efectivas y los datos usados para calcular la tabla. El campo `columnas_partidas` indica el orden de los valores de cada partida.
 
-## Decaimiento de épsilon a 10 millones
+## Motivación de las variantes
 
-Las cuatro corridas usaron pellets, batch 32, 20.000 entradas en el replay en GPU y tasa de aprendizaje de 0,0001. Dentro de cada semilla, el decaimiento fue el único cambio registrado en la configuración.
+- **Exploración.** Comparamos el millón de transiciones de CleanRL con las 250.000 de Dopamine JAX. También probamos 4 millones para medir un cambio proporcional en la dirección opuesta, con el mismo épsilon final y el decaimiento contado desde el inicio. [Configuración de Dopamine JAX](https://github.com/google/dopamine/blob/master/dopamine/jax/agents/dqn/configs/dqn.gin)
+- **Descuento.** Con `0.995` una recompensa a 200 pasos conserva cerca del 37 % de su peso, frente al 13 % con `0.99`. Usamos 200 pasos como aproximación a la duración observada de la fase sin píldoras, cuyas medianas por semilla estuvieron entre 151 y 190 pasos.
+- **Pérdida.** En un diagnóstico con 98.304 transiciones de los checkpoints de MSE, el 1 % de los errores TD absolutos más grandes concentró cerca del 47 % de la pérdida cuadrática. Elegimos el umbral 50 porque estaba cerca del percentil 90 del error absoluto. Usamos el doble de la pérdida Huber estándar para igualar la pendiente de MSE para errores pequeños. [Mnih et al., métodos de entrenamiento](https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf)
+- **Tasa de aprendizaje.** Probamos la tasa de Adam de Dopamine JAX y mantuvimos iguales los demás parámetros del optimizador. [Configuración de Dopamine JAX](https://github.com/google/dopamine/blob/master/dopamine/jax/agents/dqn/configs/dqn.gin)
+- **Presupuesto.** Duplicamos las transiciones desde cero con las mismas semillas y el mismo calendario de exploración para medir si más entrenamiento mejoraba el avance.
 
-| Semilla | Decaimiento | Completaron nivel 1 | Llegaron al 3 | Llegaron al 4 | Llegaron al 5 | Puntaje medio | Tiempo de entrenamiento | Evaluación |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 300.000 | 24/100 | 0/100 | 0/100 | 0/100 | 2.809,6 | 1 h 17 min 35 s | [JSON](corridas/20261123-153626-946916/eval_checkpoint_010000000_seed123.json) |
-| 1 | 1.000.000 | 90/100 | 13/100 | 1/100 | 0/100 | 5.787,9 | 1 h 3 min 41 s | [JSON](corridas/20261123-101104-093608/eval_checkpoint_010000000_seed123.json) |
-| 0 | 300.000 | 29/100 | 0/100 | 0/100 | 0/100 | 3.635,9 | 1 h 8 min 37 s | [JSON](corridas/20261123-170657-872518/eval_checkpoint_010000000_seed123.json) |
-| 0 | 1.000.000 | 68/100 | 12/100 | 1/100 | 0/100 | 4.849,1 | 1 h 6 min 33 s | [JSON](corridas/20261123-181543-312600/eval_checkpoint_010000000_seed123.json) |
+## Conclusiones
 
-El decaimiento de 1 millón mejoró la tasa de completar el nivel 1 y la llegada al nivel 3 en ambas semillas.
+Las cinco variantes a 10 millones recogieron menos puntos después de agotar las píldoras que el baseline, en promedio. El decaimiento de 250.000 dio el puntaje medio más alto a ese presupuesto y aumentó los fantasmas comidos de 5,28 a 7,63 por partida. A 20 millones, el puntaje medio del baseline subió un 35,4 % y se comieron más fantasmas. El avance por niveles se mantuvo en cero en ambas comparaciones.
 
-## Configuración experimental a 20 millones y referencia a 30 millones
-
-Las tres corridas usaron pellets, batch 32, 20.000 entradas en el replay en GPU y tasa de aprendizaje de 0,0001.
-
-| Transiciones | Semilla | Decaimiento | Completaron nivel 1 | Llegaron al 3 | Llegaron al 4 | Llegaron al 5 | Puntaje medio | Tiempo de entrenamiento | Evaluación |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 20.000.000 | 1 | 1.000.000 | 96/100 | 52/100 | 9/100 | 0/100 | 7.615,8 | 2 h 15 min 2 s | [JSON](corridas/20261124-100321-376283/eval_checkpoint_020000000_seed123.json) |
-| 20.000.000 | 0 | 1.000.000 | 98/100 | 41/100 | 6/100 | 1/100 | 6.949,7 | 2 h 11 min 13 s | [JSON](corridas/20261124-122347-600621/eval_checkpoint_020000000_seed123.json) |
-| 30.000.000 | 1 | 300.000 | 98/100 | 63/100 | 20/100 | 1/100 | 8.527,7 | 3 h 35 min 32 s | [JSON](corridas/20261122-234143-546752/eval_checkpoint_030000000_seed123.json) |
-
-La referencia de 30 millones llegó al nivel 4 en más partidas. También usó un decaimiento diferente al de las corridas de 20 millones.
-
-## Capacidad del replay y tamaño de batch a 20 millones
-
-El control de cada semilla es la corrida de 20 millones de la tabla anterior. En las pruebas con batch 64 se usó la revisión posterior a la limpieza del código de DQN. Se conserva el identificador de cada corrida para localizar los datos locales.
-
-| Cambio | Semilla | Completaron nivel 1 | Llegaron al 3 | Llegaron al 4 | Llegaron al 5 | Puntaje medio | Tiempo de entrenamiento | Corrida |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Buffer de 30.000 | 1 | 84/100 | 49/100 | 8/100 | 1/100 | 6.895,0 | 2 h 11 min 27 s | 20261124-145333-471219 |
-| Buffer de 30.000 | 0 | 90/100 | 39/100 | 6/100 | 0/100 | 6.595,6 | 2 h 12 min 19 s | 20261124-171058-806293 |
-| Batch 64 | 1 | 88/100 | 23/100 | 2/100 | 0/100 | 5.863,3 | 2 h 12 min 36 s | 20261124-233926-542910 |
-| Batch 64 | 0 | 89/100 | 33/100 | 2/100 | 0/100 | 5.934,1 | 2 h 11 min 8 s | 20261125-015857-717987 |
-
-Mantuvimos **buffer de 20.000 y batch 32**. Ambos ajustes redujeron las llegadas al nivel 3 en las dos semillas. El buffer de 30.000 dio resultados mixtos en los niveles 4 y 5.
-
-## Retornos de tres pasos a 5 millones
-
-Con la semilla 3, pellets y replay en GPU, pasar de un paso a tres redujo la tasa de completar el nivel 1 de **29/100 a 11/100** y la llegada al nivel 3 de **2/100 a 0/100**. El puntaje medio bajó de **3.760,8 a 2.990,1** y el tiempo subió de **31 min 39 s a 1 h 29 min 2 s**. Estos valores proceden del registro de la comparación original. La carpeta de la variante de tres pasos fue retirada.
-
-## Corrida exploratoria de 50 millones
-
-Semilla 1, pellets, buffer en GPU de 20.000, batch 32 y decaimiento de 5 millones. Todos los puntos corresponden a la corrida 20261124-004813-023082.
-
-| Transiciones | Completaron nivel 1 | Llegaron al 3 | Llegaron al 4 | Llegaron al 5 | Puntaje medio | Tiempo de entrenamiento |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 30.000.000 | 73/100 | 12/100 | 0/100 | 0/100 | 5.070,2 | ≈ 4 h 0 min 5 s |
-| 40.000.000 | 84/100 | 34/100 | 3/100 | 1/100 | 6.254,2 | ≈ 5 h 2 min 18 s |
-| 50.000.000 | 85/100 | 28/100 | 2/100 | 0/100 | 6.032,6 | 6 h 4 min 21 s |
-
-El checkpoint de 40 millones llegó más lejos en esta corrida. A 50 millones bajaron las llegadas a los niveles 3 y 4.
+Conservamos el baseline con recompensa original como referencia de DQN. El presupuesto y las condiciones de la evaluación final con PPO y Gumbel AlphaZero quedan sujetos al protocolo común del equipo.

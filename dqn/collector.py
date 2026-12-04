@@ -193,13 +193,12 @@ def _preparar_lote_gpu(transiciones, reward_mode):
 
 
 def almacenar_bloque_gpu(buffer, transiciones, reward_mode="original"):
-    """Conserva las experiencias en GPU y copia las métricas a RAM."""
+    """Inserta las experiencias y devuelve las métricas aún en el dispositivo."""
     buffer.add_batch(_preparar_lote_gpu(transiciones, reward_mode))
-    datos = jax.device_get({
+    return {
         nombre: transiciones[nombre]
         for nombre in (
-            "rewards", "died", "level_cleared", "pellets_eaten", "ghosts_eaten",
-            "terminated", "truncated",
+            "rewards", "died", "level_cleared", "truncated",
+            "terminated", "episode_score",
         )
-    })
-    return _resumir_bloque(datos)
+    }

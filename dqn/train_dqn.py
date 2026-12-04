@@ -7,6 +7,7 @@ import math
 import os
 import re
 import time
+from contextlib import nullcontext
 from datetime import datetime
 from functools import partial
 from pathlib import Path
@@ -25,44 +26,44 @@ from dqn.collector import (
 from dqn.replay_buffer import ReplayBuffer, ReplayBufferGPU
 from dqn.dqn_training import (
     create_train_state,
+    train_block,
     train_step,
     sync_target_network,
 )
 
 
-# Configuración
-TOTAL_STEPS = 1_000_000
+# Baseline DQN de CleanRL adaptado al entorno compartido.
+TOTAL_STEPS = 10_000_000
 SEED = 3
-NUM_ENVS = 4
-PASOS_BLOQUE = 16
+NUM_ENVS = 16
+TRANSICIONES_POR_BLOQUE = 64
 BUFFER_CAPACITY = 20_000
 BATCH_SIZE = 32
 
 GAMMA = 0.99
 LEARNING_RATE = 1e-4
-WARMUP_STEPS = 10_000
-UPDATES_PER_BLOCK = 8
-TARGET_SYNC_EVERY = 1_000
+WARMUP_STEPS = 80_000
+UPDATES_PER_BLOCK = 16
+TARGET_SYNC_EVERY = 250
 
 EPSILON_START = 1.0
-EPSILON_END = 0.1
-EPSILON_DECAY_STEPS = 300_000
+EPSILON_END = 0.01
+EPSILON_DECAY_STEPS = 1_000_000
 
-# Estabilidad del entrenamiento.
-REWARD_SCALE = 0.001
-HUBER_DELTA = 1.0
-GRAD_CLIP_NORM = 10.0
+REWARD_SCALE = 1.0
 
 LOG_EVERY = 10_240
+PROFILE_START = 102_400
+PROFILE_END = 112_640
 CHECKPOINT_EVERY = 200_000
 
 
 def epsilon_actual(
-    pasos, warmup, epsilon_end=EPSILON_END, epsilon_decay_steps=EPSILON_DECAY_STEPS,
+    pasos, epsilon_end=EPSILON_END, epsilon_decay_steps=EPSILON_DECAY_STEPS,
 ):
     """Decaimiento lineal de epsilon."""
     progreso = min(
-        max(pasos - warmup, 0) / epsilon_decay_steps,
+        max(pasos, 0) / epsilon_decay_steps,
         1.0,
     )
     return EPSILON_START + progreso * (
@@ -197,51 +198,63 @@ def registrar(carpeta, fila):
 def entrenar(
     total_steps, warmup, seed, gamma=GAMMA, epsilon_end=EPSILON_END,
     buffer_capacity=BUFFER_CAPACITY, epsilon_decay_steps=EPSILON_DECAY_STEPS,
-    reward_mode="original", replay_device="cpu", resume_from=None, save_resume=False,
+    reward_mode="original", replay_device="gpu", resume_from=None, save_resume=False,
+    *, reward_scale=REWARD_SCALE, num_envs=NUM_ENVS, profile=False, huber_delta=None,
+    learning_rate=LEARNING_RATE,
 ):
-    bloque = NUM_ENVS * PASOS_BLOQUE
+    bloque = TRANSICIONES_POR_BLOQUE
+    if num_envs <= 0 or bloque % num_envs != 0:
+        raise ValueError(f"num_envs debe ser un divisor positivo de {bloque}.")
+    pasos_bloque = bloque // num_envs
 
     if total_steps <= 0 or warmup < BATCH_SIZE:
         raise ValueError("Pasos o warmup inválidos.")
     if epsilon_decay_steps <= 0:
         raise ValueError("epsilon_decay_steps debe ser mayor que cero.")
+    if not math.isfinite(reward_scale) or reward_scale <= 0:
+        raise ValueError("reward_scale debe ser finito y mayor que cero.")
+    if not math.isfinite(learning_rate) or learning_rate <= 0:
+        raise ValueError("learning_rate debe ser finito y mayor que cero.")
+    if huber_delta is not None and (not math.isfinite(huber_delta) or huber_delta <= 0):
+        raise ValueError("huber_delta debe ser finito y mayor que cero.")
     if reward_mode not in ("original", "pellets"):
         raise ValueError("reward_mode debe ser original o pellets.")
     if replay_device not in ("cpu", "gpu"):
         raise ValueError("replay_device debe ser cpu o gpu.")
 
     config = {
+        "protocol": "cleanrl_adaptado",
         "experiment": f"dqn_reward_{reward_mode}",
         "reward_mode": reward_mode,
         "reward_weights": RECOMPENSA_PELLETS if reward_mode == "pellets" else None,
         "seed": seed,
         "total_steps_requested": total_steps,
-        "num_envs": NUM_ENVS,
-        "pasos_bloque": PASOS_BLOQUE,
+        "num_envs": num_envs,
+        "pasos_bloque": pasos_bloque,
         "buffer_capacity": buffer_capacity,
         "replay_device": replay_device,
         "batch_size": BATCH_SIZE,
         "gamma": gamma,
-        "learning_rate": LEARNING_RATE,
+        "learning_rate": learning_rate,
         "warmup_steps": warmup,
         "updates_per_block": UPDATES_PER_BLOCK,
         "target_sync_every": TARGET_SYNC_EVERY,
         "epsilon_start": EPSILON_START,
         "epsilon_end": epsilon_end,
         "epsilon_decay_steps": epsilon_decay_steps,
-        "reward_scale": REWARD_SCALE,
-        "huber_delta": HUBER_DELTA,
-        "grad_clip_norm": GRAD_CLIP_NORM,
+        "epsilon_decay_start": 0,
+        "reward_scale": reward_scale,
+        "loss": "huber" if huber_delta is not None else "mse",
+        "huber_delta": huber_delta,
+        "grad_clip_norm": None,
     }
 
     key = jax.random.key(seed)
     _, key_red, key_entornos = jax.random.split(key, 3)
 
-    state = create_train_state(
-        key_red, LEARNING_RATE, GRAD_CLIP_NORM
-    )
+    state = create_train_state(key_red, learning_rate)
     estados, claves = iniciar_recolector(
-        key_entornos, NUM_ENVS
+        key_entornos, num_envs
     )
     if replay_device == "gpu":
         crear_buffer = partial(
@@ -265,7 +278,7 @@ def entrenar(
         updates = int(jax.device_get(state.step))
         if modo == "model_checkpoint":
             estados, claves = iniciar_recolector(
-                jax.random.fold_in(key_entornos, progreso["env_steps"]), NUM_ENVS
+                jax.random.fold_in(key_entornos, progreso["env_steps"]), num_envs
             )
         config.update(
             resume_from=str(ruta),
@@ -277,6 +290,10 @@ def entrenar(
     pasos_iniciales = pasos = progreso.get("env_steps", 0)
     if total_steps <= pasos_iniciales:
         raise ValueError("El presupuesto total debe superar los pasos del checkpoint.")
+    if profile and (pasos_iniciales > PROFILE_START or total_steps < PROFILE_END):
+        raise ValueError(f"--profile requiere cubrir el tramo {PROFILE_START} a {PROFILE_END}.")
+    if profile:
+        config["profile"] = True
     if save_resume:
         config["save_resume"] = True
     warmup_until = progreso.get("warmup_until", warmup)
@@ -286,6 +303,19 @@ def entrenar(
     truncamientos = progreso.get("truncations", 0)
     puntuaciones_episodios = progreso.get("episode_scores", [])
     ultimas_metricas = None
+    metricas_pendientes = []
+
+    def recoger_metricas_gpu():
+        nonlocal recompensa_total, muertes, niveles, truncamientos
+        for datos in jax.device_get(metricas_pendientes):
+            recompensa_total += float(datos["rewards"].sum())
+            muertes += int(datos["died"].sum())
+            niveles += int(datos["level_cleared"].sum())
+            truncamientos += int(datos["truncated"].sum())
+            puntuaciones_episodios.extend(
+                datos["episode_score"][datos["terminated"]].tolist()
+            )
+        metricas_pendientes.clear()
 
     carpeta = (
         Path(__file__).resolve().parents[1] / "runs" / "dqn"
@@ -297,6 +327,12 @@ def entrenar(
     siguiente_log = pasos + LOG_EVERY
     siguiente_checkpoint = pasos + CHECKPOINT_EVERY
     inicio = time.perf_counter()
+    perfilando = False
+
+    def anotar(nombre):
+        if perfilando:
+            return jax.profiler.TraceAnnotation(nombre)
+        return nullcontext()
 
     print(f"GPU: {jax.devices()}", flush=True)
     print(f"Resultados: {carpeta}", flush=True)
@@ -304,67 +340,87 @@ def entrenar(
 
     try:
         while pasos < total_steps:
-            epsilon = epsilon_actual(pasos, warmup, epsilon_end, epsilon_decay_steps)
+            if profile and not perfilando and PROFILE_START <= pasos < PROFILE_START + bloque:
+                jax.block_until_ready((state, estados))
+                ruta_traza = carpeta / "trace"
+                print(f"Perfil JAX: {ruta_traza}", flush=True)
+                jax.profiler.start_trace(ruta_traza, create_perfetto_trace=True)
+                perfilando = True
+
+            epsilon = epsilon_actual(pasos, epsilon_end, epsilon_decay_steps)
 
             # Interacción compilada en GPU.
-            estados, claves, transiciones = recolectar(
-                state.params,
-                estados,
-                claves,
-                epsilon=epsilon,
-                pasos=PASOS_BLOQUE,
-            )
+            with anotar("dqn/recolectar"):
+                estados, claves, transiciones = recolectar(
+                    state.params,
+                    estados,
+                    claves,
+                    epsilon=epsilon,
+                    pasos=pasos_bloque,
+                )
 
-            resumen = almacenar(
-                buffer, transiciones, reward_mode=reward_mode
-            )
+            with anotar("dqn/insertar_replay"):
+                resumen = almacenar(buffer, transiciones, reward_mode=reward_mode)
 
             pasos += bloque
-            recompensa_total += resumen["recompensa_total"]
-            muertes += resumen["muertes"]
-            niveles += resumen["niveles_completados"]
-            truncamientos += resumen["truncamientos"]
+            if replay_device == "gpu":
+                metricas_pendientes.append(resumen)
+            else:
+                recompensa_total += resumen["recompensa_total"]
+                muertes += resumen["muertes"]
+                niveles += resumen["niveles_completados"]
+                truncamientos += resumen["truncamientos"]
 
-            # Registrar puntuaciones solo de episodios acabados.
-            if resumen["episodios_terminados"] > 0:
-                terminados = np.asarray(
-                    jax.device_get(transiciones["terminated"])
-                )
-                scores = np.asarray(
-                    jax.device_get(transiciones["episode_score"])
-                )
-                puntuaciones_episodios.extend(
-                    scores[terminados].tolist()
-                )
+                if resumen["episodios_terminados"] > 0:
+                    terminados = np.asarray(
+                        jax.device_get(transiciones["terminated"])
+                    )
+                    scores = np.asarray(
+                        jax.device_get(transiciones["episode_score"])
+                    )
+                    puntuaciones_episodios.extend(scores[terminados].tolist())
 
             # Aprendizaje después del warmup.
-            if pasos >= warmup_until and len(buffer) >= BATCH_SIZE:
-                for _ in range(UPDATES_PER_BLOCK):
-                    batch = buffer.sample(BATCH_SIZE)
-                    state, ultimas_metricas = train_step(
-                        state,
-                        batch,
-                        gamma,
-                        REWARD_SCALE,
-                        HUBER_DELTA,
-                    )
-                    updates += 1
-
-                    if updates % TARGET_SYNC_EVERY == 0:
-                        state = sync_target_network(state)
+            if pasos > warmup_until and len(buffer) >= BATCH_SIZE:
+                if replay_device == "gpu":
+                    with anotar("dqn/muestrear_replay"):
+                        batches = buffer.sample_batches(BATCH_SIZE, UPDATES_PER_BLOCK)
+                    with anotar("dqn/actualizar"):
+                        state, ultimas_metricas = train_block(
+                            state,
+                            batches,
+                            updates,
+                            TARGET_SYNC_EVERY,
+                            gamma,
+                            reward_scale,
+                            huber_delta,
+                        )
+                    updates += UPDATES_PER_BLOCK
+                else:
+                    for _ in range(UPDATES_PER_BLOCK):
+                        with anotar("dqn/muestrear_replay"):
+                            batch = buffer.sample(BATCH_SIZE)
+                        with anotar("dqn/actualizar"):
+                            state, ultimas_metricas = train_step(
+                                state, batch, gamma, reward_scale, huber_delta
+                            )
+                        updates += 1
+                        if updates % TARGET_SYNC_EVERY == 0:
+                            state = sync_target_network(state)
 
             # Registrar progreso.
             if pasos >= siguiente_log or pasos >= total_steps:
-                loss = (
-                    float(ultimas_metricas["loss"])
-                    if ultimas_metricas is not None
-                    else None
-                )
-                td = (
-                    float(ultimas_metricas["td_abs_mean"])
-                    if ultimas_metricas is not None
-                    else None
-                )
+                if metricas_pendientes:
+                    with anotar("dqn/recoger_metricas"):
+                        recoger_metricas_gpu()
+                loss = td = td_p99 = None
+                if ultimas_metricas is not None:
+                    with anotar("dqn/recoger_metricas"):
+                        metricas_cpu = jax.device_get(ultimas_metricas)
+                    loss = float(metricas_cpu["loss"])
+                    td = float(metricas_cpu["td_abs_mean"])
+                    td_abs = metricas_cpu["td_abs"]
+                    td_p99 = float(np.percentile(td_abs, 99))
                 transcurrido = time.perf_counter() - inicio
 
                 if loss is not None and not math.isfinite(loss):
@@ -384,6 +440,7 @@ def entrenar(
                     "epsilon": epsilon,
                     "loss": loss,
                     "td_abs_mean": td,
+                    "td_abs_p99": td_p99,
                     "buffer_size": len(buffer),
                     "reward_total_original": recompensa_total,
                     "deaths": muertes,
@@ -398,8 +455,15 @@ def entrenar(
                 }
                 if resume_from is not None:
                     fila["segment_env_steps"] = pasos - pasos_iniciales
+                if huber_delta is not None:
+                    fila["td_huber_linear_fraction"] = (
+                        float(np.mean(td_abs > huber_delta))
+                        if ultimas_metricas is not None
+                        else None
+                    )
 
-                registrar(carpeta, fila)
+                with anotar("dqn/registrar_metricas"):
+                    registrar(carpeta, fila)
 
                 print(
                     f"Pasos: {pasos} | "
@@ -413,6 +477,12 @@ def entrenar(
 
                 siguiente_log = pasos + LOG_EVERY
 
+            if perfilando and pasos >= PROFILE_END:
+                jax.block_until_ready((state, estados))
+                perfilando = False
+                jax.profiler.stop_trace()
+                print(f"Traza guardada: {ruta_traza}", flush=True)
+
             # Checkpoint periódico.
             if pasos >= siguiente_checkpoint:
                 guardar_checkpoint(carpeta, state, pasos)
@@ -423,8 +493,13 @@ def entrenar(
         print("Entrenamiento interrumpido.", flush=True)
     else:
         interrumpido = False
+    finally:
+        if perfilando:
+            jax.profiler.stop_trace()
 
     # Guardar siempre al terminar normalmente o con Ctrl+C.
+    if metricas_pendientes:
+        recoger_metricas_gpu()
     guardar_checkpoint(carpeta, state, pasos)
     if save_resume and not interrumpido:
         progreso = {
@@ -448,10 +523,22 @@ def entrenar(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Entrena DQN en el entorno Pac-Man.")
     parser.add_argument("--gamma", type=float, default=GAMMA, help="Factor de descuento.")
+    parser.add_argument(
+        "--learning-rate", type=float, default=LEARNING_RATE,
+        help="Tasa de aprendizaje de Adam (por defecto: %(default)s).",
+    )
     parser.add_argument("--seed", type=int, default=SEED, help="Semilla de entrenamiento (por defecto: %(default)s).")
     parser.add_argument(
+        "--num-envs", type=int, default=NUM_ENVS,
+        help=f"Entornos paralelos, divisor de {TRANSICIONES_POR_BLOQUE} (por defecto: %(default)s).",
+    )
+    parser.add_argument(
+        "--profile", action="store_true",
+        help=f"Guarda una traza de JAX entre {PROFILE_START} y {PROFILE_END} transiciones.",
+    )
+    parser.add_argument(
         "--total-steps", type=int,
-        help="Presupuesto acumulado de transiciones, incluyendo el checkpoint.",
+        help=f"Presupuesto acumulado de transiciones (por defecto: {TOTAL_STEPS}).",
     )
     parser.add_argument(
         "--resume-from", type=Path,
@@ -470,24 +557,40 @@ if __name__ == "__main__":
         help="Capacidad del replay buffer en transiciones (por defecto: %(default)s).",
     )
     parser.add_argument(
-        "--replay-device", choices=("cpu", "gpu"), default="cpu",
+        "--replay-device", choices=("cpu", "gpu"), default="gpu",
         help="Ubicación del replay buffer (por defecto: %(default)s).",
     )
     parser.add_argument(
         "--epsilon-decay-steps", type=int, default=EPSILON_DECAY_STEPS,
-        help="Transiciones de decaimiento tras el warmup (por defecto: %(default)s).",
+        help="Duración del decaimiento en transiciones desde el inicio (por defecto: %(default)s).",
     )
     parser.add_argument(
         "--reward-mode", choices=("original", "pellets"), default="original",
         help="Recompensa de aprendizaje de DQN (por defecto: %(default)s).",
     )
+    parser.add_argument(
+        "--reward-scale", type=float, default=REWARD_SCALE,
+        help="Factor aplicado a la recompensa en el target TD (por defecto: %(default)s).",
+    )
+    parser.add_argument(
+        "--huber-delta", type=float,
+        help="Umbral positivo de la pérdida de Huber. Si se omite, se usa MSE.",
+    )
     args = parser.parse_args()
+    if args.num_envs <= 0 or TRANSICIONES_POR_BLOQUE % args.num_envs != 0:
+        parser.error(f"--num-envs debe ser un divisor positivo de {TRANSICIONES_POR_BLOQUE}.")
     if args.resume_from is not None and args.total_steps is None:
         parser.error("--resume-from requiere un --total-steps acumulado.")
     if args.total_steps is not None and args.total_steps <= 0:
         parser.error("--total-steps debe ser mayor que cero.")
     if args.epsilon_decay_steps <= 0:
         parser.error("--epsilon-decay-steps debe ser mayor que cero.")
+    if not math.isfinite(args.reward_scale) or args.reward_scale <= 0:
+        parser.error("--reward-scale debe ser finito y mayor que cero.")
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        parser.error("--learning-rate debe ser finita y mayor que cero.")
+    if args.huber_delta is not None and (not math.isfinite(args.huber_delta) or args.huber_delta <= 0):
+        parser.error("--huber-delta debe ser finito y mayor que cero.")
     if args.buffer_capacity < BATCH_SIZE:
         parser.error(f"--buffer-capacity debe ser al menos {BATCH_SIZE}.")
     if not 0 <= args.seed < 2**32:
@@ -506,4 +609,9 @@ if __name__ == "__main__":
         replay_device=args.replay_device,
         resume_from=args.resume_from,
         save_resume=args.save_resume,
+        reward_scale=args.reward_scale,
+        learning_rate=args.learning_rate,
+        huber_delta=args.huber_delta,
+        num_envs=args.num_envs,
+        profile=args.profile,
     )
