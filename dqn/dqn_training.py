@@ -109,8 +109,7 @@ def train_step(state, batch, gamma, reward_scale, huber_delta=None):
 
         max_next_q = jnp.max(next_q_values, axis=1)
 
-        # Game over real: no se realiza bootstrap.
-        # Los safety cuts sí permiten bootstrap.
+        # El replay indica qué transiciones cortan el valor futuro.
         max_next_q = jnp.where(
             terminals,
             0.0,
@@ -131,10 +130,10 @@ def train_step(state, batch, gamma, reward_scale, huber_delta=None):
         else:
             # Iguala la pendiente de MSE en el tramo cuadrático.
             loss = 2.0 * jnp.mean(optax.huber_loss(q_selected, targets, delta=huber_delta))
-        return loss, jnp.abs(td_errors)
+        return loss, (jnp.abs(td_errors), jnp.mean(q_selected))
 
     # Calcular pérdida y gradientes en una misma evaluación.
-    (loss, td_abs), grads = jax.value_and_grad(
+    (loss, (td_abs, q_mean)), grads = jax.value_and_grad(
         loss_fn,
         has_aux=True,
     )(state.params)
@@ -146,6 +145,7 @@ def train_step(state, batch, gamma, reward_scale, huber_delta=None):
         "loss": loss,
         "td_abs_mean": jnp.mean(td_abs),
         "td_abs": td_abs,
+        "q_mean": q_mean,
     }
 
     return state, metrics
@@ -178,4 +178,5 @@ def train_block(state, batches, updates, target_sync_every, gamma, reward_scale,
         "loss": metrics["loss"][-1],
         "td_abs_mean": metrics["td_abs_mean"][-1],
         "td_abs": metrics["td_abs"].reshape(-1),
+        "q_mean": metrics["q_mean"][-1],
     }

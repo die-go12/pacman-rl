@@ -123,9 +123,15 @@ def recolectar(
 
 
 RECOMPENSA_PELLETS = {"pellet": 30, "fantasma": 25, "muerte": -100}
+RECOMPENSA_COMPARACION = {"escala": 0.1, "muerte": -10.0}
 
 
 def _recompensas(datos, reward_mode):
+    if reward_mode == "comparison":
+        return (
+            RECOMPENSA_COMPARACION["escala"] * datos["rewards"]
+            + RECOMPENSA_COMPARACION["muerte"] * datos["died"]
+        )
     if reward_mode == "pellets":
         return (
             RECOMPENSA_PELLETS["pellet"] * datos["pellets_eaten"]
@@ -159,6 +165,7 @@ def almacenar_bloque(buffer, transiciones, reward_mode="original"):
         next_legal=datos["next_legal"],
         terminated=datos["terminated"],
         truncated=datos["truncated"],
+        died=datos["died"] if reward_mode == "comparison" else None,
     )
 
     return _resumir_bloque(datos)
@@ -180,6 +187,9 @@ def _resumir_bloque(datos):
 @partial(jax.jit, static_argnames=("reward_mode",))
 def _preparar_lote_gpu(transiciones, reward_mode):
     datos = jax.tree.map(_aplanar_bloque, transiciones)
+    terminals = datos["terminated"] & ~datos["truncated"]
+    if reward_mode == "comparison":
+        terminals = terminals | datos["died"]
     return ReplayBatch(
         obs_spatial=datos["obs_spatial"],
         obs_global=datos["obs_global"],
@@ -187,7 +197,7 @@ def _preparar_lote_gpu(transiciones, reward_mode):
         rewards=_recompensas(datos, reward_mode),
         next_obs_spatial=datos["next_obs_spatial"],
         next_obs_global=datos["next_obs_global"],
-        terminals=datos["terminated"] & ~datos["truncated"],
+        terminals=terminals,
         next_legal=datos["next_legal"],
     )
 

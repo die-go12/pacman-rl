@@ -175,6 +175,8 @@ class ReplayBuffer:
         next_legal,
         terminated,
         truncated,
+        *,
+        died=None,
     ):
         """Agrega un bloque de transiciones al buffer.
 
@@ -236,8 +238,12 @@ class ReplayBuffer:
         if not np.all(np.isfinite(rewards)):
             raise ValueError("Se encontraron recompensas de entrenamiento no finitas.")
 
-        # Solo el game over real impide el bootstrap.
         terminals = terminated & ~truncated
+        if died is not None:
+            died = np.asarray(died, dtype=np.bool_)
+            if died.shape != (n,):
+                raise ValueError("died debe tener forma (B,).")
+            terminals = terminals | died
 
         if np.any(~np.any(next_legal, axis=1) & ~terminals):
             raise ValueError(
