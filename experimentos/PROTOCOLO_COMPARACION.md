@@ -126,13 +126,20 @@ training_reward = info.reward * 0.1 - 10.0 * info.died
 
 La recompensa utilizada para el aprendizaje no modificará el puntaje original del entorno, que se utilizará como métrica de evaluación.
 
-### 6.1. Episodic life
+### 6.1. Pérdida de vida y truncamiento
 
-Cada pérdida de vida se considerará un estado terminal para el cálculo de los objetivos de valor durante el aprendizaje.
+El entorno indica el fin de la partida con `terminated = game_over | truncated`.
+Esta señal no basta para calcular el objetivo de valor. Con *episodic life* se utilizará:
 
-Sin embargo, la partida continuará mientras el agente disponga de vidas.
+```python
+terminal_valor = (info.terminated & ~info.truncated) | info.died
+```
 
-Los truncamientos por límites de seguridad no se considerarán muertes.
+- **Pérdida de vida:** se aplica la penalización y se corta el valor futuro, incluso si coincide con un límite. Si quedan vidas y no se alcanzó un límite, la partida continúa.
+- **Truncamiento sin muerte:** se termina la partida sin penalización por muerte. Se conserva el valor futuro (*bootstrap*) del estado que devolvió el último paso, **antes de reiniciar**. Por ejemplo, en DQN el objetivo de un paso incluye `r + gamma * max Q_objetivo(siguiente, a)`, con el máximo sobre las acciones válidas.
+
+Los retornos y las ventajas no incorporarán recompensas de la partida siguiente.
+En evaluación se contará la partida completa, no cada vida como una partida distinta.
 
 ## 7. Hiperparámetros específicos
 
@@ -150,16 +157,25 @@ Las configuraciones específicas deberán permanecer constantes entre las tres s
 
 ## 8. Checkpoints
 
-Se conservarán modelos intermedios para analizar la evolución del aprendizaje.
+Se guardará un modelo por semilla en cada hito. La tabla indica las transiciones
+reales acumuladas y el número de bloques completos para las configuraciones de
+referencia: DQN (16 × 4), PPO con PopArt (8 × 128) y Gumbel AlphaZero (256 × 64).
 
-| Checkpoint | Presupuesto nominal | Transiciones efectivas propuestas |
-|---|---:|---:|
-| 1 | 5M | 4.997.120 |
-| 2 | 10M | 9.994.240 |
-| 3 | 15M | 14.991.360 |
-| 4 | 20M | 19.988.480 |
+| Hito nominal | Transiciones efectivas | Bloques DQN (64) | Bloques PPO (1.024) | Bloques Gumbel (16.384) |
+|---|---:|---:|---:|---:|
+| 5M | 4.997.120 | 78.080 | 4.880 | 305 |
+| 10M | 9.994.240 | 156.160 | 9.760 | 610 |
+| 15M | 14.991.360 | 234.240 | 14.640 | 915 |
+| 20M | 19.988.480 | 312.320 | 19.520 | 1.220 |
 
-Las cantidades efectivas propuestas permiten completar bloques de entrenamiento enteros en las tres implementaciones, manteniendo un presupuesto idéntico.
+Si cambia el tamaño de bloque (entornos paralelos × pasos por entorno), se verificará
+que cada hito sea múltiplo del nuevo bloque. Por ejemplo, con 64 × 128 en PPO, el primer
+hito corresponde a 610 bloques de 8.192 transiciones.
+
+**Alcanzar un hito no garantiza que se guarde.** Se programará una copia independiente
+en cada conteo exacto y se verificará el contador almacenado. Un guardado periódico
+cada 200.000 transiciones, por ejemplo, no coincide con estos hitos. No se sustituirá
+un hito por el checkpoint más cercano.
 
 El checkpoint final será utilizado para la comparación principal, independientemente de que algún checkpoint intermedio presente mejores resultados.
 
@@ -199,6 +215,47 @@ Las evaluaciones intermedias utilizarán un conjunto independiente de partidas.
 | DQN | Greedy, epsilon = 0 |
 | PPO | Acción de mayor probabilidad |
 | Gumbel AlphaZero | MCTS con 16 simulaciones y ruido Gumbel desactivado |
+
+### 9.3. Evaluador común
+
+Los tres integrantes utilizarán la misma versión del evaluador común.
+Cada integrante cargará su checkpoint y proporcionará un adaptador que reciba el estado
+del entorno y una clave aleatoria, y devuelva una acción según la sección 9.2.
+Los parámetros permanecerán congelados.
+
+El evaluador generará las condiciones iniciales antes de dividirlas en lotes, ejecutará
+partidas completas y registrará las métricas de juego de la sección 10. La pérdida de
+una vida no termina la evaluación. Se distinguirá el fin por pérdida de todas las vidas
+de los dos límites de seguridad. El puntaje será el del juego, sin escala ni penalización.
+
+El video se grabará por separado con una partida de desarrollo. No se usará para calcular
+las métricas ni para seleccionar el checkpoint.
+
+### 9.4. Formato de resultados
+
+Cada integrante conservará los siguientes archivos por modelo y semilla de entrenamiento:
+
+| Archivo | Responsable | Contenido |
+|---|---|---|
+| `config.json` | Entrenador | Hiperparámetros, semilla, presupuesto efectivo y configuración del modelo. |
+| `training_metrics.csv` | Entrenador | Pasos reales, tiempo y métricas de entrenamiento, incluidas las pérdidas propias del método. |
+| `evaluation.csv` | Evaluador | Una fila por partida, con identificador, clave inicial, puntaje, niveles, vidas y motivo de término. |
+| `summary.json` | Evaluador | Métricas agregadas del modelo, versión del evaluador e identificador del banco de partidas. |
+| `gameplay.mp4` | Evaluador, con grabación activada | Clip representativo de desarrollo. |
+
+Si el entrenador registra las métricas en JSONL, se conservará el original y se exportará
+una copia en CSV. El evaluador no reconstruye pérdidas de entrenamiento a partir de los pesos.
+
+### 9.5. Ejecución distribuida
+
+Cada integrante podrá entrenar y evaluar en su propio equipo usando el mismo entorno y
+evaluador. El tamaño de lote podrá ajustarse a la memoria disponible, sin cambiar las
+partidas. Antes de consolidar los resultados se comprobará que coincidan las claves
+iniciales, las versiones y las condiciones de evaluación de los nueve modelos.
+
+Se agruparán las tres réplicas de cada algoritmo según la sección 12. Se documentará el
+hardware de cada equipo y el costo adicional de búsqueda de Gumbel. Los tiempos obtenidos
+en equipos diferentes no permitirán atribuir diferencias de velocidad solo al algoritmo.
 
 ## 10. Métricas de comparación
 
@@ -240,13 +297,15 @@ No se compararán directamente sus magnitudes entre algoritmos, debido a que rep
 
 ## 12. Análisis estadístico
 
-Para cada algoritmo se calculará primero el promedio de las partidas correspondientes a cada modelo entrenado.
+Para cada algoritmo y cada métrica principal:
 
-Posteriormente, se calculará la media y desviación estándar de los resultados obtenidos con las tres semillas de entrenamiento.
+1. Calcular el promedio de las 100 partidas de cada modelo.
+2. Mostrar los tres promedios individuales, identificados por semilla de entrenamiento (0, 1 y 2).
+3. Reportar la media de esos tres promedios ± su desviación estándar muestral (divisor `n − 1`), con el mismo peso para cada semilla.
 
-Las tres ejecuciones independientes constituyen las unidades experimentales.
-
-Las 300 partidas de evaluación por algoritmo no se considerarán 300 entrenamientos independientes.
+La unidad experimental es el entrenamiento, no la partida. Las 300 partidas por
+algoritmo corresponden a **tres entrenamientos independientes**. Con `n = 3` se
+describirán tendencias y variabilidad, sin afirmar diferencias estadísticamente significativas.
 
 ## 13. Archivos que deberá proporcionar cada integrante
 
@@ -254,7 +313,7 @@ Las 300 partidas de evaluación por algoritmo no se considerarán 300 entrenamie
 - Configuración completa de hiperparámetros.
 - Checkpoints de entrenamiento.
 - Registros de métricas y funciones de pérdida.
-- Resultados individuales de evaluación en CSV o JSON.
+- Resultados individuales en `evaluation.csv` y resumen en `summary.json`.
 - Gráficas de evolución del aprendizaje.
 - Videos representativos del comportamiento del agente.
 - Especificaciones del hardware utilizado.
@@ -267,11 +326,14 @@ Antes de iniciar las ejecuciones definitivas, cada integrante deberá verificar:
 - [ ] El agente utiliza el entorno común.
 - [ ] La escala de recompensa se aplica una sola vez.
 - [ ] La pérdida de una vida aplica una penalización de −10.
-- [ ] El comportamiento de episodic life es correcto.
-- [ ] Las transiciones se contabilizan correctamente.
-- [ ] Los checkpoints se guardan y pueden recuperarse.
+- [ ] Perder una vida corta el valor futuro sin reiniciar la partida si quedan vidas y no se alcanza un límite.
+- [ ] Un truncamiento sin muerte conserva el valor del último estado anterior al reinicio y no aplica la penalización.
+- [ ] Los cuatro hitos de la sección 8 son múltiplos del bloque de transiciones reales utilizado.
+- [ ] Se ha probado el guardado por contador exacto, la conservación de los cuatro hitos y la recuperación del entrenamiento.
 - [ ] Las métricas de entrenamiento se registran correctamente.
 - [ ] La evaluación utiliza las condiciones iniciales comunes.
+- [ ] Cada adaptador completa la prueba de desarrollo y exporta las mismas columnas.
+- [ ] Con la política de prueba, los tres equipos obtienen las mismas claves iniciales y resultados por partida.
 
 ## 15. Consideraciones y limitaciones
 
@@ -280,5 +342,10 @@ La igualdad del presupuesto de interacciones no implica igualdad del costo compu
 Gumbel AlphaZero dispone de un mecanismo de planificación que utiliza el simulador del entorno, mientras que DQN y PPO seleccionan acciones directamente mediante sus redes neuronales.
 
 Por este motivo, se analizarán separadamente el rendimiento, la eficiencia en el uso de interacciones y el costo computacional.
+
+Solo se compararán tiempos de entrenamiento con el mismo hardware, presupuesto efectivo
+y condiciones de medición (software, precisión y tratamiento del tiempo de compilación).
+Si se utilizan equipos distintos, se informará el tiempo de cada ejecución junto con
+su hardware como referencia, sin clasificar los algoritmos por velocidad.
 
 Los experimentos históricos realizados con diferentes presupuestos o configuraciones de recompensa serán utilizados como evidencia complementaria y no como parte de la comparación controlada principal.
