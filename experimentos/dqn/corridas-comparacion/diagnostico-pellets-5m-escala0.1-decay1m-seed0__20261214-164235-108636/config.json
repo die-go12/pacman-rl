@@ -7,7 +7,7 @@
     "fantasma": 25,
     "muerte": -100
   },
-  "seed": 1,
+  "seed": 0,
   "total_steps_requested": 4997120,
   "num_envs": 16,
   "pasos_bloque": 4,
@@ -23,11 +23,11 @@
   "epsilon_end": 0.01,
   "epsilon_decay_steps": 1000000,
   "epsilon_decay_start": 0,
-  "reward_scale": 0.03333333333333333,
+  "reward_scale": 0.1,
   "loss": "mse",
   "huber_delta": null,
   "grad_clip_norm": null,
-  "death_penalty": -3.3333333333333335,
+  "death_penalty": -10.0,
   "episodic_life": true,
   "checkpoint_steps": [
     4997120,

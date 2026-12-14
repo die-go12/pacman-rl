@@ -231,11 +231,12 @@ def entrenar(
             raise ValueError("La comparación requiere semilla 0, 1 o 2 y gamma 0.99.")
         if num_envs != 16 or total_steps not in HITOS_COMPARACION or total_steps % bloque:
             raise ValueError("La comparación requiere 16 entornos y un presupuesto en un hito exacto.")
-        if reward_scale is not None and reward_scale != escala_comparacion:
+        if reward_scale is None:
+            reward_scale = escala_comparacion
+        elif not diagnostico_pellets and reward_scale != escala_comparacion:
             raise ValueError(f"La escala de recompensa de {reward_mode} debe ser {escala_comparacion}.")
         if resume_from is not None and Path(resume_from).suffix != ".npz":
             raise ValueError("La comparación se reanuda solo desde un estado completo resume.npz.")
-        reward_scale = escala_comparacion
     elif reward_scale is None:
         reward_scale = REWARD_SCALE
     # En comparación la recompensa ya queda escalada al insertarla en el replay.
@@ -309,6 +310,8 @@ def entrenar(
     else:
         crear_buffer = partial(ReplayBuffer, buffer_capacity, seed=seed + 1)
         almacenar = almacenar_bloque
+    if diagnostico_pellets:
+        almacenar = partial(almacenar, escala_pellets=reward_scale)
 
     progreso = {}
     if resume_from is None:
@@ -628,7 +631,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--reward-scale", type=float,
-        help="Escala de recompensa (1.0 por defecto, 0.1 en comparison y 1/30 en comparison-pellets).",
+        help="Escala de recompensa (1.0 por defecto, 0.1 fija en comparison y 1/30 por defecto en comparison-pellets).",
     )
     parser.add_argument(
         "--huber-delta", type=float,

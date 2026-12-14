@@ -129,7 +129,7 @@ MODOS_COMPARACION = ("comparison", "comparison-pellets")
 MODOS_RECOMPENSA = ("original", "pellets", *MODOS_COMPARACION)
 
 
-def _recompensas(datos, reward_mode):
+def _recompensas(datos, reward_mode, escala_pellets):
     if reward_mode == "comparison":
         return (
             RECOMPENSA_COMPARACION["escala"] * datos["rewards"]
@@ -142,7 +142,7 @@ def _recompensas(datos, reward_mode):
             + RECOMPENSA_PELLETS["muerte"] * datos["died"]
         )
         if reward_mode == "comparison-pellets":
-            recompensas = recompensas * ESCALA_PELLETS_COMPARACION
+            recompensas = recompensas * escala_pellets
         return recompensas
     return datos["rewards"]
 
@@ -151,7 +151,10 @@ def _aplanar_bloque(array):
     return array.reshape((-1,) + array.shape[2:])
 
 
-def almacenar_bloque(buffer, transiciones, reward_mode="original"):
+def almacenar_bloque(
+    buffer, transiciones, reward_mode="original", *,
+    escala_pellets=ESCALA_PELLETS_COMPARACION,
+):
     """Transfiere un bloque a RAM y lo incorpora al Replay Buffer."""
     datos = jax.device_get(transiciones)
 
@@ -165,7 +168,7 @@ def almacenar_bloque(buffer, transiciones, reward_mode="original"):
         obs_spatial=datos["obs_spatial"],
         obs_global=datos["obs_global"],
         actions=datos["actions"],
-        rewards=_recompensas(datos, reward_mode),
+        rewards=_recompensas(datos, reward_mode, escala_pellets),
         next_obs_spatial=datos["next_obs_spatial"],
         next_obs_global=datos["next_obs_global"],
         next_legal=datos["next_legal"],
@@ -191,7 +194,9 @@ def _resumir_bloque(datos):
 
 
 @partial(jax.jit, static_argnames=("reward_mode",))
-def _preparar_lote_gpu(transiciones, reward_mode):
+def _preparar_lote_gpu(
+    transiciones, reward_mode, *, escala_pellets=ESCALA_PELLETS_COMPARACION,
+):
     datos = jax.tree.map(_aplanar_bloque, transiciones)
     terminals = datos["terminated"] & ~datos["truncated"]
     if reward_mode in MODOS_COMPARACION:
@@ -200,7 +205,7 @@ def _preparar_lote_gpu(transiciones, reward_mode):
         obs_spatial=datos["obs_spatial"],
         obs_global=datos["obs_global"],
         actions=datos["actions"],
-        rewards=_recompensas(datos, reward_mode),
+        rewards=_recompensas(datos, reward_mode, escala_pellets),
         next_obs_spatial=datos["next_obs_spatial"],
         next_obs_global=datos["next_obs_global"],
         terminals=terminals,
@@ -208,9 +213,12 @@ def _preparar_lote_gpu(transiciones, reward_mode):
     )
 
 
-def almacenar_bloque_gpu(buffer, transiciones, reward_mode="original"):
+def almacenar_bloque_gpu(
+    buffer, transiciones, reward_mode="original", *,
+    escala_pellets=ESCALA_PELLETS_COMPARACION,
+):
     """Inserta las experiencias y devuelve las métricas aún en el dispositivo."""
-    buffer.add_batch(_preparar_lote_gpu(transiciones, reward_mode))
+    buffer.add_batch(_preparar_lote_gpu(transiciones, reward_mode, escala_pellets=escala_pellets))
     return {
         nombre: transiciones[nombre]
         for nombre in (
