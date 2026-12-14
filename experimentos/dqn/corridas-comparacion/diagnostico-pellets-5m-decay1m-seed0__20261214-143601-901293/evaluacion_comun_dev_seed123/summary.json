@@ -1,0 +1,39 @@
+{
+  "algoritmo": "dqn",
+  "semilla_entrenamiento": 0,
+  "conjunto": "desarrollo",
+  "banco": "bfa7f66dde3fb28b046802d28f1f346817106e1c6111568e4e7d6d5aae9a362f",
+  "version": 1,
+  "jax": "0.12.0.1",
+  "puntaje_promedio": 5928,
+  "niveles_completados_promedio": 1.15,
+  "pasos_promedio": 983.08,
+  "pastillas_promedio": 493.2,
+  "fantasmas_promedio": 2.76,
+  "partidas": 100,
+  "nivel_maximo": 5,
+  "por_nivel": {
+    "2": {
+      "llegadas": 84,
+      "porcentaje_llegadas": 84.0,
+      "vidas_promedio": 1.8928571428571428
+    },
+    "3": {
+      "llegadas": 28,
+      "porcentaje_llegadas": 28.0,
+      "vidas_promedio": 1.3571428571428572
+    },
+    "4": {
+      "llegadas": 2,
+      "porcentaje_llegadas": 2.0,
+      "vidas_promedio": 1.5
+    },
+    "5": {
+      "llegadas": 1,
+      "porcentaje_llegadas": 1.0,
+      "vidas_promedio": 2
+    }
+  },
+  "truncamientos": 0,
+  "muertes_por_1000_pasos": 3.0516336412092606
+}

@@ -124,6 +124,9 @@ def recolectar(
 
 RECOMPENSA_PELLETS = {"pellet": 30, "fantasma": 25, "muerte": -100}
 RECOMPENSA_COMPARACION = {"escala": 0.1, "muerte": -10.0}
+ESCALA_PELLETS_COMPARACION = 1.0 / RECOMPENSA_PELLETS["pellet"]
+MODOS_COMPARACION = ("comparison", "comparison-pellets")
+MODOS_RECOMPENSA = ("original", "pellets", *MODOS_COMPARACION)
 
 
 def _recompensas(datos, reward_mode):
@@ -132,12 +135,15 @@ def _recompensas(datos, reward_mode):
             RECOMPENSA_COMPARACION["escala"] * datos["rewards"]
             + RECOMPENSA_COMPARACION["muerte"] * datos["died"]
         )
-    if reward_mode == "pellets":
-        return (
+    if reward_mode in ("pellets", "comparison-pellets"):
+        recompensas = (
             RECOMPENSA_PELLETS["pellet"] * datos["pellets_eaten"]
             + RECOMPENSA_PELLETS["fantasma"] * datos["ghosts_eaten"]
             + RECOMPENSA_PELLETS["muerte"] * datos["died"]
         )
+        if reward_mode == "comparison-pellets":
+            recompensas = recompensas * ESCALA_PELLETS_COMPARACION
+        return recompensas
     return datos["rewards"]
 
 
@@ -165,7 +171,7 @@ def almacenar_bloque(buffer, transiciones, reward_mode="original"):
         next_legal=datos["next_legal"],
         terminated=datos["terminated"],
         truncated=datos["truncated"],
-        died=datos["died"] if reward_mode == "comparison" else None,
+        died=datos["died"] if reward_mode in MODOS_COMPARACION else None,
     )
 
     return _resumir_bloque(datos)
@@ -188,7 +194,7 @@ def _resumir_bloque(datos):
 def _preparar_lote_gpu(transiciones, reward_mode):
     datos = jax.tree.map(_aplanar_bloque, transiciones)
     terminals = datos["terminated"] & ~datos["truncated"]
-    if reward_mode == "comparison":
+    if reward_mode in MODOS_COMPARACION:
         terminals = terminals | datos["died"]
     return ReplayBatch(
         obs_spatial=datos["obs_spatial"],

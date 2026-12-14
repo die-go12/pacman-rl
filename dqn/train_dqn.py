@@ -18,6 +18,9 @@ import numpy as np
 from flax import serialization
 
 from dqn.collector import (
+    ESCALA_PELLETS_COMPARACION,
+    MODOS_COMPARACION,
+    MODOS_RECOMPENSA,
     RECOMPENSA_COMPARACION,
     RECOMPENSA_PELLETS,
     iniciar_recolector,
@@ -217,17 +220,22 @@ def entrenar(
     if num_envs <= 0 or bloque % num_envs != 0:
         raise ValueError(f"num_envs debe ser un divisor positivo de {bloque}.")
     pasos_bloque = bloque // num_envs
-    comparacion = reward_mode == "comparison"
+    comparacion = reward_mode in MODOS_COMPARACION
+    diagnostico_pellets = reward_mode == "comparison-pellets"
+    usa_pellets = reward_mode == "pellets" or diagnostico_pellets
     if comparacion:
+        escala_comparacion = (
+            ESCALA_PELLETS_COMPARACION if diagnostico_pellets else RECOMPENSA_COMPARACION["escala"]
+        )
         if seed not in (0, 1, 2) or gamma != GAMMA:
             raise ValueError("La comparación requiere semilla 0, 1 o 2 y gamma 0.99.")
         if num_envs != 16 or total_steps not in HITOS_COMPARACION or total_steps % bloque:
             raise ValueError("La comparación requiere 16 entornos y un presupuesto en un hito exacto.")
-        if reward_scale is not None and reward_scale != RECOMPENSA_COMPARACION["escala"]:
-            raise ValueError("La escala de recompensa de comparación debe ser 0.1.")
+        if reward_scale is not None and reward_scale != escala_comparacion:
+            raise ValueError(f"La escala de recompensa de {reward_mode} debe ser {escala_comparacion}.")
         if resume_from is not None and Path(resume_from).suffix != ".npz":
             raise ValueError("La comparación se reanuda solo desde un estado completo resume.npz.")
-        reward_scale = RECOMPENSA_COMPARACION["escala"]
+        reward_scale = escala_comparacion
     elif reward_scale is None:
         reward_scale = REWARD_SCALE
     # En comparación la recompensa ya queda escalada al insertarla en el replay.
@@ -243,8 +251,8 @@ def entrenar(
         raise ValueError("learning_rate debe ser finito y mayor que cero.")
     if huber_delta is not None and (not math.isfinite(huber_delta) or huber_delta <= 0):
         raise ValueError("huber_delta debe ser finito y mayor que cero.")
-    if reward_mode not in ("original", "pellets", "comparison"):
-        raise ValueError("reward_mode debe ser original, pellets o comparison.")
+    if reward_mode not in MODOS_RECOMPENSA:
+        raise ValueError(f"reward_mode debe ser uno de {', '.join(MODOS_RECOMPENSA)}.")
     if replay_device not in ("cpu", "gpu"):
         raise ValueError("replay_device debe ser cpu o gpu.")
 
@@ -252,7 +260,7 @@ def entrenar(
         "protocol": "cleanrl_adaptado",
         "experiment": f"dqn_reward_{reward_mode}",
         "reward_mode": reward_mode,
-        "reward_weights": RECOMPENSA_PELLETS if reward_mode == "pellets" else None,
+        "reward_weights": RECOMPENSA_PELLETS if usa_pellets else None,
         "seed": seed,
         "total_steps_requested": total_steps,
         "num_envs": num_envs,
@@ -276,8 +284,11 @@ def entrenar(
     }
     if comparacion:
         config.update(
-            protocol="comparacion",
-            death_penalty=RECOMPENSA_COMPARACION["muerte"],
+            protocol="diagnostico_recompensa" if diagnostico_pellets else "comparacion",
+            death_penalty=(
+                RECOMPENSA_PELLETS["muerte"] * reward_scale
+                if diagnostico_pellets else RECOMPENSA_COMPARACION["muerte"]
+            ),
             episodic_life=True,
             checkpoint_steps=list(HITOS_COMPARACION),
         )
@@ -612,12 +623,12 @@ if __name__ == "__main__":
         help="Duración del decaimiento en transiciones desde el inicio (por defecto: %(default)s).",
     )
     parser.add_argument(
-        "--reward-mode", choices=("original", "pellets", "comparison"), default="original",
-        help="Recompensa de aprendizaje de DQN (por defecto: %(default)s).",
+        "--reward-mode", choices=MODOS_RECOMPENSA, default="original",
+        help="Recompensa de DQN. comparison-pellets es un diagnóstico con el presupuesto común.",
     )
     parser.add_argument(
         "--reward-scale", type=float,
-        help="Escala de recompensa (por defecto: 1.0, o 0.1 en comparación).",
+        help="Escala de recompensa (1.0 por defecto, 0.1 en comparison y 1/30 en comparison-pellets).",
     )
     parser.add_argument(
         "--huber-delta", type=float,
@@ -650,7 +661,7 @@ if __name__ == "__main__":
         parser.error("--epsilon-end debe estar entre 0 y el epsilon inicial.")
     total_steps = args.total_steps
     if total_steps is None:
-        total_steps = HITOS_COMPARACION[-1] if args.reward_mode == "comparison" else TOTAL_STEPS
+        total_steps = HITOS_COMPARACION[-1] if args.reward_mode in MODOS_COMPARACION else TOTAL_STEPS
     entrenar(
         total_steps,
         WARMUP_STEPS, args.seed,
