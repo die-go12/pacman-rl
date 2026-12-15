@@ -1,5 +1,11 @@
 # Evaluación final de Pac-Man: figuras para la exposición
 
+> **Entrega de los tres métodos.** Para regenerar las siete gráficas desde las 900 partidas,
+> usar la copia consolidada de `Codigo_Canvas.zip` en `../presentacion/Comparacion_20M_Tres_agentes/`
+> (distribuida aparte, no versionada). Descomprimir y ejecutar los comandos desde su carpeta
+> `pacman-rl`. Este directorio del repositorio conserva la versión anterior de seis figuras,
+> que solo dispone del resumen de DQN y reproduce el análisis previo sin descargar datos.
+
 Desde la raíz de `pacman-rl`, con el entorno de PPO (Python 3.12, JAX y Matplotlib):
 
 ```bash
