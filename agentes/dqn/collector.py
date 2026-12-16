@@ -129,7 +129,7 @@ MODOS_COMPARACION = ("comparison", "comparison-pellets")
 MODOS_RECOMPENSA = ("original", "pellets", *MODOS_COMPARACION)
 
 
-def _recompensas(datos, reward_mode, escala_pellets):
+def _recompensas(datos, reward_mode, escala_pellets=ESCALA_PELLETS_COMPARACION):
     if reward_mode == "comparison":
         return (
             RECOMPENSA_COMPARACION["escala"] * datos["rewards"]

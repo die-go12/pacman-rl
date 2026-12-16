@@ -1,8 +1,12 @@
+# Python 3.12. La reproducción de gráficos no requiere CUDA.
 jax>=0.4.30
 flax>=0.8
-optax
 numpy
+matplotlib
+optax
+distrax
+mctx
 
-# solo para grabar videos (visor.py)
+# Visor y grabación de partidas
 pygame
 imageio-ffmpeg

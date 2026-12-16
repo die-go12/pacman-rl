@@ -1,0 +1,17 @@
+{
+  "entered_games": 44,
+  "by_entry_lives": [
+    {
+      "entry_lives": 1,
+      "entered_games": 37
+    },
+    {
+      "entry_lives": 2,
+      "entered_games": 7
+    },
+    {
+      "entry_lives": 3,
+      "entered_games": 0
+    }
+  ]
+}
