@@ -8,7 +8,7 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 - S3. «excluye el md tambien , el que tengo pa estudiar , o no esta en esta carpeta por lo que no hay riesgo». Excluir la guía personal, metadatos Git, notas internas, cachés, pesos y videos de la entrega. Conservar documentación técnica.
 
 ## Tasks
-- T1 · S1 · local directo · pendiente: integrar agentes, entorno y rutas de experimentos, con compatibilidad y pruebas.
+- T1 · S1 · local directo · verificada, `3c1db3e`: agentes, dependencias, entradas anteriores y entorno local.
 - T2 · S1,S2 · local directo · pendiente: integrar análisis y registros de los nueve modelos sin alterar los originales.
 - T3 · S1–S3 · local directo · pendiente: documentar instalación, métodos y reproducción, delimitar exportación.
 - T4 · S1–S3 · verificación independiente + local · pendiente: verificar el archivo exportado y dejarlo listo para revisión previa.
@@ -17,3 +17,5 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 - L1. ok, entonces aplica el flujo en la nueva rama que propones , me avisas cuando termines para revisar todo antes que lo subas al repo osea antes que pushees
 - L2. Base local desde la rama de análisis. Material de referencia: Comparacion_20M_Tres_agentes/Codigo_Canvas.zip y fuentes del equipo. No se consultó ningún remoto. Los cambios de rutas, datos y reproducción son dependientes. Riesgo 3 (compatibilidad de módulos) y 5 (declaración de dependencias). Revisión nativa desactivada por configuración global; no cambiarla.
 - L3. El servidor de memoria rechazó la vinculación de la sesión al intentar guardar el espejo; la bitácora local es la referencia. T1: prueba inicial de estructura falló por ausencia de agentes. Tras la integración pasaron 2 comprobaciones locales, 7 de Gumbel y 3 de PPO, además de la carga del adaptador y verificación de su hash. Se conservan los nombres Python anteriores mediante paquetes de compatibilidad. Las rutas de fuentes en los diagnósticos nuevos reflejan su ubicación actual; los artefactos históricos no se reescriben.
+- L4. T1: 3.962 altas y 109 bajas brutas, principalmente fuentes existentes de DQN y Gumbel y protocolo; ~105 líneas de integración propias además de traslados mecánicos. Se preservan los archivos originales del grupo. Se inicia T2.
+- L5. T2: el ensayo del generador consolidado falló primero al no encontrar los resúmenes. Tras reorganizar los registros pasaron 6 pruebas, incluidas las nueve configuraciones y el análisis con banco común. Se verificaron 39 archivos de corridas sin modificación, 900 evaluaciones y 68.076 filas de entrenamiento. Git preserva los finales CRLF de los registros originales; diff --check limpio. Revisar criterios de defensa: «consideras tambien que es lo que ven los algoritmos ? osea se que son canales pero que info tiene cada canal??».

@@ -12,7 +12,7 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from evaluacion.evaluador_comun import _resumen, consolidar
 
-ROOT = Path(__file__).resolve().parents[2] / "resultados"
+ROOT = Path(__file__).resolve().parents[2] / "resultados/comparacion_final"
 BANCO = "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267"
 PASOS = 19_988_480
 NOMBRES = {"dqn": "DQN", "ppo": "PPO + PopArt", "gumbel": "Gumbel"}
@@ -46,26 +46,21 @@ def validar_dqn(datos):
             raise ValueError("DQN no corresponde al control oficial.")
 
 
-def resumen_dqn():
+def carpeta_dqn(semilla):
     datos = json.loads(Path(__file__).with_name("dqn_20k.json").read_text(encoding="utf-8"))
     validar_dqn(datos)
-    niveles = [d["levels"] for d in datos]
-    conteos = [sum(d["l" + str(i)] for d in datos) for i in range(2, 5)]
-    # Cada tablero completado aporta una llegada. No hubo entradas al nivel 6.
-    if max(d["max"] for d in datos) != 5:
-        raise ValueError("No se puede reconstruir la llegada a nivel 5.")
-    conteos.append(round(sum(niveles) * 100) - sum(conteos))
-    return dict(puntaje=estadisticas([d["score"] for d in datos]),
-                niveles_completados=estadisticas(niveles), maximo=5,
-                semillas=[[d["score"], d["levels"]] for d in datos],
-                llegadas=conteos + [0], cortes=sum(d["trunc"] for d in datos))
+    carpeta = ROOT / "dqn" / f"seed{semilla}"
+    cfg = json.loads((carpeta / "config.json").read_text(encoding="utf-8"))
+    if (cfg["seed"], cfg["buffer_capacity"], cfg["epsilon_decay_steps"], cfg["total_steps_requested"]) != (
+            semilla, 20_000, 1_000_000, PASOS):
+        raise ValueError("Configuración DQN ajena al protocolo")
+    return carpeta
 
 
 def oficiales(metodo):
     grupo, total = [], []
     for s in range(3):
-        base = (ROOT / f"final/ppo/seed{s}" if metodo == "ppo" else
-                ROOT / f"gumbel/comparacion_v1/seed{s}/evaluacion_final")
+        base = carpeta_dqn(s) if metodo == "dqn" else ROOT / metodo / f"seed{s}"
         guardado = json.loads((base / "summary.json").read_text(encoding="utf-8"))
         filas = leer(base / "evaluation.csv")
         claves = ",".join(f["clave_inicio"] for f in filas)
@@ -185,7 +180,7 @@ def bloques(serie, pasos, campo, n):
     puntos = []
     for i in range(0, len(serie), tramo):
         bloque = serie[i:i + tramo]
-        y = mean(float(f[campo]) for f in bloque)
+        y = mean(float(f[campo]) for f in bloque if f[campo] != "")
         if not isfinite(y):
             raise ValueError(f"Valor no finito en {campo}")
         puntos.append((int(bloque[-1][pasos]), y))
@@ -193,11 +188,14 @@ def bloques(serie, pasos, campo, n):
 
 
 def entrenamiento(metodo, salida):
-    if metodo == "ppo":
-        base, pasos, tiempo = ROOT / "ppo/comparacion_popart_v1/final", "pasos_entorno", "segundos_entrenamiento_acum"
+    if metodo == "dqn":
+        pasos, tiempo = "env_steps", "wall_time"
+        campos = [("loss", "Pérdida TD (MSE)"), ("td_abs_mean", "Error TD absoluto"), ("q_mean", "Valor Q medio")]
+    elif metodo == "ppo":
+        pasos, tiempo = "pasos_entorno", "segundos_entrenamiento_acum"
         campos = [("perdida_actor", "Actor"), ("perdida_valor", "Crítico (escala log.)"), ("entropia", "Entropía")]
     else:
-        base, pasos, tiempo = ROOT / "gumbel/comparacion_v1", "env_steps", "wall_time"
+        pasos, tiempo = "env_steps", "wall_time"
         campos = [("policy_loss", "Política"), ("value_loss", "Valor")]
     fig = pagina(NOMBRES[metodo] + ": evolución del aprendizaje",
                  "Cada punto resume 163.840 transiciones reales. El eje horizontal indica los millones de transiciones acumuladas.")
@@ -205,14 +203,19 @@ def entrenamiento(metodo, salida):
     ejes = [eje(fig, [.075 + i * ancho, .215, ancho - .076, .45], etiqueta) for i, (_, etiqueta) in enumerate(campos)]
     mediciones = []
     for s in range(3):
-        registros = leer(base / f"seed{s}" / "training_metrics.csv")
-        salto = 1024 if metodo == "ppo" else 16384
+        carpeta = carpeta_dqn(s) if metodo == "dqn" else ROOT / metodo / f"seed{s}"
+        registros = leer(carpeta / "training_metrics.csv")
+        salto = {"dqn": 10240, "ppo": 1024, "gumbel": 16384}[metodo]
         if len(registros) != PASOS // salto or any(int(f[pasos]) != i * salto for i, f in enumerate(registros, 1)):
             raise ValueError("Registro incompleto o desordenado")
         detalle = dict(segundos=float(registros[-1][tiempo]))
         for ax, (campo, _) in zip(ejes, campos):
+            if metodo == "dqn" and [i for i, f in enumerate(registros) if not f[campo]] != list(range(7)):
+                raise ValueError("Revisar los registros de calentamiento de DQN")
             serie = bloques(registros, pasos, campo, 122)
-            detalle[campo] = [mean(v for _, v in parte) for parte in (serie[:10], serie[-10:])]
+            n = 1_638_400 // salto
+            detalle[campo] = [mean(float(f[campo]) for f in ventana if f[campo] != "")
+                              for ventana in (registros[:n], registros[-n:])]
             ax.plot([x / 1e6 for x, _ in serie], [y for _, y in serie], color=["#5641AE", "#007669", "#CF570D"][s],
                     lw=1.8, label=f"Semilla {s}")
             ax.set_xticks([0, 5, 10, 15, 20])
@@ -227,8 +230,10 @@ def entrenamiento(metodo, salida):
         mediciones.append(detalle)
     fig.legend(*ejes[0].get_legend_handles_labels(), ncol=3, loc="upper left", bbox_to_anchor=(.055, .79),
                fontsize=15, frameon=False)
-    guardar(fig, salida / ("04_ppo.png" if metodo == "ppo" else "05_gumbel.png"),
-            "Cada eje tiene su propia escala. Las pérdidas de distintos algoritmos no miden el mismo objetivo.")
+    archivo = {"dqn": "07_dqn.png", "ppo": "04_ppo.png", "gumbel": "05_gumbel.png"}[metodo]
+    nota = ("Los primeros siete registros de DQN aún no tienen actualizaciones. Se excluyen, sin asignarles una pérdida de cero."
+            if metodo == "dqn" else "Cada eje tiene su propia escala. Las pérdidas de distintos algoritmos no miden el mismo objetivo.")
+    guardar(fig, salida / archivo, nota)
     return mediciones
 
 
@@ -236,32 +241,34 @@ def supervivencia(datos, salida):
     fig = pagina("Gumbel conserva más vidas al avanzar",
                  "Promedio de vidas al entrar al nivel, solo entre las partidas que lo alcanzaron. Cada etiqueta incluye el número de llegadas.")
     ax = eje(fig, [.095, .215, .82, .47], "Vidas restantes")
-    for nombre, color, dy in [("ppo", TINTAS[1], -25), ("gumbel", TINTAS[2], 15)]:
+    for nombre, color, dy in [("dqn", TINTAS[0], -24), ("ppo", TINTAS[1], 12), ("gumbel", TINTAS[2], 12)]:
         entradas = datos[nombre]["entradas"]
-        ax.plot(range(2, 7), [entradas[n]["media"] for n in range(2, 7)], color=color,
+        niveles = range(2, min(6, datos[nombre]["maximo"]) + 1)
+        ax.plot(niveles, [entradas[n]["media"] for n in niveles], color=color,
                 marker="o", ms=10, lw=3, label=NOMBRES[nombre])
-        for n in range(2, 7):
+        for n in niveles:
             v = entradas[n]
             ax.annotate(f"{numero(v['media'])}  (n={v['n']})", (n, v["media"]), xytext=(0, dy),
                         textcoords="offset points", ha="center", fontsize=14, color=color, weight="bold")
     ax.set_xlim(1.56, 6.44)
-    ax.set_ylim(.72, 3.15)
+    ax.set_ylim(.56, 3.22)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: numero(x, 1)))
     ax.set_xticks(range(2, 7), [f"Nivel {i}" for i in range(2, 7)])
-    ax.legend(ncol=2, loc="lower right", bbox_to_anchor=(1, 1.018), fontsize=15, frameon=False)
-    guardar(fig, salida / "06_vidas.png", "PPO llegó al nivel 6 solo ocho veces. No se dispone del desglose de vidas de DQN en la copia local.")
+    ax.legend(ncol=3, loc="lower right", bbox_to_anchor=(1, 1.018), fontsize=15, frameon=False)
+    guardar(fig, salida / "06_vidas.png", "DQN llegó al nivel 5 en cuatro partidas y nunca al 6. PPO llegó ocho veces al nivel 6; Gumbel, 240.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destino", type=Path, help="Directorio nuevo para las figuras y el resumen.")
     salida = parser.parse_args().destino
-    datos = {"dqn": resumen_dqn(), "ppo": oficiales("ppo"), "gumbel": oficiales("gumbel")}
+    datos = {metodo: oficiales(metodo) for metodo in NOMBRES}
     salida.mkdir(parents=True, exist_ok=False)
     principales(datos, salida)
     progresion(datos, salida)
     estabilidad(datos, salida)
     supervivencia(datos, salida)
-    for nombre in ["ppo", "gumbel"]:
+    for nombre in NOMBRES:
         datos[nombre]["entrenamiento"] = entrenamiento(nombre, salida)
     (salida / "metricas.json").write_text(json.dumps(datos, indent=2, allow_nan=False), encoding="utf-8")
 

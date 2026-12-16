@@ -1,0 +1,114 @@
+{
+  "algoritmo": "gumbel",
+  "semilla_entrenamiento": 0,
+  "conjunto": "final",
+  "banco": "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267",
+  "version": 1,
+  "jax": "0.12.0.1",
+  "puntaje_promedio": 56547.4,
+  "niveles_completados_promedio": 6.76,
+  "pasos_promedio": 4132.06,
+  "pastillas_promedio": 1842.78,
+  "fantasmas_promedio": 73.17,
+  "partidas": 100,
+  "nivel_maximo": 20,
+  "por_nivel": {
+    "2": {
+      "llegadas": 100,
+      "porcentaje_llegadas": 100.0,
+      "vidas_promedio": 2.83
+    },
+    "3": {
+      "llegadas": 99,
+      "porcentaje_llegadas": 99.0,
+      "vidas_promedio": 2.5454545454545454
+    },
+    "4": {
+      "llegadas": 93,
+      "porcentaje_llegadas": 93.0,
+      "vidas_promedio": 2.3870967741935485
+    },
+    "5": {
+      "llegadas": 89,
+      "porcentaje_llegadas": 89.0,
+      "vidas_promedio": 2.157303370786517
+    },
+    "6": {
+      "llegadas": 77,
+      "porcentaje_llegadas": 77.0,
+      "vidas_promedio": 1.922077922077922
+    },
+    "7": {
+      "llegadas": 65,
+      "porcentaje_llegadas": 65.0,
+      "vidas_promedio": 1.7076923076923076
+    },
+    "8": {
+      "llegadas": 51,
+      "porcentaje_llegadas": 51.0,
+      "vidas_promedio": 1.5490196078431373
+    },
+    "9": {
+      "llegadas": 35,
+      "porcentaje_llegadas": 35.0,
+      "vidas_promedio": 1.457142857142857
+    },
+    "10": {
+      "llegadas": 22,
+      "porcentaje_llegadas": 22.0,
+      "vidas_promedio": 1.5
+    },
+    "11": {
+      "llegadas": 16,
+      "porcentaje_llegadas": 16.0,
+      "vidas_promedio": 1.25
+    },
+    "12": {
+      "llegadas": 9,
+      "porcentaje_llegadas": 9.0,
+      "vidas_promedio": 1.3333333333333333
+    },
+    "13": {
+      "llegadas": 6,
+      "porcentaje_llegadas": 6.0,
+      "vidas_promedio": 1.3333333333333333
+    },
+    "14": {
+      "llegadas": 4,
+      "porcentaje_llegadas": 4.0,
+      "vidas_promedio": 1
+    },
+    "15": {
+      "llegadas": 3,
+      "porcentaje_llegadas": 3.0,
+      "vidas_promedio": 1
+    },
+    "16": {
+      "llegadas": 3,
+      "porcentaje_llegadas": 3.0,
+      "vidas_promedio": 1
+    },
+    "17": {
+      "llegadas": 1,
+      "porcentaje_llegadas": 1.0,
+      "vidas_promedio": 1
+    },
+    "18": {
+      "llegadas": 1,
+      "porcentaje_llegadas": 1.0,
+      "vidas_promedio": 1
+    },
+    "19": {
+      "llegadas": 1,
+      "porcentaje_llegadas": 1.0,
+      "vidas_promedio": 1
+    },
+    "20": {
+      "llegadas": 1,
+      "porcentaje_llegadas": 1.0,
+      "vidas_promedio": 1
+    }
+  },
+  "truncamientos": 1,
+  "muertes_por_1000_pasos": 0.7236100153434365
+}
