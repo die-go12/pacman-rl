@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "bank": "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267",
+  "matched": 100,
+  "training_simulations": 16,
+  "evaluation_simulations": 0,
+  "real_steps": 19988480,
+  "action": "argmax(masked_prior_logits)",
+  "checkpoint_sha256": "0f42ccd524aa63fda872989606f890cf30c60bbb50b68cfe95d6c0ac1d9d2e63",
+  "script_sha256": "988062b8f36afd89b133739f73a044acb71b0d4aa57dfbfca846552e04ce24ab",
+  "inputs": {
+    "presentacion/Gumbel_sin_busqueda_20261216_012317/directa.py": "988062b8f36afd89b133739f73a044acb71b0d4aa57dfbfca846552e04ce24ab",
+    "pacman-rl/experiments/gumbel_comparacion/run.py": "3f52a702fbfd98faaadd3592863dcc7f9927384335a0c937bf83692e76edefff",
+    "gumbel_luis/fuente/pacman_az/env.py": "b0a1f7a1329c9f55f4ef54646d810525d29c2bfc7335f1e8ec7f9e0b46ff1bfe",
+    "pacman-rl/evaluacion/evaluador_comun.py": "3810dcbc7e8fafa1d5b155a3836a2b1a1dbc346eea39a28f82addbbf8e38b139",
+    "gumbel_luis/fuente/pacman_az/search.py": "48999ae2b8b14ae7e94735f9a74987d63144185208303b6352fa812a0603f6ce",
+    "gumbel_luis/fuente/pacman_az/network.py": "a0b2b917be17da2ee382cdfe04f545de6613d57a954f6d6caedcfe98aa1a4b6b",
+    "pacman-rl/resultados/gumbel/comparacion_v1/seed0/complete.json": "a25ecf64010c86814ef4744aebe9ebf30002fcab84fafc6cf9d6a645f68163be",
+    "pacman-rl/resultados/gumbel/comparacion_v1/seed0/az-20261215-010654/ckpt/ckpt_00001220.msgpack": "0f42ccd524aa63fda872989606f890cf30c60bbb50b68cfe95d6c0ac1d9d2e63",
+    "pacman-rl/resultados/gumbel/comparacion_v1/seed0/evaluacion_final/evaluation.csv": "551bcd154f233d44d8f58ed1c034e9c5884bf5d97e73b03190113ad9fe92ea52",
+    "pacman-rl/resultados/gumbel/comparacion_v1/seed0/evaluacion_final/summary.json": "3b949fc5f91cceb8c133da8236214c9b50fed5abb0bc510be8f295572e88782d"
+  },
+  "elapsed_seconds": 15.067821338999991,
+  "csv_sha256": "2103b8b51f1289a7d128f7c50cb4ce1d810f756626435b128bcb6a29f18fec9f",
+  "summary_sha256": "402a8b8358e6d6a5570b268d90b99158be744084651a79da065ac4bfcda78ebe"
+}

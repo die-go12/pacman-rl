@@ -365,7 +365,7 @@ def entrenar(
         metricas_pendientes.clear()
 
     carpeta = (
-        Path(__file__).resolve().parents[1] / "runs" / "dqn"
+        Path(__file__).resolve().parents[2] / "runs" / "dqn"
         / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     )
     carpeta.mkdir(parents=True)

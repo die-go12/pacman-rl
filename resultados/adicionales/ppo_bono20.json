@@ -1,0 +1,26 @@
+{
+  "control": {
+    "algoritmo": "ppo",
+    "banco": "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267",
+    "puntaje": {
+      "media": 6658.933333333333,
+      "desviacion": 253.36306623762945
+    },
+    "niveles_completados": {
+      "media": 1.1466666666666667,
+      "desviacion": 0.02516611478423574
+    }
+  },
+  "bono20": {
+    "algoritmo": "ppo",
+    "banco": "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267",
+    "puntaje": {
+      "media": 5292.5,
+      "desviacion": 1020.7646741536468
+    },
+    "niveles_completados": {
+      "media": 0.8166666666666667,
+      "desviacion": 0.31770006819850277
+    }
+  }
+}
