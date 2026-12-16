@@ -23,7 +23,7 @@ class EpisodicReplicationsTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.config = replicas.read_json(replicas.PILOT / "run/config.json")
+        self.config = replicas.read_json(Path(__file__).with_name("fixtures") / "life.json")
         self.create_inputs(self.config)
 
     def evaluation(self, config, clears=5):
@@ -47,8 +47,8 @@ class EpisodicReplicationsTests(unittest.TestCase):
     def create_inputs(self, config):
         self.pilot = self.root / ("pilot" if not (self.root / "pilot").exists() else "tiny_pilot")
         self.model(self.pilot / "run", config, self.pilot / "complete.json")
-        old_plan = replicas.read_json(replicas.PILOT / "plan.json")
-        replicas.write_json(self.pilot / "plan.json", dict(config=config, source_sha256=old_plan["source_sha256"]))
+        sources = {n: replicas.digest(pilot.ROOT / n) for n in pilot.SOURCE_FILES}
+        replicas.write_json(self.pilot / "plan.json", dict(config=config, source_sha256=sources))
         base = {k:v for k,v in config.items() if k not in ("EPISODIC_LIFE_TARGETS","ADAPTER_SHA256")}
         self.controls = {seed: self.root / f"{self.pilot.name}_control{seed}" for seed in (0,1,2)}
         for seed, folder in self.controls.items():
@@ -84,9 +84,11 @@ class EpisodicReplicationsTests(unittest.TestCase):
                 replicas.seed_config(plan,seed)
 
     def test_real_parent_import_and_plan_creation_do_not_import_jax(self):
-        code = ("import sys;from ppo import replicate_episodic_life as r;r.build_plan();"
+        code = ("import sys;from ppo import replicate_episodic_life as r;"
+                "r.build_plan(sys.argv[1], dict(enumerate(sys.argv[2:])));"
                 "assert not any(n.split('.')[0] in {'jax','numpy','flax','matplotlib'} for n in sys.modules)")
-        subprocess.run([sys.executable,"-c",code],cwd=replicas.ROOT,check=True)
+        args = [sys.executable, "-c", code, str(self.pilot), *map(str, self.controls.values())]
+        subprocess.run(args, cwd=replicas.ROOT, check=True)
 
     def test_fixed_order_fresh_workers_resume_skip_and_pilot_never_retrains(self):
         worker,calls = self.fake_workers()

@@ -11,6 +11,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from tests.controles import preparar
 from ppo import action_branch_diagnostic as diagnostic
 from ppo import ppo_pacman as ppo
 
@@ -42,6 +43,7 @@ class ActionBranchTests(unittest.TestCase):
         return step
 
     def test_selection_is_predeclared_lower_median_and_masks_illegal_video_choices(self):
+        preparar(self)
         rows = [dict(level="1",lives_before="1",pellets_before=str(p),game=str(g),life_index="3")
                 for p,g in ((10,3),(2,1),(2,0),(20,4))]
         row,count,fallback = diagnostic.select_failure(rows,1)
@@ -81,6 +83,7 @@ class ActionBranchTests(unittest.TestCase):
                 np.testing.assert_array_equal(result["final_states"].key[0],future_keys[0])
 
     def test_actual_saved_fatal_event_is_verified_and_mismatched_reward_is_rejected(self):
+        preparar(self)
         folder = diagnostic.PRIOR/"seed1/greedy"
         with (folder/"deaths.csv").open(newline="") as stream:
             row,_,_ = diagnostic.select_failure(list(csv.DictReader(stream)),1)
@@ -155,6 +158,7 @@ class ActionBranchTests(unittest.TestCase):
             diagnostic.run_branch(self.params,self.state,self.action,0,replicas=33)
 
     def test_sources_models_prior_inputs_and_fresh_output_are_pinned(self):
+        preparar(self)
         manifest = diagnostic.input_manifest()
         diagnostic.frozen.verify_inputs(manifest)
         changed = dict(manifest["source_sha256"])

@@ -85,9 +85,9 @@ class ReplicatePPOTests(unittest.TestCase):
             name: replicas.digest(self.baseline / name) for name in plan["baseline_sha256"]})
 
     def test_parent_and_plan_creation_import_no_jax_numpy_or_flax(self):
-        code = ("import sys; from ppo import replicate_ppo as r; r.build_plan(); "
+        code = ("import sys; from ppo import replicate_ppo as r; r.build_plan(sys.argv[1]); "
                 "assert not any(n.split('.')[0] in {'jax','numpy','flax','matplotlib'} for n in sys.modules)")
-        subprocess.run([sys.executable, "-c", code], cwd=replicas.ROOT, check=True)
+        subprocess.run([sys.executable, "-c", code, str(self.baseline)], cwd=replicas.ROOT, check=True)
 
     def test_workers_are_sequential_and_completed_training_is_not_repeated(self):
         launch, calls = self.fake_workers()

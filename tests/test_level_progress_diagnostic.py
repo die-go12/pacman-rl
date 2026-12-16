@@ -12,6 +12,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from tests.controles import preparar
 from ppo import level_progress_diagnostic as diagnostic
 from ppo import ppo_pacman as ppo
 
@@ -148,6 +149,7 @@ class LevelProgressTests(unittest.TestCase):
                 self.assertEqual(arrays["history_raw_reward"].shape,(1,1))
 
     def test_fresh_output_manifest_and_cached_per_game_identity_are_enforced(self):
+        preparar(self)
         manifest = diagnostic.input_manifest()
         diagnostic.frozen.verify_inputs(manifest)
         source = dict(manifest["source_sha256"])
@@ -165,6 +167,7 @@ class LevelProgressTests(unittest.TestCase):
             self.assertEqual(marker.read_text(),"old")
 
     def test_mismatched_critic_reward_or_discount_is_rejected_before_calibration(self):
+        preparar(self)
         original = json.loads((diagnostic.MODELS[0]/"config.json").read_text())
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
