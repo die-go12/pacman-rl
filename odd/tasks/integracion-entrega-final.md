@@ -11,7 +11,7 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 - T1 · S1 · local directo · verificada, `3c1db3e`: agentes, dependencias, entradas anteriores y entorno local.
 - T2 · S1,S2 · local directo · verificada, `24a40b6`: resultados oficiales y adicionales separados.
 - T3 · S1–S3 · local directo · verificada, `dc0db14`: README, arquitectura, metodología y experimentación.
-- T4 · S1–S3 · verificación independiente + local · pendiente: verificar el archivo exportado y dejarlo listo para revisión previa.
+- T4 · S1–S3 · verificación independiente + local · verificada, `a27cd63`: exportación local de la rama con pruebas portátiles; ZIP listo para revisión.
 
 ## Log
 - L1. ok, entonces aplica el flujo en la nueva rama que propones , me avisas cuando termines para revisar todo antes que lo subas al repo osea antes que pushees
@@ -23,3 +23,4 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 - L7. T3: índice y tres documentos de apoyo. Se corrigieron dos vínculos antiguos al protocolo y al evaluador; 37 destinos locales verificados. Las 35 capas se contrastaron con observe y el procesamiento de cada red. Sin RED de comportamiento para documentación pasiva. Comprobación de espacio en blanco limpia.
 - L8. T3: 133 líneas documentales de contenido y redirecciones. T4: evaluar importaciones, dependencias, integridad y exportación en un directorio aislado antes de la revisión del equipo.
 - L9. T4: la revisión independiente del primer ZIP reprodujo 48 errores por archivos históricos ausentes (19 pruebas de PPO y 29 de PopArt). Se incorporaron datos mínimos de prueba, sin pesos ni cambios en entrenamiento o evaluación. En CPU pasaron las 48 pruebas afectadas antes de reexportar. Se conserva el caso opcional condicionado a PPO_BASELINE_SOURCE. Sincronización de memoria pendiente por falta de sesión registrada.
+- L10. T4: segunda comprobación independiente desde el ZIP: 19/19 de PPO y 29/29 de PopArt. Recuento acumulado por grupos: 249 correctas y una opcional omitida, no una reinstalación ni una ejecución de la suite completa tras la corrección. Aviso no bloqueante de fork con JAX. Se validaron 174 archivos, 900 partidas y 68.076 registros, se comprobó la ayuda de DQN y los siete PNG y metricas.json coinciden byte a byte con la regeneración. La corrección solo toca pruebas (~70 líneas de lógica y explicación; el resto son datos, importaciones y redirecciones). El ZIP se deriva con git archive y excluye esta bitácora. Sin modificaciones en main ni publicación. Pendientes: revisión por el equipo y sincronización de memoria cuando se restablezca la sesión.
