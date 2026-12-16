@@ -26,6 +26,16 @@ python -B -m experimentos.comparacion_final.informe figuras_nuevas
 
 El último comando lee las 900 partidas y 68.076 registros de entrenamiento. Escribe siete imágenes y un JSON en un directorio nuevo. Si ya existe, elegir otro. [Detalles de reproducción](experimentos/comparacion_final/README.md).
 
+## Reproducir las pruebas adicionales
+
+Para comprobar los resultados de DQN, PPO y Gumbel de la diapositiva 17, ejecutar desde la raíz:
+
+```bash
+python -B -m experimentos.comparacion_final.adicionales
+```
+
+No requiere pesos, GPU ni paquetes externos. Los [tres contrastes](docs/experimentacion.md) se calculan aparte de la clasificación oficial. El cambio de recompensa de DQN y el uso de la búsqueda en Gumbel se evalúan por separado. Las rutas del código de la presentación parten de esta carpeta.
+
 ## Dónde encontrar el código
 
 | Componente | Implementación | Ejecución y configuración |

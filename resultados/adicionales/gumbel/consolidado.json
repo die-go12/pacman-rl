@@ -1,0 +1,102 @@
+{
+  "pares": 300,
+  "banco": "6ff3525481b4a138952226c4ae16effaadf07cca1dbc6ad1245dd0a93bf87267",
+  "mas_niveles": 294,
+  "iguales": 4,
+  "menos_niveles": 2,
+  "diferencia_media_niveles": 6.74,
+  "por_modelo": [
+    {
+      "semilla": 0,
+      "politica": "sin_busqueda",
+      "partidas": 100,
+      "niveles": 0.63,
+      "puntaje": 9783.8,
+      "nivel_maximo": 4,
+      "llegadas_n2": 53,
+      "llegadas_n6": 0,
+      "truncadas": 0
+    },
+    {
+      "semilla": 0,
+      "politica": "con_busqueda",
+      "partidas": 100,
+      "niveles": 6.76,
+      "puntaje": 56547.4,
+      "nivel_maximo": 20,
+      "llegadas_n2": 100,
+      "llegadas_n6": 77,
+      "truncadas": 1
+    },
+    {
+      "semilla": 1,
+      "politica": "sin_busqueda",
+      "partidas": 100,
+      "niveles": 0.68,
+      "puntaje": 10690.8,
+      "nivel_maximo": 3,
+      "llegadas_n2": 59,
+      "llegadas_n6": 0,
+      "truncadas": 0
+    },
+    {
+      "semilla": 1,
+      "politica": "con_busqueda",
+      "partidas": 100,
+      "niveles": 7.23,
+      "puntaje": 57915.5,
+      "nivel_maximo": 20,
+      "llegadas_n2": 100,
+      "llegadas_n6": 77,
+      "truncadas": 0
+    },
+    {
+      "semilla": 2,
+      "politica": "sin_busqueda",
+      "partidas": 100,
+      "niveles": 0.72,
+      "puntaje": 10795.2,
+      "nivel_maximo": 4,
+      "llegadas_n2": 56,
+      "llegadas_n6": 0,
+      "truncadas": 0
+    },
+    {
+      "semilla": 2,
+      "politica": "con_busqueda",
+      "partidas": 100,
+      "niveles": 8.26,
+      "puntaje": 65026.5,
+      "nivel_maximo": 22,
+      "llegadas_n2": 100,
+      "llegadas_n6": 86,
+      "truncadas": 0
+    }
+  ],
+  "sin_busqueda": {
+    "niveles": {
+      "media": 0.6766666666666666,
+      "de": 0.04509249752822893
+    },
+    "puntaje": {
+      "media": 10423.266666666666,
+      "de": 556.249092883156
+    },
+    "llegadas_n2": 168,
+    "llegadas_n6": 0,
+    "truncadas": 0
+  },
+  "con_busqueda": {
+    "niveles": {
+      "media": 7.416666666666667,
+      "de": 0.7672244347864146
+    },
+    "puntaje": {
+      "media": 59829.8,
+      "de": 4552.163504313086
+    },
+    "llegadas_n2": 300,
+    "llegadas_n6": 240,
+    "truncadas": 1
+  }
+}

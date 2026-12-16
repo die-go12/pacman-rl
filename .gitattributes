@@ -1,6 +1,8 @@
 *.py text eol=lf
 *.png binary
 /resultados/comparacion_final/** -text whitespace=cr-at-eol
+/resultados/adicionales/dqn/** -text whitespace=cr-at-eol
+/resultados/adicionales/gumbel/** -text whitespace=cr-at-eol
 /odd export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore

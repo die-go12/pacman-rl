@@ -36,3 +36,9 @@ El entrenador conserva su subcarpeta con configuración, métricas y pesos. El e
 añade `training_metrics.csv` (incluye pérdidas), `complete.json` y, al evaluar,
 `desarrollo/` o `evaluacion_final/`. No reutiliza carpetas de entrenamiento ni reanuda
 automáticamente: el entrenador de Luis no guarda el replay completo en los checkpoints.
+
+## Evaluar sin búsqueda
+
+Los resultados entregados se consultan sin GPU con `python -B -m experimentos.comparacion_final.adicionales`. Se emparejan los [registros sin búsqueda](../../../resultados/adicionales/gumbel/sin_busqueda) con el [control oficial](../../../resultados/comparacion_final/gumbel) por semilla, episodio y clave de inicio. La huella SHA-256 del modelo debe coincidir. Las rutas y las huellas de programas en los archivos históricos describen la ejecución original, antes de la reorganización.
+
+Para repetir las partidas se necesitan las corridas locales en `resultados/gumbel/comparacion_v1/seed{0,1,2}`, con sus pesos, `complete.json`, evaluación final y el control de desarrollo de la semilla 0. No se distribuyen los pesos. Primero ejecutar `python -m experimentos.gumbel.gumbel_comparacion.directa piloto`. Si se valida, repetir sustituyendo `piloto` por 0, 1 y 2. La salida se crea en `resultados/gumbel/comparacion_v1/ablacion/` sin sobrescribir la referencia. El adaptador usa el máximo de los logits legales de la red, sin simular jugadas.
