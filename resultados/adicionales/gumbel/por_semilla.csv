@@ -1,0 +1,7 @@
+﻿semilla,politica,partidas,niveles,puntaje,nivel_maximo,llegadas_n2,llegadas_n6,truncadas
+0,sin_busqueda,100,0.63,9783.8,4,53,0,0
+0,con_busqueda,100,6.76,56547.4,20,100,77,1
+1,sin_busqueda,100,0.68,10690.8,3,59,0,0
+1,con_busqueda,100,7.23,57915.5,20,100,77,0
+2,sin_busqueda,100,0.72,10795.2,4,56,0,0
+2,con_busqueda,100,8.26,65026.5,22,100,86,0
