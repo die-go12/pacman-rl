@@ -175,7 +175,7 @@ class EpisodicLifeTests(unittest.TestCase):
             with experiment.exclusive_lock(path / "process.lock"):
                 with self.assertRaisesRegex(ValueError, "duplicate work"):
                     experiment.run_experiment(path, resume=True)
-            snapshot = path / "sources/ppo/episodic_life_experiment.py"
+            snapshot = path / "sources/agentes/ppo/episodic_life_experiment.py"
             original = snapshot.read_bytes()
             snapshot.write_bytes(original + b"\n")
             with self.assertRaisesRegex(ValueError, "source copy changed"):

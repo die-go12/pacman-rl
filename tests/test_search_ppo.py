@@ -162,7 +162,7 @@ class SearchPPOTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "código cambiaron"):
                 search.run_search(root, resume=True)
             (root / "plan.json").write_bytes(checkpointed.json_bytes(plan))
-            snapshot = root / "sources/ppo/search_ppo.py"
+            snapshot = root / "sources/agentes/ppo/search_ppo.py"
             original = snapshot.read_bytes()
             snapshot.write_bytes(original + b"\n")
             with self.assertRaisesRegex(ValueError, "copia de las fuentes"):

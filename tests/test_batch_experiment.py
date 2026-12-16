@@ -57,7 +57,7 @@ class BatchExperimentTests(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):
                 batch.run_comparison(experiment, control_dir=self.control)
         plan = batch.read_json(experiment / "plan.json")
-        self.assertTrue((experiment / "sources/ppo/batch_experiment.py").exists())
+        self.assertTrue((experiment / "sources/agentes/ppo/batch_experiment.py").exists())
         batch.verify_plan(experiment, plan)
         with self.assertRaises(FileExistsError):
             batch.run_comparison(experiment, control_dir=self.control)
@@ -66,11 +66,11 @@ class BatchExperimentTests(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):
                 batch.run_comparison(experiment, resume=True, control_dir=self.control)
             self.assertEqual(run.call_args.kwargs["updates_per_checkpoint"], 976)
-        source = experiment / "sources/ppo/batch_experiment.py"
+        source = experiment / "sources/agentes/ppo/batch_experiment.py"
         source.write_text("changed", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "source copy changed"):
             batch.verify_plan(experiment, plan)
-        source.write_bytes((Path(ppo.RAIZ) / "ppo/batch_experiment.py").read_bytes())
+        source.write_bytes((Path(ppo.RAIZ) / "agentes/ppo/batch_experiment.py").read_bytes())
         (self.control / "unapproved.txt").write_text("changed", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "changed"):
             batch.verify_plan(experiment, plan)

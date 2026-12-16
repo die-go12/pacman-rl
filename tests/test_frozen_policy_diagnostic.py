@@ -122,7 +122,7 @@ class FrozenPolicyDiagnosticTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 diagnostic.run_diagnostic(root)
             self.assertEqual(marker.read_text(), "old")
-            manifest = dict(source_sha256={"ppo/frozen_policy_diagnostic.py": diagnostic.digest(Path(diagnostic.__file__))},
+            manifest = dict(source_sha256={"agentes/ppo/frozen_policy_diagnostic.py": diagnostic.digest(Path(diagnostic.__file__))},
                             input_sha256={str(marker): diagnostic.digest(marker)})
             diagnostic.verify_inputs(manifest)
             marker.write_text("changed")

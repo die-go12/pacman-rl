@@ -158,7 +158,7 @@ class ActionBranchTests(unittest.TestCase):
         manifest = diagnostic.input_manifest()
         diagnostic.frozen.verify_inputs(manifest)
         changed = dict(manifest["source_sha256"])
-        changed["ppo/action_branch_diagnostic.py"] = "bad"
+        changed["agentes/ppo/action_branch_diagnostic.py"] = "bad"
         with self.assertRaisesRegex(ValueError,"source changed"):
             diagnostic.frozen.verify_inputs(dict(manifest,source_sha256=changed))
         with tempfile.TemporaryDirectory() as temp:
