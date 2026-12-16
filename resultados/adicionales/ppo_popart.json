@@ -1,0 +1,294 @@
+{
+  "split": "heldout",
+  "evaluation_seed": 1732050,
+  "episodes_per_model": 64,
+  "per_model": [
+    {
+      "arm": "control",
+      "training_seed": 0,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 7127.5,
+      "puntaje_std": 2869.2872590592947,
+      "puntaje_max": 15180,
+      "tablero_completado_pct": 99.25717213114754,
+      "partidas_nivel_2": 41,
+      "nivel_maximo": 3,
+      "muertes": 192,
+      "pasos_evaluacion": 45252,
+      "muertes_por_1000_pasos": 4.242906390877751,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 8,
+      "level2_rate": 0.640625,
+      "level3_rate": 0.125,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 21,
+        "2": 18,
+        "3": 2
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 7,
+        "2": 1,
+        "3": 0
+      }
+    },
+    {
+      "arm": "popart",
+      "training_seed": 0,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 8427.03125,
+      "puntaje_std": 2349.010216883579,
+      "puntaje_max": 12680,
+      "tablero_completado_pct": 99.78867827868854,
+      "partidas_nivel_2": 59,
+      "nivel_maximo": 4,
+      "muertes": 192,
+      "pasos_evaluacion": 67163,
+      "muertes_por_1000_pasos": 2.8587168530291978,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 44,
+      "level2_rate": 0.921875,
+      "level3_rate": 0.6875,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 7,
+        "2": 30,
+        "3": 22
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 21,
+        "2": 20,
+        "3": 3
+      }
+    },
+    {
+      "arm": "control",
+      "training_seed": 1,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 5352.03125,
+      "puntaje_std": 1582.125923093177,
+      "puntaje_max": 8340,
+      "tablero_completado_pct": 98.07889344262296,
+      "partidas_nivel_2": 39,
+      "nivel_maximo": 3,
+      "muertes": 192,
+      "pasos_evaluacion": 36049,
+      "muertes_por_1000_pasos": 5.326083941302117,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 2,
+      "level2_rate": 0.609375,
+      "level3_rate": 0.03125,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 29,
+        "2": 10,
+        "3": 0
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "arm": "popart",
+      "training_seed": 1,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 11890.78125,
+      "puntaje_std": 3107.557976474202,
+      "puntaje_max": 19820,
+      "tablero_completado_pct": 99.95517418032787,
+      "partidas_nivel_2": 63,
+      "nivel_maximo": 6,
+      "muertes": 192,
+      "pasos_evaluacion": 84537,
+      "muertes_por_1000_pasos": 2.271194861421626,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 51,
+      "level2_rate": 0.984375,
+      "level3_rate": 0.796875,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 9,
+        "2": 30,
+        "3": 24
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 16,
+        "2": 24,
+        "3": 11
+      }
+    },
+    {
+      "arm": "control",
+      "training_seed": 2,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 5847.65625,
+      "puntaje_std": 1685.633914684899,
+      "puntaje_max": 9170,
+      "tablero_completado_pct": 98.97540983606557,
+      "partidas_nivel_2": 43,
+      "nivel_maximo": 3,
+      "muertes": 192,
+      "pasos_evaluacion": 38232,
+      "muertes_por_1000_pasos": 5.021971123666039,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 3,
+      "level2_rate": 0.671875,
+      "level3_rate": 0.046875,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 36,
+        "2": 6,
+        "3": 1
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 3,
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "arm": "popart",
+      "training_seed": 2,
+      "actualizaciones": 19520,
+      "pasos_entorno": 19988480,
+      "segundos_entrenamiento_acum": 0.0,
+      "partidas_evaluadas": 64,
+      "puntaje_medio": 10609.84375,
+      "puntaje_std": 3102.77874059462,
+      "puntaje_max": 18940,
+      "tablero_completado_pct": 99.96798155737704,
+      "partidas_nivel_2": 63,
+      "nivel_maximo": 6,
+      "muertes": 192,
+      "pasos_evaluacion": 80926,
+      "muertes_por_1000_pasos": 2.372537874107209,
+      "partidas_terminadas": 64,
+      "corte_sin_comer": 0,
+      "corte_limite_entorno": 0,
+      "corte_limite_evaluacion": 0,
+      "partidas_nivel_3": 50,
+      "level2_rate": 0.984375,
+      "level3_rate": 0.78125,
+      "entry_lives_level2": {
+        "0": 0,
+        "1": 9,
+        "2": 30,
+        "3": 24
+      },
+      "entry_lives_level3": {
+        "0": 0,
+        "1": 19,
+        "2": 22,
+        "3": 9
+      }
+    }
+  ],
+  "replication_unit": "training_seed",
+  "aggregate": {
+    "control": {
+      "level2_rate": {
+        "mean": 0.640625,
+        "sample_sd": 0.03125,
+        "training_models": 3
+      },
+      "level3_rate": {
+        "mean": 0.06770833333333333,
+        "sample_sd": 0.050227347713504976,
+        "training_models": 3
+      },
+      "puntaje_medio": {
+        "mean": 6109.0625,
+        "sample_sd": 916.145316645202,
+        "training_models": 3
+      }
+    },
+    "popart": {
+      "level2_rate": {
+        "mean": 0.9635416666666666,
+        "sample_sd": 0.03608439182435161,
+        "training_models": 3
+      },
+      "level3_rate": {
+        "mean": 0.7552083333333334,
+        "sample_sd": 0.05915529526875285,
+        "training_models": 3
+      },
+      "puntaje_medio": {
+        "mean": 10309.21875,
+        "sample_sd": 1751.3345079092544,
+        "training_models": 3
+      }
+    }
+  },
+  "paired_popart_minus_control": {
+    "level3_rate": {
+      "values": [
+        0.5625,
+        0.765625,
+        0.734375
+      ],
+      "mean": 0.6875,
+      "sample_sd": 0.109375
+    },
+    "level2_rate": {
+      "values": [
+        0.28125,
+        0.375,
+        0.3125
+      ],
+      "mean": 0.3229166666666667,
+      "sample_sd": 0.047735163489123336
+    },
+    "puntaje_medio": {
+      "values": [
+        1299.53125,
+        6538.75,
+        4762.1875
+      ],
+      "mean": 4200.15625,
+      "sample_sd": 2664.4441487992035
+    }
+  },
+  "descriptive_direction": {
+    "primary_L3_increased": true,
+    "macro_L2_not_lower": true
+  },
+  "interpretation": "Descriptive3-training-seed evidence; no formal superiority/noninferiority claim."
+}

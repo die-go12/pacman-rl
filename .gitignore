@@ -5,8 +5,17 @@ venv/
 .ipynb_checkpoints/
 
 # resultados y checkpoints de entrenamiento (pesan mucho, se comparten aparte)
-resultados/
+/resultados/*
+!/resultados/comparacion_final/
+!/resultados/adicionales/
 runs/
 *.msgpack
 *.zip
 *.mp4
+
+# Material personal y archivos de ejecución local
+Guia_estudio_PacMan_Juan_Diego*.md
+*.npz
+*.ckpt
+*.log
+/.pytest_cache/
