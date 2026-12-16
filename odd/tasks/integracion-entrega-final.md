@@ -10,7 +10,7 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 ## Tasks
 - T1 · S1 · local directo · verificada, `3c1db3e`: agentes, dependencias, entradas anteriores y entorno local.
 - T2 · S1,S2 · local directo · verificada, `24a40b6`: resultados oficiales y adicionales separados.
-- T3 · S1–S3 · local directo · pendiente: documentar instalación, métodos y reproducción, delimitar exportación.
+- T3 · S1–S3 · local directo · verificada, `dc0db14`: README, arquitectura, metodología y experimentación.
 - T4 · S1–S3 · verificación independiente + local · pendiente: verificar el archivo exportado y dejarlo listo para revisión previa.
 
 ## Log
@@ -21,3 +21,5 @@ Pruebas en CPU con Python 3.12: unittest, importaciones y regeneración del info
 - L5. T2: el ensayo del generador consolidado falló primero al no encontrar los resúmenes. Tras reorganizar los registros pasaron 6 pruebas, incluidas las nueve configuraciones y el análisis con banco común. Se verificaron 39 archivos de corridas sin modificación, 900 evaluaciones y 68.076 filas de entrenamiento. Git preserva los finales CRLF de los registros originales; diff --check limpio. Revisar criterios de defensa: «consideras tambien que es lo que ven los algoritmos ? osea se que son canales pero que info tiene cada canal??».
 - L6. T2: datos y archivos de referencia generados por el equipo aparte del cálculo de tamaño; ~80 líneas de integración y pruebas añadidas. T3: documentación de uso y verificación del alcance de exportación.
 - L7. T3: índice y tres documentos de apoyo. Se corrigieron dos vínculos antiguos al protocolo y al evaluador; 37 destinos locales verificados. Las 35 capas se contrastaron con observe y el procesamiento de cada red. Sin RED de comportamiento para documentación pasiva. Comprobación de espacio en blanco limpia.
+- L8. T3: 133 líneas documentales de contenido y redirecciones. T4: evaluar importaciones, dependencias, integridad y exportación en un directorio aislado antes de la revisión del equipo.
+- L9. T4: la revisión independiente del primer ZIP reprodujo 48 errores por archivos históricos ausentes (19 pruebas de PPO y 29 de PopArt). Se incorporaron datos mínimos de prueba, sin pesos ni cambios en entrenamiento o evaluación. En CPU pasaron las 48 pruebas afectadas antes de reexportar. Se conserva el caso opcional condicionado a PPO_BASELINE_SOURCE. Sincronización de memoria pendiente por falta de sesión registrada.

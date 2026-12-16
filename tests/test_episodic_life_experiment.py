@@ -12,6 +12,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from tests.controles import preparar
 from ppo import checkpointed_ppo as checkpointed
 from ppo import episodic_life_experiment as experiment
 from ppo import ppo_pacman as baseline
@@ -149,7 +150,8 @@ class EpisodicLifeTests(unittest.TestCase):
                               (new[0].params, new[0].opt_state, new[0].step, new[1], new[2], new_metrics))
 
     def test_plan_changes_only_target_semantics_and_preserves_exact_budget(self):
-        plan = experiment.build_plan()
+        preparar(self)
+        plan = experiment.build_plan(experiment.CONTROL)
         old = experiment.read_json(experiment.CONTROL / "config.json")
         self.assertEqual({k: plan["config"][k] for k in old}, old)
         self.assertEqual(set(plan["config"]) - set(old), {"EPISODIC_LIFE_TARGETS", "ADAPTER_SHA256"})
@@ -159,6 +161,7 @@ class EpisodicLifeTests(unittest.TestCase):
         self.assertEqual(cfg["NUM_UPDATES"] // plan["updates_per_checkpoint"], 10)
 
     def test_interrupted_plan_resume_pin_lock_and_fresh_directory_guard(self):
+        preparar(self)
         path = None
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "experiment"
@@ -166,25 +169,25 @@ class EpisodicLifeTests(unittest.TestCase):
             with mock.patch.object(experiment, "export_reports"), mock.patch.object(experiment, "isolated_modules", return_value=(core,runner)):
                 with mock.patch.object(runner, "run_experiment", side_effect=KeyboardInterrupt):
                     with self.assertRaises(KeyboardInterrupt):
-                        experiment.run_experiment(path)
+                        experiment.run_experiment(path, control_dir=experiment.CONTROL)
             plan = experiment.read_json(path / "plan.json")
             experiment.verify_plan(path, plan)
             self.assertEqual(experiment.read_json(path / "status.json")["phase"], "interrupted")
             with self.assertRaises(FileExistsError):
-                experiment.run_experiment(path)
+                experiment.run_experiment(path, control_dir=experiment.CONTROL)
             with experiment.exclusive_lock(path / "process.lock"):
                 with self.assertRaisesRegex(ValueError, "duplicate work"):
-                    experiment.run_experiment(path, resume=True)
+                    experiment.run_experiment(path, resume=True, control_dir=experiment.CONTROL)
             snapshot = path / "sources/agentes/ppo/episodic_life_experiment.py"
             original = snapshot.read_bytes()
             snapshot.write_bytes(original + b"\n")
             with self.assertRaisesRegex(ValueError, "source copy changed"):
-                experiment.run_experiment(path, resume=True)
+                experiment.run_experiment(path, resume=True, control_dir=experiment.CONTROL)
             snapshot.write_bytes(original)
             plan["config"]["SEED"] = 2
             experiment.write_json(path / "plan.json", plan, replace=True)
             with self.assertRaisesRegex(ValueError, "resume is refused"):
-                experiment.run_experiment(path, resume=True)
+                experiment.run_experiment(path, resume=True, control_dir=experiment.CONTROL)
 
     def test_real_tiny_adapter_checkpoint_resume_matches_uninterrupted(self):
         core, runner = experiment.isolated_modules()

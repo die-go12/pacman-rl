@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = "experiments.popart20m_5704d8cb"
-RUNTIME = Path("/mnt/c/Temp/pacman-rl-popart20m-20261115-192324-5704d8cb")
+RUNTIME = ROOT / "tests/fixtures"
 SCRATCH = Path(tempfile.mkdtemp(prefix="popart-t2-tests-"))
 print(f"RETAINED_SCRATCH={SCRATCH}", flush=True)
 

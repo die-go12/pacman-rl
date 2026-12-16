@@ -11,6 +11,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from tests.controles import preparar
 from ppo import curriculum_experiment as curriculum
 from ppo import episodic_life_experiment as episodic
 from ppo import ppo_pacman as baseline
@@ -129,7 +130,8 @@ class CurriculumTests(unittest.TestCase):
                 np.testing.assert_array_equal(document["partidas"][key],value)
 
     def test_plan_pins_old_pilot_and_baseline_arrival_lives_without_other_hyperparameter_changes(self):
-        plan = curriculum.build_plan()
+        preparar(self)
+        plan = curriculum.build_plan(curriculum.CONTROL)
         old = curriculum.read_json(curriculum.CONTROL/"config.json")
         self.assertEqual({k:plan["config"][k] for k in old},old)
         self.assertEqual(set(plan["config"])-set(old),{"CURRICULUM_LEVEL2_PROBABILITY","CURRICULUM_ADAPTER_SHA256"})
@@ -140,23 +142,24 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(plan["baseline_intermediate_entry_lives"],"unknown_not_logged")
 
     def test_fresh_guard_locks_and_source_pin_refuse_unsafe_resume(self):
+        preparar(self)
         core,runner = curriculum.isolated_modules()
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/"experiment"
             with mock.patch.object(curriculum,"isolated_modules",return_value=(core,runner)),mock.patch.object(curriculum,"export_reports",return_value={}),mock.patch.object(runner,"run_experiment",side_effect=KeyboardInterrupt):
                 with self.assertRaises(KeyboardInterrupt):
-                    curriculum.run_experiment(path)
+                    curriculum.run_experiment(path, control_dir=curriculum.CONTROL)
             plan = curriculum.read_json(path/"plan.json")
             curriculum.verify_plan(path,plan)
             with self.assertRaises(FileExistsError):
-                curriculum.run_experiment(path)
+                curriculum.run_experiment(path, control_dir=curriculum.CONTROL)
             with curriculum.exclusive_lock(path/"process.lock"):
                 with self.assertRaisesRegex(ValueError,"duplicate work"):
-                    curriculum.run_experiment(path,resume=True)
+                    curriculum.run_experiment(path, resume=True, control_dir=curriculum.CONTROL)
             snapshot = path/"sources/agentes/ppo/curriculum_experiment.py"
             snapshot.write_bytes(snapshot.read_bytes()+b"\n")
             with self.assertRaisesRegex(ValueError,"source copy changed"):
-                curriculum.run_experiment(path,resume=True)
+                curriculum.run_experiment(path, resume=True, control_dir=curriculum.CONTROL)
 
     def test_real_checkpoint_resume_preserves_mix_state_rng_metrics_and_normal_eval(self):
         core,runner = curriculum.isolated_modules(.5)
