@@ -7,3 +7,14 @@
 /.gitignore export-ignore
 /.gitattributes export-ignore
 Guia_estudio_PacMan_Juan_Diego*.md export-ignore
+
+/experimentos/dqn/corridas-comparacion/**/*.csv -text whitespace=cr-at-eol
+/experimentos/dqn/diagnostico-comun-hitos-dev123/**/*.csv -text whitespace=cr-at-eol
+
+# Las corridas originales se conservan en Git. Canvas usa la selección de resultados/.
+/experimentos/dqn/checkpoints-original export-ignore
+/experimentos/dqn/corridas-comparacion export-ignore
+/experimentos/dqn/diagnostico-comun-hitos-dev123 export-ignore
+/experimentos/dqn/graficos export-ignore
+/experimentos/dqn/graficar_dqn.py export-ignore
+/experimentos/dqn/resultados.json export-ignore

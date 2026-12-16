@@ -1,0 +1,6116 @@
+{
+  "resumen": {
+    "checkpoint": "runs/dqn/20261214-124451-231986/checkpoint_019988480.msgpack",
+    "episodios": 100,
+    "score_promedio": 8196.9,
+    "score_mediana": 8160.0,
+    "score_maximo": 14430,
+    "pasos_promedio": 689.26,
+    "niveles_completados_total": 0,
+    "episodios_superan_nivel_1": 0,
+    "episodios_truncados": 0,
+    "seed": 123
+  },
+  "resultados": [
+    {
+      "episodio": 1,
+      "score": 9630,
+      "pasos": 827,
+      "pellets": 227,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 500,
+          "pellets": 201,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 151
+          },
+          "sin_pildoras": {
+            "pasos": 224,
+            "pellets": 50
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 215,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 215,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 112,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 112,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 151
+        },
+        "sin_pildoras": {
+          "pasos": 551,
+          "pellets": 76
+        }
+      }
+    },
+    {
+      "episodio": 2,
+      "score": 7290,
+      "pasos": 630,
+      "pellets": 213,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 404,
+          "pellets": 186,
+          "con_pildoras": {
+            "pasos": 264,
+            "pellets": 146
+          },
+          "sin_pildoras": {
+            "pasos": 140,
+            "pellets": 40
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 140,
+          "pellets": 27,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 140,
+            "pellets": 27
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 86,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 86,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 264,
+          "pellets": 146
+        },
+        "sin_pildoras": {
+          "pasos": 366,
+          "pellets": 67
+        }
+      }
+    },
+    {
+      "episodio": 3,
+      "score": 4590,
+      "pasos": 665,
+      "pellets": 187,
+      "fantasmas": 7,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 408,
+          "pellets": 166,
+          "con_pildoras": {
+            "pasos": 408,
+            "pellets": 166
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 100,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 100,
+            "pellets": 14
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 157,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 157,
+            "pellets": 7
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 665,
+          "pellets": 187
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 4,
+      "score": 9580,
+      "pasos": 803,
+      "pellets": 222,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 387,
+          "pellets": 188,
+          "con_pildoras": {
+            "pasos": 304,
+            "pellets": 154
+          },
+          "sin_pildoras": {
+            "pasos": 83,
+            "pellets": 34
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 286,
+          "pellets": 34,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 286,
+            "pellets": 34
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 130,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 130,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 304,
+          "pellets": 154
+        },
+        "sin_pildoras": {
+          "pasos": 499,
+          "pellets": 68
+        }
+      }
+    },
+    {
+      "episodio": 5,
+      "score": 7010,
+      "pasos": 573,
+      "pellets": 205,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 417,
+          "pellets": 181,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 147,
+            "pellets": 37
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 86,
+          "pellets": 19,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 86,
+            "pellets": 19
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 70,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 5
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 303,
+          "pellets": 61
+        }
+      }
+    },
+    {
+      "episodio": 6,
+      "score": 7710,
+      "pasos": 1417,
+      "pellets": 235,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 440,
+          "pellets": 202,
+          "con_pildoras": {
+            "pasos": 246,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 194,
+            "pellets": 57
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 401,
+          "pellets": 29,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 401,
+            "pellets": 29
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 576,
+          "pellets": 4,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 576,
+            "pellets": 4
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 246,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 1171,
+          "pellets": 90
+        }
+      }
+    },
+    {
+      "episodio": 7,
+      "score": 8100,
+      "pasos": 1191,
+      "pellets": 234,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 775,
+          "pellets": 224,
+          "con_pildoras": {
+            "pasos": 266,
+            "pellets": 134
+          },
+          "sin_pildoras": {
+            "pasos": 509,
+            "pellets": 90
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 120,
+          "pellets": 6,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 120,
+            "pellets": 6
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 296,
+          "pellets": 4,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 296,
+            "pellets": 4
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 266,
+          "pellets": 134
+        },
+        "sin_pildoras": {
+          "pasos": 925,
+          "pellets": 100
+        }
+      }
+    },
+    {
+      "episodio": 8,
+      "score": 3330,
+      "pasos": 556,
+      "pellets": 181,
+      "fantasmas": 3,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 315,
+          "pellets": 152,
+          "con_pildoras": {
+            "pasos": 315,
+            "pellets": 152
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 142,
+          "pellets": 13,
+          "con_pildoras": {
+            "pasos": 142,
+            "pellets": 13
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 99,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 99,
+            "pellets": 16
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 556,
+          "pellets": 181
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 9,
+      "score": 10060,
+      "pasos": 909,
+      "pellets": 230,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 681,
+          "pellets": 196,
+          "con_pildoras": {
+            "pasos": 413,
+            "pellets": 175
+          },
+          "sin_pildoras": {
+            "pasos": 268,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 159,
+          "pellets": 31,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 159,
+            "pellets": 31
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 69,
+          "pellets": 3,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 69,
+            "pellets": 3
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 413,
+          "pellets": 175
+        },
+        "sin_pildoras": {
+          "pasos": 496,
+          "pellets": 55
+        }
+      }
+    },
+    {
+      "episodio": 10,
+      "score": 8730,
+      "pasos": 513,
+      "pellets": 217,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 265,
+          "pellets": 133,
+          "con_pildoras": {
+            "pasos": 265,
+            "pellets": 133
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 156,
+          "pellets": 71,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 120,
+            "pellets": 35
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 92,
+          "pellets": 13,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 92,
+            "pellets": 13
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 301,
+          "pellets": 169
+        },
+        "sin_pildoras": {
+          "pasos": 212,
+          "pellets": 48
+        }
+      }
+    },
+    {
+      "episodio": 11,
+      "score": 5600,
+      "pasos": 1113,
+      "pellets": 224,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 706,
+          "pellets": 202,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 142
+          },
+          "sin_pildoras": {
+            "pasos": 438,
+            "pellets": 60
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 67,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 5
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 340,
+          "pellets": 17,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 340,
+            "pellets": 17
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 142
+        },
+        "sin_pildoras": {
+          "pasos": 845,
+          "pellets": 82
+        }
+      }
+    },
+    {
+      "episodio": 12,
+      "score": 8570,
+      "pasos": 451,
+      "pellets": 201,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 281,
+          "pellets": 137,
+          "con_pildoras": {
+            "pasos": 281,
+            "pellets": 137
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 111,
+          "pellets": 59,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 75,
+            "pellets": 23
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 59,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 59,
+            "pellets": 5
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 317,
+          "pellets": 173
+        },
+        "sin_pildoras": {
+          "pasos": 134,
+          "pellets": 28
+        }
+      }
+    },
+    {
+      "episodio": 13,
+      "score": 9540,
+      "pasos": 592,
+      "pellets": 218,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 340,
+          "pellets": 173,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 88,
+          "pellets": 38,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 88,
+            "pellets": 38
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 164,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 164,
+            "pellets": 7
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 322,
+          "pellets": 70
+        }
+      }
+    },
+    {
+      "episodio": 14,
+      "score": 11290,
+      "pasos": 1167,
+      "pellets": 233,
+      "fantasmas": 14,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 340,
+          "pellets": 170,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 149
+          },
+          "sin_pildoras": {
+            "pasos": 64,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 71,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 71,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 756,
+          "pellets": 33,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 756,
+            "pellets": 33
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 149
+        },
+        "sin_pildoras": {
+          "pasos": 891,
+          "pellets": 84
+        }
+      }
+    },
+    {
+      "episodio": 15,
+      "score": 8620,
+      "pasos": 504,
+      "pellets": 206,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 264,
+          "pellets": 133,
+          "con_pildoras": {
+            "pasos": 264,
+            "pellets": 133
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 138,
+          "pellets": 57,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 102,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 102,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 102,
+            "pellets": 16
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 300,
+          "pellets": 169
+        },
+        "sin_pildoras": {
+          "pasos": 204,
+          "pellets": 37
+        }
+      }
+    },
+    {
+      "episodio": 16,
+      "score": 9530,
+      "pasos": 637,
+      "pellets": 217,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 432,
+          "pellets": 185,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 162,
+            "pellets": 41
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 56,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 149,
+          "pellets": 18,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 149,
+            "pellets": 18
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 367,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 17,
+      "score": 8100,
+      "pasos": 494,
+      "pellets": 194,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 301,
+          "pellets": 159,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 33,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 88,
+          "pellets": 33,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 88,
+            "pellets": 33
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 105,
+          "pellets": 2,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 105,
+            "pellets": 2
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 226,
+          "pellets": 49
+        }
+      }
+    },
+    {
+      "episodio": 18,
+      "score": 9920,
+      "pasos": 554,
+      "pellets": 216,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 353,
+          "pellets": 171,
+          "con_pildoras": {
+            "pasos": 314,
+            "pellets": 151
+          },
+          "sin_pildoras": {
+            "pasos": 39,
+            "pellets": 20
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 70,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 131,
+          "pellets": 19,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 131,
+            "pellets": 19
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 314,
+          "pellets": 151
+        },
+        "sin_pildoras": {
+          "pasos": 240,
+          "pellets": 65
+        }
+      }
+    },
+    {
+      "episodio": 19,
+      "score": 8770,
+      "pasos": 642,
+      "pellets": 221,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 428,
+          "pellets": 194,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 143
+          },
+          "sin_pildoras": {
+            "pasos": 158,
+            "pellets": 51
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 62,
+          "pellets": 15,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 62,
+            "pellets": 15
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 152,
+          "pellets": 12,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 152,
+            "pellets": 12
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 143
+        },
+        "sin_pildoras": {
+          "pasos": 372,
+          "pellets": 78
+        }
+      }
+    },
+    {
+      "episodio": 20,
+      "score": 8220,
+      "pasos": 559,
+      "pellets": 206,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 285,
+          "pellets": 124,
+          "con_pildoras": {
+            "pasos": 285,
+            "pellets": 124
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 141,
+          "pellets": 61,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 105,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 133,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 133,
+            "pellets": 21
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 321,
+          "pellets": 160
+        },
+        "sin_pildoras": {
+          "pasos": 238,
+          "pellets": 46
+        }
+      }
+    },
+    {
+      "episodio": 21,
+      "score": 7960,
+      "pasos": 581,
+      "pellets": 220,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 219,
+          "pellets": 104,
+          "con_pildoras": {
+            "pasos": 219,
+            "pellets": 104
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 236,
+          "pellets": 90,
+          "con_pildoras": {
+            "pasos": 108,
+            "pellets": 52
+          },
+          "sin_pildoras": {
+            "pasos": 128,
+            "pellets": 38
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 126,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 126,
+            "pellets": 26
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 327,
+          "pellets": 156
+        },
+        "sin_pildoras": {
+          "pasos": 254,
+          "pellets": 64
+        }
+      }
+    },
+    {
+      "episodio": 22,
+      "score": 8710,
+      "pasos": 553,
+      "pellets": 215,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 341,
+          "pellets": 171,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 71,
+            "pellets": 27
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 142,
+          "pellets": 44,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 142,
+            "pellets": 44
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 70,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 283,
+          "pellets": 71
+        }
+      }
+    },
+    {
+      "episodio": 23,
+      "score": 8560,
+      "pasos": 620,
+      "pellets": 200,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 467,
+          "pellets": 167,
+          "con_pildoras": {
+            "pasos": 286,
+            "pellets": 146
+          },
+          "sin_pildoras": {
+            "pasos": 181,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 86,
+          "pellets": 31,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 86,
+            "pellets": 31
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 67,
+          "pellets": 2,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 2
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 286,
+          "pellets": 146
+        },
+        "sin_pildoras": {
+          "pasos": 334,
+          "pellets": 54
+        }
+      }
+    },
+    {
+      "episodio": 24,
+      "score": 9250,
+      "pasos": 1075,
+      "pellets": 229,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 622,
+          "pellets": 204,
+          "con_pildoras": {
+            "pasos": 274,
+            "pellets": 151
+          },
+          "sin_pildoras": {
+            "pasos": 348,
+            "pellets": 53
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 72,
+          "pellets": 11,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 72,
+            "pellets": 11
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 381,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 381,
+            "pellets": 14
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 274,
+          "pellets": 151
+        },
+        "sin_pildoras": {
+          "pasos": 801,
+          "pellets": 78
+        }
+      }
+    },
+    {
+      "episodio": 25,
+      "score": 5510,
+      "pasos": 738,
+      "pellets": 215,
+      "fantasmas": 8,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 335,
+          "pellets": 160,
+          "con_pildoras": {
+            "pasos": 274,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 61,
+            "pellets": 15
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 294,
+          "pellets": 41,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 294,
+            "pellets": 41
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 109,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 109,
+            "pellets": 14
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 274,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 464,
+          "pellets": 70
+        }
+      }
+    },
+    {
+      "episodio": 26,
+      "score": 10380,
+      "pasos": 623,
+      "pellets": 222,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 367,
+          "pellets": 170,
+          "con_pildoras": {
+            "pasos": 306,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 61,
+            "pellets": 17
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 117,
+          "pellets": 36,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 117,
+            "pellets": 36
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 139,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 139,
+            "pellets": 16
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 306,
+          "pellets": 153
+        },
+        "sin_pildoras": {
+          "pasos": 317,
+          "pellets": 69
+        }
+      }
+    },
+    {
+      "episodio": 27,
+      "score": 11300,
+      "pasos": 809,
+      "pellets": 234,
+      "fantasmas": 14,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 352,
+          "pellets": 175,
+          "con_pildoras": {
+            "pasos": 296,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 22
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 300,
+          "pellets": 51,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 300,
+            "pellets": 51
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 157,
+          "pellets": 8,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 157,
+            "pellets": 8
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 296,
+          "pellets": 153
+        },
+        "sin_pildoras": {
+          "pasos": 513,
+          "pellets": 81
+        }
+      }
+    },
+    {
+      "episodio": 28,
+      "score": 7400,
+      "pasos": 568,
+      "pellets": 204,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 301,
+          "pellets": 125,
+          "con_pildoras": {
+            "pasos": 301,
+            "pellets": 125
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 25,
+          "pellets": 25,
+          "con_pildoras": {
+            "pasos": 25,
+            "pellets": 25
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 242,
+          "pellets": 54,
+          "con_pildoras": {
+            "pasos": 40,
+            "pellets": 12
+          },
+          "sin_pildoras": {
+            "pasos": 202,
+            "pellets": 42
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 366,
+          "pellets": 162
+        },
+        "sin_pildoras": {
+          "pasos": 202,
+          "pellets": 42
+        }
+      }
+    },
+    {
+      "episodio": 29,
+      "score": 8910,
+      "pasos": 769,
+      "pellets": 235,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 612,
+          "pellets": 213,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 147
+          },
+          "sin_pildoras": {
+            "pasos": 344,
+            "pellets": 66
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 75,
+          "pellets": 17,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 75,
+            "pellets": 17
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 82,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 82,
+            "pellets": 5
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 147
+        },
+        "sin_pildoras": {
+          "pasos": 501,
+          "pellets": 88
+        }
+      }
+    },
+    {
+      "episodio": 30,
+      "score": 5630,
+      "pasos": 702,
+      "pellets": 227,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 269,
+          "pellets": 136,
+          "con_pildoras": {
+            "pasos": 269,
+            "pellets": 136
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 323,
+          "pellets": 85,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 34
+          },
+          "sin_pildoras": {
+            "pasos": 287,
+            "pellets": 51
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 110,
+          "pellets": 6,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 110,
+            "pellets": 6
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 305,
+          "pellets": 170
+        },
+        "sin_pildoras": {
+          "pasos": 397,
+          "pellets": 57
+        }
+      }
+    },
+    {
+      "episodio": 31,
+      "score": 8360,
+      "pasos": 623,
+      "pellets": 220,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 294,
+          "pellets": 136,
+          "con_pildoras": {
+            "pasos": 294,
+            "pellets": 136
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 129,
+          "pellets": 61,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 93,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 200,
+          "pellets": 23,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 200,
+            "pellets": 23
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 330,
+          "pellets": 172
+        },
+        "sin_pildoras": {
+          "pasos": 293,
+          "pellets": 48
+        }
+      }
+    },
+    {
+      "episodio": 32,
+      "score": 6210,
+      "pasos": 639,
+      "pellets": 205,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 370,
+          "pellets": 184,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 143
+          },
+          "sin_pildoras": {
+            "pasos": 102,
+            "pellets": 41
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 175,
+          "pellets": 15,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 175,
+            "pellets": 15
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 94,
+          "pellets": 6,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 94,
+            "pellets": 6
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 143
+        },
+        "sin_pildoras": {
+          "pasos": 371,
+          "pellets": 62
+        }
+      }
+    },
+    {
+      "episodio": 33,
+      "score": 9370,
+      "pasos": 495,
+      "pellets": 201,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 341,
+          "pellets": 167,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 146
+          },
+          "sin_pildoras": {
+            "pasos": 65,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 98,
+          "pellets": 34,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 98,
+            "pellets": 34
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 56,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 146
+        },
+        "sin_pildoras": {
+          "pasos": 219,
+          "pellets": 55
+        }
+      }
+    },
+    {
+      "episodio": 34,
+      "score": 6180,
+      "pasos": 507,
+      "pellets": 202,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 337,
+          "pellets": 171,
+          "con_pildoras": {
+            "pasos": 274,
+            "pellets": 150
+          },
+          "sin_pildoras": {
+            "pasos": 63,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 85,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 85,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 85,
+          "pellets": 1,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 85,
+            "pellets": 1
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 274,
+          "pellets": 150
+        },
+        "sin_pildoras": {
+          "pasos": 233,
+          "pellets": 52
+        }
+      }
+    },
+    {
+      "episodio": 35,
+      "score": 8400,
+      "pasos": 681,
+      "pellets": 224,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 238,
+          "pellets": 107,
+          "con_pildoras": {
+            "pasos": 238,
+            "pellets": 107
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 376,
+          "pellets": 107,
+          "con_pildoras": {
+            "pasos": 116,
+            "pellets": 44
+          },
+          "sin_pildoras": {
+            "pasos": 260,
+            "pellets": 63
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 67,
+          "pellets": 10,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 10
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 354,
+          "pellets": 151
+        },
+        "sin_pildoras": {
+          "pasos": 327,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 36,
+      "score": 8320,
+      "pasos": 579,
+      "pellets": 216,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 314,
+          "pellets": 166,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 141
+          },
+          "sin_pildoras": {
+            "pasos": 46,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 186,
+          "pellets": 50,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 186,
+            "pellets": 50
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 79,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 79,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 141
+        },
+        "sin_pildoras": {
+          "pasos": 311,
+          "pellets": 75
+        }
+      }
+    },
+    {
+      "episodio": 37,
+      "score": 7090,
+      "pasos": 563,
+      "pellets": 213,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 336,
+          "pellets": 176,
+          "con_pildoras": {
+            "pasos": 280,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 32
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 117,
+          "pellets": 34,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 117,
+            "pellets": 34
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 110,
+          "pellets": 3,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 110,
+            "pellets": 3
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 280,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 283,
+          "pellets": 69
+        }
+      }
+    },
+    {
+      "episodio": 38,
+      "score": 9810,
+      "pasos": 619,
+      "pellets": 205,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 419,
+          "pellets": 168,
+          "con_pildoras": {
+            "pasos": 362,
+            "pellets": 154
+          },
+          "sin_pildoras": {
+            "pasos": 57,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 130,
+          "pellets": 34,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 130,
+            "pellets": 34
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 70,
+          "pellets": 3,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 3
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 362,
+          "pellets": 154
+        },
+        "sin_pildoras": {
+          "pasos": 257,
+          "pellets": 51
+        }
+      }
+    },
+    {
+      "episodio": 39,
+      "score": 7860,
+      "pasos": 697,
+      "pellets": 210,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 266,
+          "pellets": 139,
+          "con_pildoras": {
+            "pasos": 266,
+            "pellets": 139
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 172,
+          "pellets": 49,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 27
+          },
+          "sin_pildoras": {
+            "pasos": 136,
+            "pellets": 22
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 259,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 259,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 302,
+          "pellets": 166
+        },
+        "sin_pildoras": {
+          "pasos": 395,
+          "pellets": 44
+        }
+      }
+    },
+    {
+      "episodio": 40,
+      "score": 7170,
+      "pasos": 616,
+      "pellets": 201,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 314,
+          "pellets": 121,
+          "con_pildoras": {
+            "pasos": 314,
+            "pellets": 121
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 209,
+          "pellets": 73,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 173,
+            "pellets": 37
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 93,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 93,
+            "pellets": 7
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 350,
+          "pellets": 157
+        },
+        "sin_pildoras": {
+          "pasos": 266,
+          "pellets": 44
+        }
+      }
+    },
+    {
+      "episodio": 41,
+      "score": 12920,
+      "pasos": 1048,
+      "pellets": 236,
+      "fantasmas": 15,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 439,
+          "pellets": 203,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 163,
+            "pellets": 55
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 303,
+          "pellets": 33,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 303,
+            "pellets": 33
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 306,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 306,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 772,
+          "pellets": 88
+        }
+      }
+    },
+    {
+      "episodio": 42,
+      "score": 7080,
+      "pasos": 544,
+      "pellets": 212,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 280,
+          "pellets": 124,
+          "con_pildoras": {
+            "pasos": 280,
+            "pellets": 124
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 158,
+          "pellets": 69,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 122,
+            "pellets": 33
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 106,
+          "pellets": 19,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 106,
+            "pellets": 19
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 316,
+          "pellets": 160
+        },
+        "sin_pildoras": {
+          "pasos": 228,
+          "pellets": 52
+        }
+      }
+    },
+    {
+      "episodio": 43,
+      "score": 7320,
+      "pasos": 494,
+      "pellets": 196,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 342,
+          "pellets": 167,
+          "con_pildoras": {
+            "pasos": 288,
+            "pellets": 149
+          },
+          "sin_pildoras": {
+            "pasos": 54,
+            "pellets": 18
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 70,
+          "pellets": 29,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 29
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 82,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 82,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 288,
+          "pellets": 149
+        },
+        "sin_pildoras": {
+          "pasos": 206,
+          "pellets": 47
+        }
+      }
+    },
+    {
+      "episodio": 44,
+      "score": 7290,
+      "pasos": 824,
+      "pellets": 233,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 496,
+          "pellets": 193,
+          "con_pildoras": {
+            "pasos": 296,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 200,
+            "pellets": 40
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 136,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 136,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 192,
+          "pellets": 10,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 192,
+            "pellets": 10
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 296,
+          "pellets": 153
+        },
+        "sin_pildoras": {
+          "pasos": 528,
+          "pellets": 80
+        }
+      }
+    },
+    {
+      "episodio": 45,
+      "score": 8750,
+      "pasos": 619,
+      "pellets": 219,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 276,
+          "pellets": 144,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 134,
+          "pellets": 54,
+          "con_pildoras": {
+            "pasos": 42,
+            "pellets": 32
+          },
+          "sin_pildoras": {
+            "pasos": 92,
+            "pellets": 22
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 209,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 209,
+            "pellets": 21
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 318,
+          "pellets": 176
+        },
+        "sin_pildoras": {
+          "pasos": 301,
+          "pellets": 43
+        }
+      }
+    },
+    {
+      "episodio": 46,
+      "score": 7690,
+      "pasos": 1107,
+      "pellets": 233,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 433,
+          "pellets": 196,
+          "con_pildoras": {
+            "pasos": 290,
+            "pellets": 154
+          },
+          "sin_pildoras": {
+            "pasos": 143,
+            "pellets": 42
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 274,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 274,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 400,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 400,
+            "pellets": 7
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 290,
+          "pellets": 154
+        },
+        "sin_pildoras": {
+          "pasos": 817,
+          "pellets": 79
+        }
+      }
+    },
+    {
+      "episodio": 47,
+      "score": 7090,
+      "pasos": 762,
+      "pellets": 213,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 611,
+          "pellets": 198,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 335,
+            "pellets": 50
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 77,
+          "pellets": 15,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 77,
+            "pellets": 15
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 74,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 486,
+          "pellets": 65
+        }
+      }
+    },
+    {
+      "episodio": 48,
+      "score": 7180,
+      "pasos": 613,
+      "pellets": 222,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 384,
+          "pellets": 168,
+          "con_pildoras": {
+            "pasos": 348,
+            "pellets": 152
+          },
+          "sin_pildoras": {
+            "pasos": 36,
+            "pellets": 16
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 75,
+          "pellets": 32,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 75,
+            "pellets": 32
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 154,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 154,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 348,
+          "pellets": 152
+        },
+        "sin_pildoras": {
+          "pasos": 265,
+          "pellets": 70
+        }
+      }
+    },
+    {
+      "episodio": 49,
+      "score": 8630,
+      "pasos": 556,
+      "pellets": 207,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 281,
+          "pellets": 132,
+          "con_pildoras": {
+            "pasos": 281,
+            "pellets": 132
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 107,
+          "pellets": 58,
+          "con_pildoras": {
+            "pasos": 40,
+            "pellets": 37
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 168,
+          "pellets": 17,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 168,
+            "pellets": 17
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 321,
+          "pellets": 169
+        },
+        "sin_pildoras": {
+          "pasos": 235,
+          "pellets": 38
+        }
+      }
+    },
+    {
+      "episodio": 50,
+      "score": 10160,
+      "pasos": 412,
+      "pellets": 200,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 269,
+          "pellets": 145,
+          "con_pildoras": {
+            "pasos": 269,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 25,
+          "pellets": 25,
+          "con_pildoras": {
+            "pasos": 25,
+            "pellets": 25
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 118,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 38,
+            "pellets": 8
+          },
+          "sin_pildoras": {
+            "pasos": 80,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 332,
+          "pellets": 178
+        },
+        "sin_pildoras": {
+          "pasos": 80,
+          "pellets": 22
+        }
+      }
+    },
+    {
+      "episodio": 51,
+      "score": 6830,
+      "pasos": 470,
+      "pellets": 187,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 308,
+          "pellets": 165,
+          "con_pildoras": {
+            "pasos": 266,
+            "pellets": 142
+          },
+          "sin_pildoras": {
+            "pasos": 42,
+            "pellets": 23
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 91,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 91,
+            "pellets": 22
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 71,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 71,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 266,
+          "pellets": 142
+        },
+        "sin_pildoras": {
+          "pasos": 204,
+          "pellets": 45
+        }
+      }
+    },
+    {
+      "episodio": 52,
+      "score": 6180,
+      "pasos": 739,
+      "pellets": 202,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 538,
+          "pellets": 187,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 142
+          },
+          "sin_pildoras": {
+            "pasos": 268,
+            "pellets": 45
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 88,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 88,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 113,
+          "pellets": 1,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 113,
+            "pellets": 1
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 142
+        },
+        "sin_pildoras": {
+          "pasos": 469,
+          "pellets": 60
+        }
+      }
+    },
+    {
+      "episodio": 53,
+      "score": 8750,
+      "pasos": 731,
+      "pellets": 219,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 296,
+          "pellets": 158,
+          "con_pildoras": {
+            "pasos": 296,
+            "pellets": 158
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 153,
+          "pellets": 39,
+          "con_pildoras": {
+            "pasos": 32,
+            "pellets": 31
+          },
+          "sin_pildoras": {
+            "pasos": 121,
+            "pellets": 8
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 282,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 282,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 328,
+          "pellets": 189
+        },
+        "sin_pildoras": {
+          "pasos": 403,
+          "pellets": 30
+        }
+      }
+    },
+    {
+      "episodio": 54,
+      "score": 10300,
+      "pasos": 768,
+      "pellets": 214,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 320,
+          "pellets": 165,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 52,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 66,
+          "pellets": 28,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 66,
+            "pellets": 28
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 382,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 382,
+            "pellets": 21
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 500,
+          "pellets": 70
+        }
+      }
+    },
+    {
+      "episodio": 55,
+      "score": 8680,
+      "pasos": 585,
+      "pellets": 212,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 215,
+          "pellets": 105,
+          "con_pildoras": {
+            "pasos": 215,
+            "pellets": 105
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 234,
+          "pellets": 92,
+          "con_pildoras": {
+            "pasos": 110,
+            "pellets": 54
+          },
+          "sin_pildoras": {
+            "pasos": 124,
+            "pellets": 38
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 136,
+          "pellets": 15,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 136,
+            "pellets": 15
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 325,
+          "pellets": 159
+        },
+        "sin_pildoras": {
+          "pasos": 260,
+          "pellets": 53
+        }
+      }
+    },
+    {
+      "episodio": 56,
+      "score": 7670,
+      "pasos": 894,
+      "pellets": 231,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 721,
+          "pellets": 210,
+          "con_pildoras": {
+            "pasos": 294,
+            "pellets": 156
+          },
+          "sin_pildoras": {
+            "pasos": 427,
+            "pellets": 54
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 101,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 101,
+            "pellets": 16
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 72,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 72,
+            "pellets": 5
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 294,
+          "pellets": 156
+        },
+        "sin_pildoras": {
+          "pasos": 600,
+          "pellets": 75
+        }
+      }
+    },
+    {
+      "episodio": 57,
+      "score": 7290,
+      "pasos": 482,
+      "pellets": 193,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 318,
+          "pellets": 159,
+          "con_pildoras": {
+            "pasos": 258,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 60,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 74,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 90,
+          "pellets": 8,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 90,
+            "pellets": 8
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 258,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 224,
+          "pellets": 48
+        }
+      }
+    },
+    {
+      "episodio": 58,
+      "score": 8850,
+      "pasos": 754,
+      "pellets": 229,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 446,
+          "pellets": 187,
+          "con_pildoras": {
+            "pasos": 300,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 146,
+            "pellets": 42
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 102,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 102,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 206,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 206,
+            "pellets": 21
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 300,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 454,
+          "pellets": 84
+        }
+      }
+    },
+    {
+      "episodio": 59,
+      "score": 11190,
+      "pasos": 951,
+      "pellets": 223,
+      "fantasmas": 14,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 659,
+          "pellets": 217,
+          "con_pildoras": {
+            "pasos": 298,
+            "pellets": 151
+          },
+          "sin_pildoras": {
+            "pasos": 361,
+            "pellets": 66
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 182,
+          "pellets": 6,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 182,
+            "pellets": 6
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 110,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 110,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 298,
+          "pellets": 151
+        },
+        "sin_pildoras": {
+          "pasos": 653,
+          "pellets": 72
+        }
+      }
+    },
+    {
+      "episodio": 60,
+      "score": 7760,
+      "pasos": 498,
+      "pellets": 200,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 340,
+          "pellets": 171,
+          "con_pildoras": {
+            "pasos": 278,
+            "pellets": 147
+          },
+          "sin_pildoras": {
+            "pasos": 62,
+            "pellets": 24
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 88,
+          "pellets": 29,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 88,
+            "pellets": 29
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 70,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 70,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 278,
+          "pellets": 147
+        },
+        "sin_pildoras": {
+          "pasos": 220,
+          "pellets": 53
+        }
+      }
+    },
+    {
+      "episodio": 61,
+      "score": 5890,
+      "pasos": 348,
+      "pellets": 157,
+      "fantasmas": 8,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 296,
+          "pellets": 132,
+          "con_pildoras": {
+            "pasos": 296,
+            "pellets": 132
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 25,
+          "pellets": 25,
+          "con_pildoras": {
+            "pasos": 25,
+            "pellets": 25
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 27,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 27,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 348,
+          "pellets": 157
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 62,
+      "score": 7620,
+      "pasos": 653,
+      "pellets": 226,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 411,
+          "pellets": 181,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 146
+          },
+          "sin_pildoras": {
+            "pasos": 143,
+            "pellets": 35
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 94,
+          "pellets": 36,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 94,
+            "pellets": 36
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 148,
+          "pellets": 9,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 148,
+            "pellets": 9
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 146
+        },
+        "sin_pildoras": {
+          "pasos": 385,
+          "pellets": 80
+        }
+      }
+    },
+    {
+      "episodio": 63,
+      "score": 9650,
+      "pasos": 1103,
+      "pellets": 229,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 338,
+          "pellets": 157,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 143
+          },
+          "sin_pildoras": {
+            "pasos": 68,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 96,
+          "pellets": 28,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 96,
+            "pellets": 28
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 669,
+          "pellets": 44,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 669,
+            "pellets": 44
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 143
+        },
+        "sin_pildoras": {
+          "pasos": 833,
+          "pellets": 86
+        }
+      }
+    },
+    {
+      "episodio": 64,
+      "score": 8250,
+      "pasos": 689,
+      "pellets": 209,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 352,
+          "pellets": 162,
+          "con_pildoras": {
+            "pasos": 352,
+            "pellets": 162
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 123,
+          "pellets": 28,
+          "con_pildoras": {
+            "pasos": 123,
+            "pellets": 28
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 214,
+          "pellets": 19,
+          "con_pildoras": {
+            "pasos": 133,
+            "pellets": 12
+          },
+          "sin_pildoras": {
+            "pasos": 81,
+            "pellets": 7
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 608,
+          "pellets": 202
+        },
+        "sin_pildoras": {
+          "pasos": 81,
+          "pellets": 7
+        }
+      }
+    },
+    {
+      "episodio": 65,
+      "score": 10370,
+      "pasos": 976,
+      "pellets": 221,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 535,
+          "pellets": 204,
+          "con_pildoras": {
+            "pasos": 272,
+            "pellets": 138
+          },
+          "sin_pildoras": {
+            "pasos": 263,
+            "pellets": 66
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 320,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 320,
+            "pellets": 7
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 121,
+          "pellets": 10,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 121,
+            "pellets": 10
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 272,
+          "pellets": 138
+        },
+        "sin_pildoras": {
+          "pasos": 704,
+          "pellets": 83
+        }
+      }
+    },
+    {
+      "episodio": 66,
+      "score": 4580,
+      "pasos": 450,
+      "pellets": 202,
+      "fantasmas": 7,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 160,
+          "pellets": 92,
+          "con_pildoras": {
+            "pasos": 160,
+            "pellets": 92
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 83,
+          "pellets": 47,
+          "con_pildoras": {
+            "pasos": 83,
+            "pellets": 47
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 207,
+          "pellets": 63,
+          "con_pildoras": {
+            "pasos": 125,
+            "pellets": 59
+          },
+          "sin_pildoras": {
+            "pasos": 82,
+            "pellets": 4
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 368,
+          "pellets": 198
+        },
+        "sin_pildoras": {
+          "pasos": 82,
+          "pellets": 4
+        }
+      }
+    },
+    {
+      "episodio": 67,
+      "score": 8050,
+      "pasos": 472,
+      "pellets": 189,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 218,
+          "pellets": 108,
+          "con_pildoras": {
+            "pasos": 218,
+            "pellets": 108
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 171,
+          "pellets": 64,
+          "con_pildoras": {
+            "pasos": 104,
+            "pellets": 39
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 83,
+          "pellets": 17,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 83,
+            "pellets": 17
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 322,
+          "pellets": 147
+        },
+        "sin_pildoras": {
+          "pasos": 150,
+          "pellets": 42
+        }
+      }
+    },
+    {
+      "episodio": 68,
+      "score": 4100,
+      "pasos": 957,
+      "pellets": 198,
+      "fantasmas": 5,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 480,
+          "pellets": 175,
+          "con_pildoras": {
+            "pasos": 480,
+            "pellets": 175
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 183,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 183,
+            "pellets": 22
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 294,
+          "pellets": 1,
+          "con_pildoras": {
+            "pasos": 294,
+            "pellets": 1
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 957,
+          "pellets": 198
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 69,
+      "score": 5320,
+      "pasos": 651,
+      "pellets": 196,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 464,
+          "pellets": 183,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 142
+          },
+          "sin_pildoras": {
+            "pasos": 194,
+            "pellets": 41
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 107,
+          "pellets": 13,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 107,
+            "pellets": 13
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 80,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 80,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 142
+        },
+        "sin_pildoras": {
+          "pasos": 381,
+          "pellets": 54
+        }
+      }
+    },
+    {
+      "episodio": 70,
+      "score": 7110,
+      "pasos": 541,
+      "pellets": 215,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 326,
+          "pellets": 174,
+          "con_pildoras": {
+            "pasos": 270,
+            "pellets": 142
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 32
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 141,
+          "pellets": 41,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 141,
+            "pellets": 41
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 74,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 270,
+          "pellets": 142
+        },
+        "sin_pildoras": {
+          "pasos": 271,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 71,
+      "score": 8410,
+      "pasos": 900,
+      "pellets": 225,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 376,
+          "pellets": 187,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 152
+          },
+          "sin_pildoras": {
+            "pasos": 108,
+            "pellets": 35
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 107,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 107,
+            "pellets": 16
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 417,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 417,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 152
+        },
+        "sin_pildoras": {
+          "pasos": 632,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 72,
+      "score": 6120,
+      "pasos": 716,
+      "pellets": 216,
+      "fantasmas": 7,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 314,
+          "pellets": 173,
+          "con_pildoras": {
+            "pasos": 266,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 48,
+            "pellets": 29
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 128,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 128,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 274,
+          "pellets": 13,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 274,
+            "pellets": 13
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 266,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 450,
+          "pellets": 72
+        }
+      }
+    },
+    {
+      "episodio": 73,
+      "score": 9320,
+      "pasos": 558,
+      "pellets": 196,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 354,
+          "pellets": 170,
+          "con_pildoras": {
+            "pasos": 292,
+            "pellets": 149
+          },
+          "sin_pildoras": {
+            "pasos": 62,
+            "pellets": 21
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 130,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 130,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 74,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 292,
+          "pellets": 149
+        },
+        "sin_pildoras": {
+          "pasos": 266,
+          "pellets": 47
+        }
+      }
+    },
+    {
+      "episodio": 74,
+      "score": 6010,
+      "pasos": 616,
+      "pellets": 225,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 341,
+          "pellets": 178,
+          "con_pildoras": {
+            "pasos": 286,
+            "pellets": 152
+          },
+          "sin_pildoras": {
+            "pasos": 55,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 56,
+          "pellets": 26,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 219,
+          "pellets": 21,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 219,
+            "pellets": 21
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 286,
+          "pellets": 152
+        },
+        "sin_pildoras": {
+          "pasos": 330,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 75,
+      "score": 9550,
+      "pasos": 514,
+      "pellets": 219,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 358,
+          "pellets": 191,
+          "con_pildoras": {
+            "pasos": 292,
+            "pellets": 154
+          },
+          "sin_pildoras": {
+            "pasos": 66,
+            "pellets": 37
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 56,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 100,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 100,
+            "pellets": 14
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 292,
+          "pellets": 154
+        },
+        "sin_pildoras": {
+          "pasos": 222,
+          "pellets": 65
+        }
+      }
+    },
+    {
+      "episodio": 76,
+      "score": 7950,
+      "pasos": 767,
+      "pellets": 219,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 512,
+          "pellets": 204,
+          "con_pildoras": {
+            "pasos": 286,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 226,
+            "pellets": 51
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 78,
+          "pellets": 8,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 78,
+            "pellets": 8
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 177,
+          "pellets": 7,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 177,
+            "pellets": 7
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 286,
+          "pellets": 153
+        },
+        "sin_pildoras": {
+          "pasos": 481,
+          "pellets": 66
+        }
+      }
+    },
+    {
+      "episodio": 77,
+      "score": 5300,
+      "pasos": 487,
+      "pellets": 194,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 328,
+          "pellets": 171,
+          "con_pildoras": {
+            "pasos": 248,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 80,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 75,
+          "pellets": 23,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 75,
+            "pellets": 23
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 84,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 84,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 248,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 239,
+          "pellets": 49
+        }
+      }
+    },
+    {
+      "episodio": 78,
+      "score": 8800,
+      "pasos": 549,
+      "pellets": 208,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 388,
+          "pellets": 192,
+          "con_pildoras": {
+            "pasos": 388,
+            "pellets": 192
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 71,
+          "pellets": 12,
+          "con_pildoras": {
+            "pasos": 71,
+            "pellets": 12
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 90,
+          "pellets": 4,
+          "con_pildoras": {
+            "pasos": 90,
+            "pellets": 4
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 549,
+          "pellets": 208
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 79,
+      "score": 7870,
+      "pasos": 670,
+      "pellets": 211,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 503,
+          "pellets": 178,
+          "con_pildoras": {
+            "pasos": 284,
+            "pellets": 146
+          },
+          "sin_pildoras": {
+            "pasos": 219,
+            "pellets": 32
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 85,
+          "pellets": 33,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 85,
+            "pellets": 33
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 82,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 82,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 284,
+          "pellets": 146
+        },
+        "sin_pildoras": {
+          "pasos": 386,
+          "pellets": 65
+        }
+      }
+    },
+    {
+      "episodio": 80,
+      "score": 7500,
+      "pasos": 685,
+      "pellets": 214,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 331,
+          "pellets": 162,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 63,
+            "pellets": 18
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 74,
+          "pellets": 30,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 30
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 280,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 280,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 417,
+          "pellets": 70
+        }
+      }
+    },
+    {
+      "episodio": 81,
+      "score": 8010,
+      "pasos": 758,
+      "pellets": 225,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 358,
+          "pellets": 180,
+          "con_pildoras": {
+            "pasos": 274,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 84,
+            "pellets": 32
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 313,
+          "pellets": 44,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 313,
+            "pellets": 44
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 87,
+          "pellets": 1,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 87,
+            "pellets": 1
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 274,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 484,
+          "pellets": 77
+        }
+      }
+    },
+    {
+      "episodio": 82,
+      "score": 12890,
+      "pasos": 672,
+      "pellets": 233,
+      "fantasmas": 15,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 339,
+          "pellets": 173,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 63,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 130,
+          "pellets": 44,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 130,
+            "pellets": 44
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 203,
+          "pellets": 16,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 203,
+            "pellets": 16
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 396,
+          "pellets": 85
+        }
+      }
+    },
+    {
+      "episodio": 83,
+      "score": 11610,
+      "pasos": 680,
+      "pellets": 225,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 321,
+          "pellets": 162,
+          "con_pildoras": {
+            "pasos": 276,
+            "pellets": 149
+          },
+          "sin_pildoras": {
+            "pasos": 45,
+            "pellets": 13
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 94,
+          "pellets": 28,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 94,
+            "pellets": 28
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 265,
+          "pellets": 35,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 265,
+            "pellets": 35
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 276,
+          "pellets": 149
+        },
+        "sin_pildoras": {
+          "pasos": 404,
+          "pellets": 76
+        }
+      }
+    },
+    {
+      "episodio": 84,
+      "score": 11050,
+      "pasos": 537,
+      "pellets": 209,
+      "fantasmas": 14,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 338,
+          "pellets": 178,
+          "con_pildoras": {
+            "pasos": 290,
+            "pellets": 152
+          },
+          "sin_pildoras": {
+            "pasos": 48,
+            "pellets": 26
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 127,
+          "pellets": 25,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 127,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 72,
+          "pellets": 6,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 72,
+            "pellets": 6
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 290,
+          "pellets": 152
+        },
+        "sin_pildoras": {
+          "pasos": 247,
+          "pellets": 57
+        }
+      }
+    },
+    {
+      "episodio": 85,
+      "score": 10450,
+      "pasos": 744,
+      "pellets": 229,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 396,
+          "pellets": 173,
+          "con_pildoras": {
+            "pasos": 340,
+            "pellets": 154
+          },
+          "sin_pildoras": {
+            "pasos": 56,
+            "pellets": 19
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 181,
+          "pellets": 43,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 181,
+            "pellets": 43
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 167,
+          "pellets": 13,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 167,
+            "pellets": 13
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 340,
+          "pellets": 154
+        },
+        "sin_pildoras": {
+          "pasos": 404,
+          "pellets": 75
+        }
+      }
+    },
+    {
+      "episodio": 86,
+      "score": 6490,
+      "pasos": 833,
+      "pellets": 233,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 434,
+          "pellets": 188,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 145
+          },
+          "sin_pildoras": {
+            "pasos": 166,
+            "pellets": 43
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 86,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 86,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 313,
+          "pellets": 31,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 313,
+            "pellets": 31
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 145
+        },
+        "sin_pildoras": {
+          "pasos": 565,
+          "pellets": 88
+        }
+      }
+    },
+    {
+      "episodio": 87,
+      "score": 6370,
+      "pasos": 595,
+      "pellets": 221,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 405,
+          "pellets": 188,
+          "con_pildoras": {
+            "pasos": 280,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 125,
+            "pellets": 40
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 87,
+          "pellets": 14,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 87,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 103,
+          "pellets": 19,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 103,
+            "pellets": 19
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 280,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 315,
+          "pellets": 73
+        }
+      }
+    },
+    {
+      "episodio": 88,
+      "score": 7000,
+      "pasos": 917,
+      "pellets": 224,
+      "fantasmas": 8,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 482,
+          "pellets": 185,
+          "con_pildoras": {
+            "pasos": 295,
+            "pellets": 160
+          },
+          "sin_pildoras": {
+            "pasos": 187,
+            "pellets": 25
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 366,
+          "pellets": 37,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 366,
+            "pellets": 37
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 69,
+          "pellets": 2,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 69,
+            "pellets": 2
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 295,
+          "pellets": 160
+        },
+        "sin_pildoras": {
+          "pasos": 622,
+          "pellets": 64
+        }
+      }
+    },
+    {
+      "episodio": 89,
+      "score": 8880,
+      "pasos": 1185,
+      "pellets": 232,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 865,
+          "pellets": 220,
+          "con_pildoras": {
+            "pasos": 292,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 573,
+            "pellets": 67
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 184,
+          "pellets": 8,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 184,
+            "pellets": 8
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 136,
+          "pellets": 4,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 136,
+            "pellets": 4
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 292,
+          "pellets": 153
+        },
+        "sin_pildoras": {
+          "pasos": 893,
+          "pellets": 79
+        }
+      }
+    },
+    {
+      "episodio": 90,
+      "score": 8400,
+      "pasos": 663,
+      "pellets": 204,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 253,
+          "pellets": 153,
+          "con_pildoras": {
+            "pasos": 253,
+            "pellets": 153
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 229,
+          "pellets": 48,
+          "con_pildoras": {
+            "pasos": 165,
+            "pellets": 41
+          },
+          "sin_pildoras": {
+            "pasos": 64,
+            "pellets": 7
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 181,
+          "pellets": 3,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 181,
+            "pellets": 3
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 418,
+          "pellets": 194
+        },
+        "sin_pildoras": {
+          "pasos": 245,
+          "pellets": 10
+        }
+      }
+    },
+    {
+      "episodio": 91,
+      "score": 7680,
+      "pasos": 440,
+      "pellets": 192,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 296,
+          "pellets": 155,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 141
+          },
+          "sin_pildoras": {
+            "pasos": 28,
+            "pellets": 14
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 67,
+          "pellets": 29,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 67,
+            "pellets": 29
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 77,
+          "pellets": 8,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 77,
+            "pellets": 8
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 141
+        },
+        "sin_pildoras": {
+          "pasos": 172,
+          "pellets": 51
+        }
+      }
+    },
+    {
+      "episodio": 92,
+      "score": 8580,
+      "pasos": 525,
+      "pellets": 202,
+      "fantasmas": 12,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 319,
+          "pellets": 167,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 144
+          },
+          "sin_pildoras": {
+            "pasos": 51,
+            "pellets": 23
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 132,
+          "pellets": 35,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 132,
+            "pellets": 35
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 74,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 74,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 144
+        },
+        "sin_pildoras": {
+          "pasos": 257,
+          "pellets": 58
+        }
+      }
+    },
+    {
+      "episodio": 93,
+      "score": 9620,
+      "pasos": 874,
+      "pellets": 226,
+      "fantasmas": 13,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 280,
+          "pellets": 134,
+          "con_pildoras": {
+            "pasos": 280,
+            "pellets": 134
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 222,
+          "pellets": 82,
+          "con_pildoras": {
+            "pasos": 40,
+            "pellets": 37
+          },
+          "sin_pildoras": {
+            "pasos": 182,
+            "pellets": 45
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 372,
+          "pellets": 10,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 372,
+            "pellets": 10
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 320,
+          "pellets": 171
+        },
+        "sin_pildoras": {
+          "pasos": 554,
+          "pellets": 55
+        }
+      }
+    },
+    {
+      "episodio": 94,
+      "score": 9210,
+      "pasos": 666,
+      "pellets": 225,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 293,
+          "pellets": 147,
+          "con_pildoras": {
+            "pasos": 293,
+            "pellets": 147
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 130,
+          "pellets": 54,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 94,
+            "pellets": 18
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 243,
+          "pellets": 24,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 243,
+            "pellets": 24
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 329,
+          "pellets": 183
+        },
+        "sin_pildoras": {
+          "pasos": 337,
+          "pellets": 42
+        }
+      }
+    },
+    {
+      "episodio": 95,
+      "score": 14430,
+      "pasos": 793,
+      "pellets": 227,
+      "fantasmas": 16,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 353,
+          "pellets": 175,
+          "con_pildoras": {
+            "pasos": 274,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 79,
+            "pellets": 27
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 368,
+          "pellets": 47,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 368,
+            "pellets": 47
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 72,
+          "pellets": 5,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 72,
+            "pellets": 5
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 274,
+          "pellets": 148
+        },
+        "sin_pildoras": {
+          "pasos": 519,
+          "pellets": 79
+        }
+      }
+    },
+    {
+      "episodio": 96,
+      "score": 7850,
+      "pasos": 526,
+      "pellets": 209,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 267,
+          "pellets": 148,
+          "con_pildoras": {
+            "pasos": 267,
+            "pellets": 148
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 126,
+          "pellets": 46,
+          "con_pildoras": {
+            "pasos": 38,
+            "pellets": 29
+          },
+          "sin_pildoras": {
+            "pasos": 88,
+            "pellets": 17
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 133,
+          "pellets": 15,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 133,
+            "pellets": 15
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 305,
+          "pellets": 177
+        },
+        "sin_pildoras": {
+          "pasos": 221,
+          "pellets": 32
+        }
+      }
+    },
+    {
+      "episodio": 97,
+      "score": 6920,
+      "pasos": 436,
+      "pellets": 180,
+      "fantasmas": 9,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 178,
+          "pellets": 71,
+          "con_pildoras": {
+            "pasos": 178,
+            "pellets": 71
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 157,
+          "pellets": 76,
+          "con_pildoras": {
+            "pasos": 157,
+            "pellets": 76
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 101,
+          "pellets": 33,
+          "con_pildoras": {
+            "pasos": 101,
+            "pellets": 33
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 436,
+          "pellets": 180
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 98,
+      "score": 7530,
+      "pasos": 356,
+      "pellets": 161,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 306,
+          "pellets": 136,
+          "con_pildoras": {
+            "pasos": 306,
+            "pellets": 136
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 25,
+          "pellets": 25,
+          "con_pildoras": {
+            "pasos": 25,
+            "pellets": 25
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 25,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 25,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 356,
+          "pellets": 161
+        },
+        "sin_pildoras": {
+          "pasos": 0,
+          "pellets": 0
+        }
+      }
+    },
+    {
+      "episodio": 99,
+      "score": 6500,
+      "pasos": 989,
+      "pellets": 234,
+      "fantasmas": 10,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 447,
+          "pellets": 192,
+          "con_pildoras": {
+            "pasos": 268,
+            "pellets": 147
+          },
+          "sin_pildoras": {
+            "pasos": 179,
+            "pellets": 45
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 398,
+          "pellets": 42,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 398,
+            "pellets": 42
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 144,
+          "pellets": 0,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 144,
+            "pellets": 0
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 268,
+          "pellets": 147
+        },
+        "sin_pildoras": {
+          "pasos": 721,
+          "pellets": 87
+        }
+      }
+    },
+    {
+      "episodio": 100,
+      "score": 8270,
+      "pasos": 730,
+      "pellets": 211,
+      "fantasmas": 11,
+      "muertes": 3,
+      "niveles_completados": 0,
+      "truncado": false,
+      "por_vida": [
+        {
+          "vida": 1,
+          "pasos": 297,
+          "pellets": 137,
+          "con_pildoras": {
+            "pasos": 297,
+            "pellets": 137
+          },
+          "sin_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          }
+        },
+        {
+          "vida": 2,
+          "pasos": 121,
+          "pellets": 52,
+          "con_pildoras": {
+            "pasos": 36,
+            "pellets": 36
+          },
+          "sin_pildoras": {
+            "pasos": 85,
+            "pellets": 16
+          }
+        },
+        {
+          "vida": 3,
+          "pasos": 312,
+          "pellets": 22,
+          "con_pildoras": {
+            "pasos": 0,
+            "pellets": 0
+          },
+          "sin_pildoras": {
+            "pasos": 312,
+            "pellets": 22
+          }
+        }
+      ],
+      "por_fase_pildoras": {
+        "con_pildoras": {
+          "pasos": 333,
+          "pellets": 173
+        },
+        "sin_pildoras": {
+          "pasos": 397,
+          "pellets": 38
+        }
+      }
+    }
+  ]
+}

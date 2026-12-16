@@ -46,7 +46,7 @@ No requiere pesos, GPU ni paquetes externos. Los [tres contrastes](docs/experime
 | Gumbel | [Búsqueda y entrenamiento](agentes/gumbel) | [Ejecutor](experimentos/gumbel/gumbel_comparacion/README.md) |
 | Evaluación | [Evaluador común](evaluacion/evaluador_comun.py) | [Uso](evaluacion/README.md) |
 
-La implementación está en `agentes/` y `experimentos/`. Los paquetes `dqn/`, `ppo/` y `experiments/` solo mantienen las rutas de importación históricas. Los pesos y videos no se incluyen. Para jugar con políticas entrenadas hacen falta sus pesos; para analizar los CSV no.
+La implementación está en `agentes/` y `experimentos/`. Los paquetes `dqn/`, `ppo/` y `experiments/` solo mantienen las rutas de importación históricas. El ZIP de Canvas no incluye pesos ni videos. El repositorio conserva las corridas originales de DQN en `experimentos/dqn/`. Para jugar con políticas entrenadas hacen falta sus pesos; para analizar los CSV no.
 
 ## Integrantes y responsabilidades
 
@@ -112,3 +112,47 @@ python visor.py --segundos 30 --salida partida.mp4   # partida con acciones al a
 from visor import grabar_partida
 grabar_partida(mi_politica, "ppo.mp4")   # mi_politica(estado, key) -> acción
 ```
+
+## Entrenar y evaluar la referencia histórica de DQN
+
+Para usar la GPU, JAX necesita la versión con CUDA (`pip install "jax[cuda12]"`), disponible en Linux, WSL2 o Google Colab.
+
+Desde la raíz del repositorio, este comando reproduce una corrida del baseline
+de DQN en CUDA con la recompensa original y 10 millones de transiciones.
+
+```bash
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
+  python -m dqn.train_dqn --seed 1
+```
+
+Este ejemplo usa la recompensa original del juego, no la configuración final del equipo.
+La comparación oficial usa `--reward-mode comparison` y 19.988.480 transiciones.
+Para la variante de pastillas se usó `--reward-mode comparison-pellets --reward-scale 0.1`.
+El modo histórico `--reward-mode pellets` no aplica esa misma escala. Para guardar el
+búfer en RAM en lugar de la GPU, usar `--replay-device cpu`.
+
+Con la configuración predeterminada, cada bloque recolecta 4 movimientos en
+cada uno de los 16 entornos. El presupuesto cuenta las 64 transiciones del bloque.
+Un presupuesto que no sea múltiplo de 64 termina en el siguiente bloque completo.
+Las corridas guardan la configuración, las métricas y hasta cinco checkpoints en
+`runs/dqn/<fecha-hora>/`.
+
+Para evaluar 100 partidas de desarrollo sin exploración, reemplaza la carpeta del ejemplo por
+la ruta que el entrenador muestra en `Resultados`.
+
+```bash
+corrida=runs/dqn/AAAAmmdd-HHMMSS-ffffff
+JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
+  python -m dqn.evaluate_dqn \
+  --checkpoint "$corrida/checkpoint_010000000.msgpack" --episodes 100 --seed 123
+```
+
+La evaluación guarda un JSON junto al checkpoint con el puntaje, los pasos y los
+niveles completados de cada partida. Llegar al nivel 9 equivale a completar al
+menos ocho niveles. Para guardar el estado completo al final de una corrida,
+incluido el replay, añade `--save-resume`. Puedes continuar con
+`--resume-from <ruta-a-resume.npz>` y un `--total-steps` acumulado mayor,
+manteniendo la configuración de entrenamiento.
+
+El [registro de experimentos de DQN](experimentos/dqn/README.md) reúne la
+configuración del baseline, sus variantes y los resultados de evaluación.
