@@ -39,7 +39,7 @@ python -m experiments.ppo_comparacion.entrenar train --seed 0
 
 Cada corrida escribe en `resultados/ppo/comparacion_popart_v1/final/seedN/`.
 Se conservan 20 checkpoints completos, uno cada 976 actualizaciones. Cada quinto
-checkpoint corresponde a un hito del [protocolo](../../experimentos/PROTOCOLO_COMPARACION.md):
+checkpoint corresponde a un hito del [protocolo](../../PROTOCOLO_COMPARACION.md):
 
 | Transiciones acumuladas | Archivo en `checkpoints/` |
 |---:|---|
@@ -63,5 +63,5 @@ la semilla y el modo originales. No cambiar de carpeta ni mezclar checkpoints.
   Graficar `perdida_actor`, `perdida_valor` y `entropia` contra `pasos_entorno`.
   El tiempo acumulado solo se registra en la última fila de cada bloque.
 - Para la comparación principal, evaluar exclusivamente el modelo final con
-  el [evaluador común](../../evaluacion/README.md). El entrenamiento no activa
+  el [evaluador común](../../../evaluacion/README.md). El entrenamiento no activa
   automáticamente la evaluación reservada.

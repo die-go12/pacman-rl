@@ -1,7 +1,42 @@
-# pacman-rl
+# Pac-Man: comparación de DQN, PPO con PopArt y Gumbel AlphaZero
 
-Comparación de algoritmos de aprendizaje por refuerzo en Pac-Man: DQN, PPO y Gumbel AlphaZero.
-Proyecto semestral de Aprendizaje por Refuerzo (UdeC, 2026-2).
+Universidad de Concepción · Aprendizaje por Refuerzo · Proyecto semestral 2026-2
+
+Con 19.988.480 transiciones reales por entrenamiento, Gumbel completó más niveles por partida. PPO presentó la menor variación entre entrenamientos. La búsqueda de Gumbel añade simulaciones: no se igualó el costo de decidir.
+
+| Método | Niveles completados | Puntaje original | Máximo nivel alcanzado |
+|---|---:|---:|---:|
+| DQN | 0,59 ± 0,84 | 5.659,7 ± 2.056,57 | 5 |
+| PPO con PopArt | 2,62 ± 0,14 | 11.781,4 ± 78,76 | 6 |
+| Gumbel AlphaZero | 7,42 ± 0,77 | 59.829,8 ± 4.552,16 | 22 |
+
+Media ± desviación muestral de tres modelos por método, 100 partidas por modelo. [Ver resultados y curvas](resultados/comparacion_final/graficos) · [Qué se comparó](docs/metodologia.md) · [Qué observan las redes](docs/arquitectura.md) · [Pruebas adicionales](docs/experimentacion.md)
+
+![Promedios de puntaje y niveles completados para cada método](resultados/comparacion_final/graficos/01_resultados.png)
+
+## Reproducir los resultados sin entrenar
+
+Desde la raíz, con un entorno virtual activo (Python 3.12, Linux o WSL). No se requieren GPU, pesos ni carpetas externas para regenerar el análisis.
+
+```bash
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s experimentos/comparacion_final
+python -B -m experimentos.comparacion_final.informe figuras_nuevas
+```
+
+El último comando lee las 900 partidas y 68.076 registros de entrenamiento. Escribe siete imágenes y un JSON en un directorio nuevo. Si ya existe, elegir otro. [Detalles de reproducción](experimentos/comparacion_final/README.md).
+
+## Dónde encontrar el código
+
+| Componente | Implementación | Ejecución y configuración |
+|---|---|---|
+| Entorno y reglas | [pacman_az/env.py](pacman_az/env.py) | [Protocolo](experimentos/PROTOCOLO_COMPARACION.md) |
+| DQN | [Red, memoria y entrenamiento](agentes/dqn) | [Control de Franco](experimentos/dqn/README.md) |
+| PPO | [Actor, crítico y GAE](agentes/ppo/ppo_pacman.py) | [Entrenamiento con PopArt](experimentos/ppo/ppo_comparacion/README.md) |
+| Gumbel | [Búsqueda y entrenamiento](agentes/gumbel) | [Ejecutor](experimentos/gumbel/gumbel_comparacion/README.md) |
+| Evaluación | [Evaluador común](evaluacion/evaluador_comun.py) | [Uso](evaluacion/README.md) |
+
+La implementación está en `agentes/` y `experimentos/`. Los paquetes `dqn/`, `ppo/` y `experiments/` solo mantienen las rutas de importación históricas. Los pesos y videos no se incluyen. Para jugar con políticas entrenadas hacen falta sus pesos; para analizar los CSV no.
 
 ## Integrantes y responsabilidades
 
@@ -15,15 +50,15 @@ Proyecto semestral de Aprendizaje por Refuerzo (UdeC, 2026-2).
 ## Entorno común
 
 Los tres algoritmos entrenan y se evalúan en el mismo entorno: un Pac-Man propio escrito en JAX (`pacman_az/`).
-Usar el mismo entorno para todos hace que la comparación sea justa; cualquier cambio en él lo acordamos en el grupo.
+Se usaron las mismas reglas, observación y condiciones de inicio. Gumbel también consulta la dinámica del simulador durante la búsqueda.
 
 Características:
 
-- Laberinto clásico con 244 puntos, 4 píldoras de poder y 4 fantasmas, como en el arcade.
+- Laberinto clásico con 244 pastillas (incluidas 4 de poder) y 4 fantasmas, como en el arcade.
 - 3 vidas y niveles que se vuelven más difíciles a medida que se avanza.
 - Recompensas: comer un punto da 10, una píldora de poder 50 y cada fantasma comido mientras está azul, desde 200.
 - 4 acciones (arriba, izquierda, abajo y derecha) y una observación de 31×28 con 35 capas.
-- Corre en GPU y permite jugar muchas partidas en paralelo con `jax.vmap`.
+- Usamos `jax.vmap` para vectorizar el avance de entornos y `jax.jit` para compilar los cálculos. PPO utiliza 8 entornos en paralelo, DQN 16 y Gumbel 256.
 
 ### ¿Por qué un entorno propio y no el Pac-Man de Jumanji?
 
@@ -67,11 +102,3 @@ python visor.py --segundos 30 --salida partida.mp4   # partida con acciones al a
 from visor import grabar_partida
 grabar_partida(mi_politica, "ppo.mp4")   # mi_politica(estado, key) -> acción
 ```
-
-## Instalación
-
-```bash
-pip install -r requirements.txt
-```
-
-Para usar la GPU, JAX necesita la versión con CUDA (`pip install "jax[cuda12]"`), disponible en Linux, WSL2 o Google Colab.
