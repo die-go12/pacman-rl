@@ -4,6 +4,8 @@ Los registros de esta sección no sustituyen los nueve modelos del [análisis of
 
 ## PPO
 
+Las instrucciones de los ensayos históricos describen las carpetas temporales y los controles de validación usados durante el entrenamiento. Para consultar los resultados de PopArt ya registrados, ejecutar `python -B -m experimentos.comparacion_final.adicionales` desde la raíz. No se necesitan los archivos temporales de aquellas corridas.
+
 - [Tamaño de bloque](../resultados/adicionales/ppo_lote.csv): al pasar de 64 × 128 a 8 × 128 hubo ocho veces más bloques de actualización para el mismo presupuesto. En una semilla pasamos de 0/64 a 15/64 llegadas al segundo nivel; las tres semillas del lote pequeño dieron 15, 0 y 0. No demuestra que 8 sea óptimo.
 - [Retorno por vida](../resultados/adicionales/ppo_vida.csv): 15/192 → 93/192 llegadas al segundo nivel a unos 10 M de pasos.
 - [PopArt](../resultados/adicionales/ppo_popart.json): en el banco reservado 1732050, las llegadas al tercero pasaron de 13/192 a 145/192. Este contraste histórico no usó penalización de muerte.

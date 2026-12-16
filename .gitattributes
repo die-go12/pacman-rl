@@ -3,10 +3,8 @@
 /resultados/comparacion_final/** -text whitespace=cr-at-eol
 /resultados/adicionales/dqn/** -text whitespace=cr-at-eol
 /resultados/adicionales/gumbel/** -text whitespace=cr-at-eol
-/odd export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore
-Guia_estudio_PacMan_Juan_Diego*.md export-ignore
 
 /experimentos/dqn/corridas-comparacion/**/*.csv -text whitespace=cr-at-eol
 /experimentos/dqn/diagnostico-comun-hitos-dev123/**/*.csv -text whitespace=cr-at-eol
