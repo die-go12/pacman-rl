@@ -1,0 +1,38 @@
+# Gumbel AlphaZero: preparación local
+
+Desde la raíz del repositorio y con el entorno de Python activado, usar el ejecutor
+con GPU y mctx. El módulo de planificación está en `agentes/gumbel/` y utiliza
+el mismo simulador que DQN y PPO. No hay que descargar la carpeta personal de Luis.
+Para reproducir los resultados ya guardados basta con el análisis en CPU del README principal.
+
+## Solo verificación
+
+```bash
+export XLA_PYTHON_CLIENT_PREALLOCATE=false JAX_ENABLE_COMPILATION_CACHE=false CUDA_CACHE_DISABLE=1
+py=python
+runner=experimentos/gumbel/gumbel_comparacion/run.py
+"$py" -I -B "$runner" check
+"$py" -B -m unittest experiments.gumbel_comparacion.test_run
+```
+
+Sin argumentos también se usa `check`: importa los módulos y traza formas abstractas,
+sin partidas, optimización ni archivos de resultados. No mide memoria máxima ni velocidad.
+
+## Ejecuciones independientes (requieren autorización)
+
+Desde la misma terminal, usar `"$py" -I -B "$runner"` con un único modo:
+
+- `pilot`: semilla 0, 20 iteraciones (327.680 pasos). Medir tiempos sin compilación inicial
+  mediante `iter_seconds` y observar RAM, VRAM y espacio antes de decidir si continuar.
+- `dev`: tres partidas con el piloto; `dev --seed 0` usa el modelo definitivo de esa semilla.
+- `train --seed 0`: entrenamiento nuevo, no continuación del piloto. Repetir con 1 y 2.
+  Genera un checkpoint cada 61 iteraciones y archiva los de 305, 610, 915 y 1220.
+- `final --seed 0`: solo tras validar desarrollo. Repetir una vez por modelo (0, 1 y 2).
+  Evaluador común, pesos congelados, MCTS 16 sin ruido, 100 partidas (100/200/300:
+  34/33/33), puntaje real. No usar estas partidas para elegir pesos.
+
+Los resultados se separan en `resultados/gumbel/comparacion_v1/{piloto,seed0,seed1,seed2}`.
+El entrenador conserva su subcarpeta con configuración, métricas y pesos. El ejecutor
+añade `training_metrics.csv` (incluye pérdidas), `complete.json` y, al evaluar,
+`desarrollo/` o `evaluacion_final/`. No reutiliza carpetas de entrenamiento ni reanuda
+automáticamente: el entrenador de Luis no guarda el replay completo en los checkpoints.

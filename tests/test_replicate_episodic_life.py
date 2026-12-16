@@ -151,7 +151,7 @@ class EpisodicReplicationsTests(unittest.TestCase):
         with replicas.exclusive_lock(root / "process.lock"):
             with self.assertRaisesRegex(ValueError,"duplicate work"):
                 replicas.run_replicates(root,resume=True,pilot_dir=self.pilot,controls=self.controls)
-        source = root / "sources/ppo/episodic_life_experiment.py"
+        source = root / "sources/agentes/ppo/episodic_life_experiment.py"
         data = source.read_bytes()
         source.write_bytes(data+b"\n")
         with self.assertRaisesRegex(ValueError,"source copy changed"):

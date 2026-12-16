@@ -153,7 +153,7 @@ class CurriculumTests(unittest.TestCase):
             with curriculum.exclusive_lock(path/"process.lock"):
                 with self.assertRaisesRegex(ValueError,"duplicate work"):
                     curriculum.run_experiment(path,resume=True)
-            snapshot = path/"sources/ppo/curriculum_experiment.py"
+            snapshot = path/"sources/agentes/ppo/curriculum_experiment.py"
             snapshot.write_bytes(snapshot.read_bytes()+b"\n")
             with self.assertRaisesRegex(ValueError,"source copy changed"):
                 curriculum.run_experiment(path,resume=True)

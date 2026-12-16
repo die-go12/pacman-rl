@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.png binary
+/resultados/comparacion_final/** -text
+/odd export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+Guia_estudio_PacMan_Juan_Diego*.md export-ignore

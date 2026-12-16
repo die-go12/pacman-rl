@@ -151,7 +151,7 @@ class LevelProgressTests(unittest.TestCase):
         manifest = diagnostic.input_manifest()
         diagnostic.frozen.verify_inputs(manifest)
         source = dict(manifest["source_sha256"])
-        source["ppo/level_progress_diagnostic.py"] = "wrong"
+        source["agentes/ppo/level_progress_diagnostic.py"] = "wrong"
         with self.assertRaisesRegex(ValueError,"source changed"):
             diagnostic.frozen.verify_inputs(dict(manifest,source_sha256=source))
         metrics = dict(puntaje=np.array([1,2]),pasos=np.array([3,4]))

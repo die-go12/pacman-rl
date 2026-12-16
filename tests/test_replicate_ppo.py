@@ -120,7 +120,7 @@ class ReplicatePPOTests(unittest.TestCase):
         with mock.patch.object(replicas, "launch_worker", side_effect=launch):
             replicas.run_replicates(experiment, baseline_dir=self.baseline)
         plan = replicas.read_json(experiment / "plan.json")
-        source = experiment / "sources/ppo/replicate_ppo.py"
+        source = experiment / "sources/agentes/ppo/replicate_ppo.py"
         original = source.read_bytes()
         source.write_bytes(original + b"\n")
         with self.assertRaisesRegex(ValueError, "source copy changed"):
