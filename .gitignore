@@ -17,8 +17,6 @@ runs/
 dqn/models/
 agentes/dqn/models/
 
-# Material personal y archivos de ejecución local
-Guia_estudio_PacMan_Juan_Diego*.md
 *.npz
 *.ckpt
 *.log
