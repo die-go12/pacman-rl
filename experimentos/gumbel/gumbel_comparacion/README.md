@@ -1,9 +1,10 @@
-# Gumbel AlphaZero: preparación local
+# Gumbel AlphaZero: entrenamiento y evaluación
 
-Desde la raíz del repositorio y con el entorno de Python activado, usar el ejecutor
-con GPU y mctx. El módulo de planificación está en `agentes/gumbel/` y utiliza
-el mismo simulador que DQN y PPO. No hay que descargar la carpeta personal de Luis.
-Para reproducir los resultados ya guardados basta con el análisis en CPU del README principal.
+Para consultar las métricas ya registradas, seguir el [análisis en CPU](../../../README.md#reproducir-los-resultados-sin-entrenar).
+No se necesitan pesos ni GPU para esa consulta.
+
+Para entrenar o volver a jugar, trabajar desde la raíz del repositorio con el entorno de Python activado.
+El código de planificación está en [agentes/gumbel](../../../agentes/gumbel) y usa el mismo simulador que DQN y PPO.
 
 ## Solo verificación
 
@@ -18,7 +19,7 @@ runner=experimentos/gumbel/gumbel_comparacion/run.py
 Sin argumentos también se usa `check`: importa los módulos y traza formas abstractas,
 sin partidas, optimización ni archivos de resultados. No mide memoria máxima ni velocidad.
 
-## Ejecuciones independientes (requieren autorización)
+## Entrenamiento y evaluación con GPU
 
 Desde la misma terminal, usar `"$py" -I -B "$runner"` con un único modo:
 
@@ -35,7 +36,7 @@ Los resultados se separan en `resultados/gumbel/comparacion_v1/{piloto,seed0,see
 El entrenador conserva su subcarpeta con configuración, métricas y pesos. El ejecutor
 añade `training_metrics.csv` (incluye pérdidas), `complete.json` y, al evaluar,
 `desarrollo/` o `evaluacion_final/`. No reutiliza carpetas de entrenamiento ni reanuda
-automáticamente: el entrenador de Luis no guarda el replay completo en los checkpoints.
+automáticamente: los checkpoints no incluyen el búfer de experiencias completo.
 
 ## Evaluar sin búsqueda
 
